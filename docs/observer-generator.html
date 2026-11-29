@@ -147,7 +147,7 @@ function drawOptions(){
  }
  $("options").innerHTML=drawn.map((e,i)=>{
   const direction=(db.functionalDirectionSchema?.controlledVocabulary||[]).find(d=>d.id===(e.functionalDirection||"unknown"));
-  return '<label class="option" data-index="'+i+'"><div class="row"><input type="radio" name="rune" value="'+i+'"><b>Вариант '+(i+1)+'</b></div><h3>'+escapeHtml(e.name)+'</h3><span class="pill">'+escapeHtml(direction?.label||"Направление не установлено")+'</span><span class="pill">'+escapeHtml(rankLabel(e.quality))+'</span><p>'+escapeHtml(e.description||"Описание не добавлено.")+'</p><p class="small">Источник: '+escapeHtml(Array.isArray(e.sourcePages)?e.sourcePages.join("–"):(e.sourcePages||"не указан"))+'</p></label>';
+  return '<label class="option" data-index="'+i+'"><div class="row"><input type="radio" name="rune" value="'+i+'"><b>Вариант '+(i+1)+'</b></div><h3>'+escapeHtml(e.name)+'</h3><span class="pill">'+escapeHtml(direction?.label||"Направление не установлено")+'</span>'+(e.directionConfidence==="inference"?'<span class="pill">по описанию</span>':'')+'<span class="pill">'+escapeHtml(rankLabel(e.quality))+'</span><p>'+escapeHtml(e.description||"Описание не добавлено.")+'</p></label>';
  }).join("");
  $("options").querySelectorAll('input[name="rune"]').forEach(r=>r.addEventListener("change",()=>{selected=Number(r.value);$("options").querySelectorAll(".option").forEach(el=>el.classList.toggle("selected",Number(el.dataset.index)===selected));$("confirm").disabled=false;}));
 }
