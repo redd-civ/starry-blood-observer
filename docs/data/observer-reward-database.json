@@ -9947,7 +9947,15 @@
         "sourcePages": [
           1345
         ],
-        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом."
+        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом.",
+        "conditions": {
+          "taskTheme": "worm_related",
+          "taskType": "combat",
+          "taskProgress": "10/10",
+          "targetTerms": [
+            "черв"
+          ]
+        }
       },
       {
         "id": "task_rune_choice_100_worms",
@@ -9966,7 +9974,15 @@
         "sourcePages": [
           1345
         ],
-        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом."
+        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом.",
+        "conditions": {
+          "taskTheme": "worm_related",
+          "taskType": "combat",
+          "taskProgress": "100/100",
+          "targetTerms": [
+            "черв"
+          ]
+        }
       },
       {
         "id": "task_rune_choice_bronze_full",
@@ -9988,7 +10004,8 @@
         "sourcePages": [
           1247
         ],
-        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом."
+        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом.",
+        "conditions": null
       },
       {
         "id": "task_rune_choice_gold_full",
@@ -10010,7 +10027,15 @@
         "sourcePages": [
           2538
         ],
-        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом."
+        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом.",
+        "conditions": {
+          "taskTheme": "igg_tree_growth",
+          "taskRank": "золото",
+          "targetTerms": [
+            "росток",
+            "игг-древ"
+          ]
+        }
       },
       {
         "id": "task_rune_choice_1000_worms",
@@ -10032,7 +10057,15 @@
         "sourcePages": [
           2182
         ],
-        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом."
+        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом.",
+        "conditions": {
+          "taskTheme": "worm_related",
+          "taskType": "combat",
+          "taskProgress": "1000/1000",
+          "targetTerms": [
+            "черв"
+          ]
+        }
       },
       {
         "id": "task_worm_nest_max_contribution",
@@ -10054,7 +10087,16 @@
         "sourcePages": [
           1361
         ],
-        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом."
+        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом.",
+        "conditions": {
+          "taskTheme": "worm_related",
+          "taskType": "combat",
+          "taskRank": "серебро",
+          "targetTerms": [
+            "гнезд",
+            "черв"
+          ]
+        }
       },
       {
         "id": "task_hladnotsvet_inflorescences",
@@ -10076,7 +10118,15 @@
         "sourcePages": [
           1247
         ],
-        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом."
+        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом.",
+        "conditions": {
+          "taskTheme": "other",
+          "taskType": "exploration",
+          "taskRank": "бронза",
+          "targetTerms": [
+            "хладноцвет"
+          ]
+        }
       },
       {
         "id": "task_defeat_renegade_bronze",
@@ -10098,20 +10148,35 @@
         "sourcePages": [
           2152
         ],
-        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом."
+        "ruleScope": "Только этот зафиксированный пример; не обобщать на все задания с похожим названием или рангом.",
+        "conditions": {
+          "taskTheme": "other",
+          "taskType": "combat",
+          "taskRank": "бронза",
+          "targetTerms": [
+            "отрекш"
+          ]
+        }
       }
     ],
     "unresolvedPolicy": "Если контекст не совпадает с подтверждённым правилом, категориям нельзя назначать автоматическую доступность. Требуется отдельное подтверждённое правило или решение мастера.",
     "futureRuleFields": [
       "taskTheme",
-      "taskPurpose",
+      "taskType",
+      "taskRank",
+      "taskProgress",
       "locationType",
       "locationFeatures",
       "taskTargetType",
       "targetProperties",
-      "additionalFactors",
-      "taskProgress",
-      "taskRank"
-    ]
+      "additionalFactors"
+    ],
+    "matchingPolicy": {
+      "method": "exact_condition_match",
+      "required": "All conditions present in a rule must match the player's selected task theme/type/rank/progress and target text.",
+      "targetTerms": "At least one listed target term must occur in the target description; where multiple terms are listed, all are required.",
+      "noFuzzyInference": "Do not infer category availability from location or broad thematic similarity when no explicit rule matches.",
+      "ambiguousMatches": "If more than one equally specific rule matches, require clarification or an explicit scenario selection; do not merge category lists."
+    }
   }
 }
