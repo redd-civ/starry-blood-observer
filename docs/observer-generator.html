@@ -66,7 +66,7 @@ function taskContextText(){
 }
 function getMatchedRule(){
  const q=$("rank").value,theme=$("theme").value,type=$("taskType").value;
- const progress=$("taskProgress").value.trim().toLowerCase().replace(/\\s+/g,"");
+ const progress=$("taskProgress").value.trim().toLowerCase().replace(/\s+/g,"");
  const target=$("target").value.toLowerCase();
  if(!q||!theme)return null;
  const matches=(db.categoryAvailabilityModel?.rules||[]).filter(rule=>{
@@ -74,7 +74,7 @@ function getMatchedRule(){
   if(c.taskTheme&&c.taskTheme!==theme)return false;
   if(c.taskType&&c.taskType!==type)return false;
   if(c.taskRank&&c.taskRank!==q)return false;
-  if(c.taskProgress&&c.taskProgress.toLowerCase().replace(/\\s+/g,"")!==progress)return false;
+  if(c.taskProgress&&c.taskProgress.toLowerCase().replace(/\s+/g,"")!==progress)return false;
   if(c.targetTerms&&(!c.targetTerms.every(term=>target.includes(term))))return false;
   const rank=Array.isArray(rule.taskRank)?rule.taskRank:[rule.taskRank];
   if(!rank.includes(q))return false;
