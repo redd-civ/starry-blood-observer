@@ -25,7 +25,7 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 <span class="step">Этап 1</span><h2>Параметры задания</h2>
 <div class="grid">
  <div class="field"><label for="rank">Ранг задания</label><select id="rank"><option value="">Выберите ранг</option><option value="дерево">Дерево</option><option value="бронза">Бронза</option><option value="серебро">Серебро</option><option value="золото">Золото</option></select></div>
- <div class="field"><label for="theme">Тематика задания</label><select id="theme"><option value="">Выберите тематику</option><option value="worm_related">Задание, связанное с Червями</option><option value="ordinary">Обычное задание</option><option value="underwater">Подводная среда</option><option value="aerial">Воздушная среда</option><option value="grassland_taur">Море Трав и тавры</option><option value="observer_technology">Технологии Наблюдателя</option><option value="other">Другая тематика</option></select></div>
+ <div class="field"><label for="theme">Тематика задания</label><select id="theme"><option value="">Выберите тематику</option><option value="worm_related">Задание, связанное с Червями</option><option value="ordinary">Обычное задание</option><option value="underwater">Подводная среда</option><option value="aerial">Воздушная среда</option><option value="grassland_taur">Море Трав и тавры</option><option value="observer_technology">Технологии Наблюдателя</option><option value="igg_tree_growth">Росток Игг-Древа</option><option value="other">Другая тематика</option></select></div>
  <div class="field"><label for="location">Тип локации</label><select id="location"><option value="">Выберите тип локации</option><option value="settlement">Поселение</option><option value="wilderness">Дикая местность</option><option value="dungeon">Подземелье / комплекс</option><option value="ruin">Руины</option><option value="underwater">Под водой</option><option value="aerial">Воздушное пространство</option><option value="space">Космос</option><option value="domain">Домен</option><option value="other">Другое</option></select></div>
  <div class="field"><label for="taskProgress">Этап / объём задания</label><input id="taskProgress" placeholder="Например: 10/10, 100/100, 1000 уничтоженных целей"></div>
  <div class="field"><label for="taskType">Характер задания</label><select id="taskType"><option value="">Выберите характер задания</option><option value="combat">Нападение / уничтожение цели</option><option value="protection">Защита / оборона</option><option value="delivery">Доставка / установка</option><option value="exploration">Исследование / разведка</option><option value="rescue">Спасение / эвакуация</option><option value="capture">Захват / удержание</option><option value="information_dissemination">Передача информации</option><option value="other">Другое</option></select></div>
@@ -35,7 +35,7 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
  <div class="field"><label for="target">Цель, объект или противник</label><textarea id="target" placeholder="Кого или что нужно было найти, уничтожить, защитить, доставить или исследовать? Какие у цели свойства?"></textarea></div>
  <div class="field"><label for="factors">Дополнительные факторы</label><textarea id="factors" placeholder="Обстоятельства выполнения, способ действий, опасности, тематические связи и другие важные детали…"></textarea></div>
 </div>
-<div class="field" style="margin-top:12px"><label for="taskExample">Подтверждённый пример задания (для определения доступных категорий)</label><select id="taskExample"><option value="">Не использовать пример — правила категорий для контекста пока не установлены</option></select><p class="small">Примеры отражают только конкретные случаи из источников. Они не превращаются в универсальное правило для всех заданий той же тематики.</p></div>
+<p class="small" style="margin-top:12px">Категории определяются по подтверждённым правилам, совпадающим с выбранной тематикой, характером, рангом, этапом и целью задания. Тип локации и дополнительные факторы участвуют в тематическом подборе Рун; их влияние на доступность категорий будет добавляться только при наличии подтверждений.</p>
 </section>
 
 <section class="panel">
@@ -64,20 +64,26 @@ const categoryLabel=id=>(db.runeCategories.find(c=>c.id===id)||{}).label||id;
 function taskContextText(){
  return ["theme","location","taskProgress","taskType","locationFeatures","target","factors"].map(id=>$(id).value||"").join(" ").toLowerCase();
 }
-function loadExamples(){
- const select=$("taskExample");
- const rules=db.categoryAvailabilityModel?.rules||[];
- select.innerHTML='<option value="">Не использовать пример — правила категорий для контекста пока не установлены</option>'+rules.map((r,i)=>'<option value="'+i+'">'+escapeHtml(r.taskDescription)+(r.progress?' — '+escapeHtml(r.progress):'')+' ('+escapeHtml((r.availableCategories||[]).length)+' катег.)</option>').join("");
-}
 function getMatchedRule(){
- const raw=$("taskExample").value;
- if(raw==="")return null;
- const rule=(db.categoryAvailabilityModel?.rules||[])[Number(raw)];
- if(!rule)return null;
- const q=$("rank").value;
- const quality=Array.isArray(rule.taskRank)?rule.taskRank: [rule.taskRank];
- if(!q||!quality.includes(q))return {rankMismatch:true,rule};
- return {rule};
+ const q=$("rank").value,theme=$("theme").value,type=$("taskType").value;
+ const progress=$("taskProgress").value.trim().toLowerCase().replace(/\\s+/g,"");
+ const target=$("target").value.toLowerCase();
+ if(!q||!theme)return null;
+ const matches=(db.categoryAvailabilityModel?.rules||[]).filter(rule=>{
+  const c=rule.conditions;if(!c)return false;
+  if(c.taskTheme&&c.taskTheme!==theme)return false;
+  if(c.taskType&&c.taskType!==type)return false;
+  if(c.taskRank&&c.taskRank!==q)return false;
+  if(c.taskProgress&&c.taskProgress.toLowerCase().replace(/\\s+/g,"")!==progress)return false;
+  if(c.targetTerms&&(!c.targetTerms.every(term=>target.includes(term))))return false;
+  const rank=Array.isArray(rule.taskRank)?rule.taskRank:[rule.taskRank];
+  if(!rank.includes(q))return false;
+  return true;
+ });
+ if(!matches.length)return null;
+ matches.sort((a,b)=>Object.keys(b.conditions||{}).length-Object.keys(a.conditions||{}).length);
+ if(matches.length>1&&Object.keys(matches[0].conditions||{}).length===Object.keys(matches[1].conditions||{}).length)return null;
+ return {rule:matches[0]};
 }
 function renderCategories(){
  const match=getMatchedRule();
@@ -89,10 +95,6 @@ function renderCategories(){
  }
  if(!match){
   $("categoryStatus").textContent="Для этого контекста пока нет выбранного подтверждённого правила доступности категорий. Необходимо добавить правило на основании источника или решение мастера.";
-  $("categories").innerHTML="";return;
- }
- if(match.rankMismatch){
-  $("categoryStatus").textContent="Ранг выбранного примера не совпадает с рангом задания. Для этого примера доступны категории только при ранге «"+rankLabel(match.rule.taskRank)+"».";
   $("categories").innerHTML="";return;
  }
  const sourceCategories=match.rule.availableCategories||[];
@@ -155,12 +157,11 @@ $("confirm").addEventListener("click",()=>{
  $("selectionStatus").textContent="Выбрана Руна: "+e.name+". Остальные два варианта не выдаются.";
  $("confirm").disabled=true;
 });
-$("taskExample").addEventListener("change",renderCategories);
-$("rank").addEventListener("change",renderCategories);
+["rank","theme","location","taskProgress","taskType","locationFeatures","target","factors"].forEach(id=>$(id).addEventListener("change",renderCategories));
 async function init(){
  const response=await fetch(DATA_URL);
  if(!response.ok)throw new Error("Не удалось загрузить базу наград.");
- db=await response.json();loadExamples();
+ db=await response.json();
  $("categoryStatus").textContent="Заполни параметры задания и выбери подходящий подтверждённый пример, чтобы получить список категорий.";
 }
 init().catch(e=>{$("categoryStatus").textContent="Ошибка загрузки базы: "+e.message;});
