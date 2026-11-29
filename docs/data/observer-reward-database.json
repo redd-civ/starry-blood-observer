@@ -5021,7 +5021,7 @@
     ]
   },
   "runeRegistry": {
-    "description": "Нормализованный общий реестр обычных Рун, собранный из наградных предложений и находок/трофеев. Источники не создают отдельные типы Рун.",
+    "description": "Нормализованный общий реестр обычных Рун. Включает зафиксированные наградные предложения и находки/трофеи; источник происхождения не создаёт отдельный тип Руны. Прямо засвидетельствованные варианты наградных троек отмечаются observerOfferConfirmed.",
     "entries": [
       {
         "id": "rwd_001",
@@ -5034,8 +5034,8 @@
           "physical_protection",
           "energy_protection"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2583–2584",
         "sourceNote": "Один из трёх вариантов, показанных после выбора категории Руна-Предмет для золотой награды.",
@@ -5043,7 +5043,10 @@
         "runeCategory": "ITEM",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_002",
@@ -5056,8 +5059,8 @@
           "melee",
           "armor_breaking"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2584–2585",
         "sourceNote": "Один из трёх вариантов, показанных после выбора категории Руна-Предмет для золотой награды.",
@@ -5065,7 +5068,10 @@
         "runeCategory": "ITEM",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_003",
@@ -5078,8 +5084,8 @@
           "ranged",
           "energy_damage"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2584–2585",
         "sourceNote": "Один из трёх вариантов, показанных после выбора категории Руна-Предмет для золотой награды.",
@@ -5087,7 +5093,10 @@
         "runeCategory": "ITEM",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_004",
@@ -5098,8 +5107,8 @@
         "tags": [
           "unknown_function"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1388–1389",
         "sourceNote": "Один из трёх вариантов после выбора категории Руна-Предмет.",
@@ -5107,7 +5116,10 @@
         "runeCategory": "ITEM",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_005",
@@ -5118,8 +5130,8 @@
         "tags": [
           "unknown_function"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1388–1389",
         "sourceNote": "Один из трёх вариантов после выбора категории Руна-Предмет.",
@@ -5127,7 +5139,10 @@
         "runeCategory": "ITEM",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_006",
@@ -5138,8 +5153,8 @@
         "tags": [
           "concealment"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1388–1389",
         "sourceNote": "Один из трёх вариантов после выбора категории Руна-Предмет.",
@@ -5147,7 +5162,10 @@
         "runeCategory": "ITEM",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_007",
@@ -5160,8 +5178,8 @@
           "analysis",
           "navigation"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1541–1542",
         "sourceNote": "Один из трёх вариантов, предложенных после выбора категории Руна-Существо.",
@@ -5169,7 +5187,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_008",
@@ -5182,8 +5203,8 @@
           "cargo",
           "shelter"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1541–1542",
         "sourceNote": "Один из трёх вариантов, предложенных после выбора категории Руна-Существо.",
@@ -5191,7 +5212,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_009",
@@ -5204,8 +5228,8 @@
           "stealth",
           "mobility"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1542–1543",
         "sourceNote": "Один из трёх вариантов, предложенных после выбора категории Руна-Существо.",
@@ -5213,7 +5237,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_010",
@@ -5226,8 +5253,8 @@
           "logistics",
           "shelter"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2718–2719",
         "sourceNote": "Один из трёх вариантов, предложенных после выбора категории Руна-Существо.",
@@ -5235,7 +5262,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_011",
@@ -5247,8 +5277,8 @@
           "combat",
           "anti_worm"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2718–2719",
         "sourceNote": "Один из трёх вариантов серебряной награды категории Руна-Существо.",
@@ -5256,7 +5286,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_012",
@@ -5269,8 +5302,8 @@
           "protection",
           "anti_toxin"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2718–2719",
         "sourceNote": "Один из трёх вариантов серебряной награды категории Руна-Существо.",
@@ -5278,7 +5311,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_013",
@@ -5290,8 +5326,8 @@
           "armor",
           "bodyguard"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2166–2167",
         "sourceNote": "Один из трёх вариантов, предложенных после выбора категории Руна-Существо.",
@@ -5299,7 +5335,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_014",
@@ -5311,8 +5350,8 @@
           "transport",
           "climbing"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2166–2167",
         "sourceNote": "Один из трёх вариантов, предложенных после выбора категории Руна-Существо.",
@@ -5320,7 +5359,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_015",
@@ -5332,8 +5374,8 @@
           "scouting",
           "search"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "2166–2167",
         "sourceNote": "Один из трёх вариантов, предложенных после выбора категории Руна-Существо.",
@@ -5341,7 +5383,10 @@
         "runeCategory": "CREATURE",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_016",
@@ -5353,8 +5398,8 @@
           "sanctuary",
           "knowledge"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "132–133",
         "sourceNote": "Один из трёх вариантов категории Руна-Домен; внутренний тип этой Руны отличается от названия выбранной категории.",
@@ -5362,7 +5407,10 @@
         "runeCategory": "DOMAIN",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_017",
@@ -5374,8 +5422,8 @@
           "trial",
           "unknown_reward_mechanics"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "132–133",
         "sourceNote": "Один из трёх вариантов категории Руна-Домен; внутренний тип этой Руны отличается от названия выбранной категории.",
@@ -5383,7 +5431,10 @@
         "runeCategory": "DOMAIN",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_018",
@@ -5395,8 +5446,8 @@
           "domain_creation",
           "personal_space"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "133–134",
         "sourceNote": "Один из трёх вариантов категории Руна-Домен; внутренний тип этой Руны отличается от названия выбранной категории.",
@@ -5404,7 +5455,10 @@
         "runeCategory": "DOMAIN",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_019",
@@ -5416,8 +5470,8 @@
           "perception",
           "vision"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1446–1447",
         "sourceNote": "Один из трёх вариантов после выбора категории Умение в деревянной награде.",
@@ -5425,7 +5479,10 @@
         "runeCategory": "ABILITY",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_020",
@@ -5437,8 +5494,8 @@
           "immunity",
           "anti_toxin"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1446–1447",
         "sourceNote": "Один из трёх вариантов деревянной награды категории Умение; точная длительность в приведённом фрагменте не указана.",
@@ -5446,7 +5503,10 @@
         "runeCategory": "ABILITY",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_021",
@@ -5457,8 +5517,8 @@
         "tags": [
           "physical_resistance"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "1446–1447",
         "sourceNote": "Один из трёх вариантов деревянной награды категории Умение; точная длительность в приведённом фрагменте не указана.",
@@ -5466,7 +5526,10 @@
         "runeCategory": "ABILITY",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_022",
@@ -5478,8 +5541,8 @@
           "environmental_resistance",
           "pressure"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "315",
         "sourceNote": "Один из трёх вариантов награды после выбора категории Навык.",
@@ -5487,7 +5550,10 @@
         "runeCategory": "SKILL",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_023",
@@ -5499,8 +5565,8 @@
           "perception",
           "underwater"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "315",
         "sourceNote": "Один из трёх вариантов награды после выбора категории Навык.",
@@ -5508,7 +5574,10 @@
         "runeCategory": "SKILL",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_024",
@@ -5520,8 +5589,8 @@
           "environmental_adaptation",
           "underwater"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "315",
         "sourceNote": "Один из трёх вариантов награды после выбора категории Навык.",
@@ -5529,7 +5598,10 @@
         "runeCategory": "SKILL",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_025",
@@ -5541,8 +5613,8 @@
           "transformation",
           "physical_power"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "3590–3591",
         "sourceNote": "Один из трёх вариантов, показанных после выбора категории Заклинание в золотой награде.",
@@ -5550,7 +5622,10 @@
         "runeCategory": "SPELL",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_026",
@@ -5562,8 +5637,8 @@
           "barrier",
           "ally_protection"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "3590–3591",
         "sourceNote": "Один из трёх вариантов золотой награды категории Заклинание. Возможности требуют дополнительного уточнения активацией.",
@@ -5571,7 +5646,10 @@
         "runeCategory": "SPELL",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "rwd_027",
@@ -5583,8 +5661,8 @@
           "transformation",
           "combat_form"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": "3590–3591",
         "sourceNote": "Один из трёх вариантов золотой награды категории Заклинание; относится к подвиду Превращение.",
@@ -5592,7 +5670,10 @@
         "runeCategory": "SPELL",
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_item_plash_iskatelya",
@@ -5606,8 +5687,8 @@
           "бесшумность",
           "планирование"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           3602,
@@ -5617,7 +5698,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_item_amulet_molchaniya",
@@ -5630,8 +5714,8 @@
           "защита",
           "ментальная защита"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           3602,
@@ -5641,7 +5725,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_item_igg_strela",
@@ -5654,8 +5741,8 @@
           "противовоздушное оружие",
           "одноразовое применение"
         ],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           3602,
@@ -5665,7 +5752,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_creature_child_of_sky",
@@ -5675,8 +5765,8 @@
         "quality": "серебро",
         "description": "Юный Небесный Змей; парящий невидимый разведчик, способный наблюдать за происходящим на земле и в небе.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           271,
@@ -5686,7 +5776,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_creature_rocky_karkh",
@@ -5696,8 +5789,8 @@
         "quality": "серебро",
         "description": "Пернатый ящер, боец и охотник, способный носить хозяина на спине и перемещаться по горным карнизам.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           271,
@@ -5707,7 +5800,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_creature_white_krylan",
@@ -5717,8 +5813,8 @@
         "quality": "серебро",
         "description": "Дрейк, способный переносить одного наездника; подходит для дальних воздушных перемещений и горных миссий.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           271,
@@ -5728,7 +5824,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_domain_house_of_cups",
@@ -5738,8 +5837,8 @@
         "quality": "серебро",
         "description": "Домен — место отдыха, торговли, бесед и сделок.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           360
@@ -5748,7 +5847,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_domain_lighthouse_by_sea",
@@ -5758,8 +5860,8 @@
         "quality": "серебро",
         "description": "Домен, описанный как Сокровище; содержит одну-две Руны и охраняется серебряным стражем.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           360
@@ -5768,7 +5870,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_domain_cursed_sanctuary",
@@ -5778,8 +5883,8 @@
         "quality": "серебро",
         "description": "Домен-Арена для смертельного поединка двух Восходящих одного ранга; победитель забирает добычу побеждённого.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           360,
@@ -5789,7 +5894,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_item_wanderer_mask_silver",
@@ -5799,8 +5907,8 @@
         "quality": "серебро",
         "description": "Предмет, защищающий от червивого шёпота, песни личинки и ментального давления материнских особей.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           858
@@ -5809,7 +5917,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_item_storm_glove",
@@ -5819,8 +5930,8 @@
         "quality": "серебро",
         "description": "Предмет, связанный с бурей; точные свойства в данном фрагменте не раскрыты.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           858
@@ -5829,7 +5940,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_item_amulet_golden_light",
@@ -5839,8 +5953,8 @@
         "quality": "серебро",
         "description": "Предмет целительского назначения; описан как оружие целителя, а не воина.",
         "tags": [],
-        "eligibility": "provisional",
-        "enabled": false,
+        "eligibility": "confirmed_reward",
+        "enabled": true,
         "confidence": "example",
         "sourcePages": [
           858
@@ -5849,7 +5963,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_skill_consumption_of_taint",
@@ -5859,7 +5976,7 @@
         "quality": "unknown",
         "description": "Навык, позволяющий питаться червивой мощью; требует звёзд в Некротике и Витамантии и может вызывать ментальное заражение.",
         "tags": [],
-        "eligibility": "provisional",
+        "eligibility": "confirmed_reward",
         "enabled": false,
         "confidence": "example",
         "sourcePages": [
@@ -5870,7 +5987,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_skill_golden_blood",
@@ -5880,7 +6000,7 @@
         "quality": "unknown",
         "description": "Навык, обеспечивающий иммунитет к ядам и делающий кровь Восходящего опасной для червивых отродий; меняет кровь владельца.",
         "tags": [],
-        "eligibility": "provisional",
+        "eligibility": "confirmed_reward",
         "enabled": false,
         "confidence": "example",
         "sourcePages": [
@@ -5891,7 +6011,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_skill_harmony_of_elements",
@@ -5901,7 +6024,7 @@
         "quality": "unknown",
         "description": "Навык, позволяющий сплетать стихии для создания комбинированных ударов; требует звёзд в Стихийности и Элементности.",
         "tags": [],
-        "eligibility": "provisional",
+        "eligibility": "confirmed_reward",
         "enabled": false,
         "confidence": "example",
         "sourcePages": [
@@ -5911,7 +6034,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_spell_igg_mark",
@@ -5921,7 +6047,7 @@
         "quality": "unknown",
         "description": "Заклинание, освещающее цель и делающие её уязвимой для игг-света; особенно опасно для древней Тьмы.",
         "tags": [],
-        "eligibility": "provisional",
+        "eligibility": "confirmed_reward",
         "enabled": false,
         "confidence": "example",
         "sourcePages": [
@@ -5931,7 +6057,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_spell_absorption_of_runes",
@@ -5941,7 +6070,7 @@
         "quality": "unknown",
         "description": "Заклинание, позволяющее отбить любую чужую Руну, включая проклятую.",
         "tags": [],
-        "eligibility": "provisional",
+        "eligibility": "confirmed_reward",
         "enabled": false,
         "confidence": "example",
         "sourcePages": [
@@ -5951,7 +6080,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_spell_chain_of_lightning",
@@ -5961,7 +6093,7 @@
         "quality": "unknown",
         "description": "Заклинание; подробное описание в данном фрагменте не раскрыто.",
         "tags": [],
-        "eligibility": "provisional",
+        "eligibility": "confirmed_reward",
         "enabled": false,
         "confidence": "example",
         "sourcePages": [
@@ -5971,7 +6103,10 @@
         "conditionIds": [],
         "provenance": [
           "observer_reward"
-        ]
+        ],
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Направление пока не классифицировано."
       },
       {
         "id": "observer_item_hunter_knife",
@@ -9042,6 +9177,234 @@
         "gmNote": "Входит в общую добычу после охоты на табун. Прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
+        ]
+      },
+      {
+        "id": "offer_легионная_фляга",
+        "name": "Легионная Фляга",
+        "runeCategory": "ITEM",
+        "quality": "дерево",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка предложена Грохоту за первые десять Червей после выбора категории Предмет. Текст называет все три варианта, но не подтверждает однозначно, какой из них был окончательно выбран.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка предложена Грохоту за первые десять Червей после выбора категории Предмет. Текст называет все три варианта, но не подтверждает однозначно, какой из них был окончательно выбран."
+      },
+      {
+        "id": "offer_зазубренный_нож",
+        "name": "Зазубренный Нож",
+        "runeCategory": "ITEM",
+        "quality": "дерево",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка предложена Грохоту за первые десять Червей после выбора категории Предмет. Текст называет все три варианта, но не подтверждает однозначно, какой из них был окончательно выбран.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка предложена Грохоту за первые десять Червей после выбора категории Предмет. Текст называет все три варианта, но не подтверждает однозначно, какой из них был окончательно выбран."
+      },
+      {
+        "id": "offer_сумка_охотника",
+        "name": "Сумка Охотника",
+        "runeCategory": "ITEM",
+        "quality": "дерево",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка предложена Грохоту за первые десять Червей после выбора категории Предмет. Текст называет все три варианта, но не подтверждает однозначно, какой из них был окончательно выбран.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка предложена Грохоту за первые десять Червей после выбора категории Предмет. Текст называет все три варианта, но не подтверждает однозначно, какой из них был окончательно выбран."
+      },
+      {
+        "id": "offer_заживление",
+        "name": "Заживление",
+        "runeCategory": "ABILITY",
+        "quality": "unknown",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": false,
+        "confidence": "example",
+        "sourceNote": "Тройка предложена Иню после выбора категории Умение в контексте Великой Охоты; выбран Тепловое Зрение. Точный порог/качество этой выдачи в отрывке не указан.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка предложена Иню после выбора категории Умение в контексте Великой Охоты; выбран Тепловое Зрение. Точный порог/качество этой выдачи в отрывке не указан."
+      },
+      {
+        "id": "offer_тепловое_зрение",
+        "name": "Тепловое Зрение",
+        "runeCategory": "ABILITY",
+        "quality": "unknown",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": false,
+        "confidence": "example",
+        "sourceNote": "Тройка предложена Иню после выбора категории Умение в контексте Великой Охоты; выбран Тепловое Зрение. Точный порог/качество этой выдачи в отрывке не указан.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка предложена Иню после выбора категории Умение в контексте Великой Охоты; выбран Тепловое Зрение. Точный порог/качество этой выдачи в отрывке не указан."
+      },
+      {
+        "id": "offer_храбрость_охотника",
+        "name": "Храбрость Охотника",
+        "runeCategory": "ABILITY",
+        "quality": "unknown",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": false,
+        "confidence": "example",
+        "sourceNote": "Тройка предложена Иню после выбора категории Умение в контексте Великой Охоты; выбран Тепловое Зрение. Точный порог/качество этой выдачи в отрывке не указан.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка предложена Иню после выбора категории Умение в контексте Великой Охоты; выбран Тепловое Зрение. Точный порог/качество этой выдачи в отрывке не указан."
+      },
+      {
+        "id": "offer_ядовитая_устойчивость",
+        "name": "Ядовитая Устойчивость",
+        "runeCategory": "SKILL",
+        "quality": "бронза",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка бронзовых Навыков из пула Великой Охоты за сто Червей. Сигурд прямо объясняет, что за сто Червей Навыки будут соответствующими. Знание Червей выбрано по просьбе Сигурда и затем передано ему; Ядовитая Устойчивость тематически связана с противодействием токсинам, Вибросенсорика — общая способность обнаружения.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка бронзовых Навыков из пула Великой Охоты за сто Червей. Сигурд прямо объясняет, что за сто Червей Навыки будут соответствующими. Знание Червей выбрано по просьбе Сигурда и затем передано ему; Ядовитая Устойчивость тематически связана с противодействием токсинам, Вибросенсорика — общая способность обнаружения."
+      },
+      {
+        "id": "offer_вибросенсорика",
+        "name": "Вибросенсорика",
+        "runeCategory": "SKILL",
+        "quality": "бронза",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка бронзовых Навыков из пула Великой Охоты за сто Червей. Сигурд прямо объясняет, что за сто Червей Навыки будут соответствующими. Знание Червей выбрано по просьбе Сигурда и затем передано ему; Ядовитая Устойчивость тематически связана с противодействием токсинам, Вибросенсорика — общая способность обнаружения.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка бронзовых Навыков из пула Великой Охоты за сто Червей. Сигурд прямо объясняет, что за сто Червей Навыки будут соответствующими. Знание Червей выбрано по просьбе Сигурда и затем передано ему; Ядовитая Устойчивость тематически связана с противодействием токсинам, Вибросенсорика — общая способность обнаружения."
+      },
+      {
+        "id": "offer_знание_червей",
+        "name": "Знание Червей",
+        "runeCategory": "SKILL",
+        "quality": "бронза",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка бронзовых Навыков из пула Великой Охоты за сто Червей. Сигурд прямо объясняет, что за сто Червей Навыки будут соответствующими. Знание Червей выбрано по просьбе Сигурда и затем передано ему; Ядовитая Устойчивость тематически связана с противодействием токсинам, Вибросенсорика — общая способность обнаружения.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка бронзовых Навыков из пула Великой Охоты за сто Червей. Сигурд прямо объясняет, что за сто Червей Навыки будут соответствующими. Знание Червей выбрано по просьбе Сигурда и затем передано ему; Ядовитая Устойчивость тематически связана с противодействием токсинам, Вибросенсорика — общая способность обнаружения."
+      },
+      {
+        "id": "offer_травяной_страж",
+        "name": "Травяной Страж",
+        "runeCategory": "CREATURE",
+        "quality": "бронза",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка за бронзовое задание. Контекст — Море Трав и тавры; точная цель задания в данном фрагменте не названа. Варианты явно различаются функциями: защита, нападение и разведка. Призрак Кочевника выбран Фьюри и Грохотом.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка за бронзовое задание. Контекст — Море Трав и тавры; точная цель задания в данном фрагменте не названа. Варианты явно различаются функциями: защита, нападение и разведка. Призрак Кочевника выбран Фьюри и Грохотом.",
+        "sourcePages": [
+          2630,
+          2631
+        ]
+      },
+      {
+        "id": "offer_призрак_кочевника",
+        "name": "Призрак Кочевника",
+        "runeCategory": "CREATURE",
+        "quality": "бронза",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка за бронзовое задание. Контекст — Море Трав и тавры; точная цель задания в данном фрагменте не названа. Варианты явно различаются функциями: защита, нападение и разведка. Призрак Кочевника выбран Фьюри и Грохотом.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка за бронзовое задание. Контекст — Море Трав и тавры; точная цель задания в данном фрагменте не названа. Варианты явно различаются функциями: защита, нападение и разведка. Призрак Кочевника выбран Фьюри и Грохотом.",
+        "sourcePages": [
+          2630,
+          2631
+        ]
+      },
+      {
+        "id": "offer_ветрогон",
+        "name": "Ветрогон",
+        "runeCategory": "CREATURE",
+        "quality": "бронза",
+        "description": "Описание не приведено в доступном фрагменте; требуется дополнить по энциклопедии.",
+        "eligibility": "confirmed_reward",
+        "enabled": true,
+        "confidence": "example",
+        "sourceNote": "Тройка за бронзовое задание. Контекст — Море Трав и тавры; точная цель задания в данном фрагменте не названа. Варианты явно различаются функциями: защита, нападение и разведка. Призрак Кочевника выбран Фьюри и Грохотом.",
+        "provenance": [
+          "observer_reward"
+        ],
+        "potentialObserverRewardCandidate": true,
+        "observerOfferConfirmed": true,
+        "functionalDirection": "unknown",
+        "directionEvidence": "Тройка за бронзовое задание. Контекст — Море Трав и тавры; точная цель задания в данном фрагменте не названа. Варианты явно различаются функциями: защита, нападение и разведка. Призрак Кочевника выбран Фьюри и Грохотом.",
+        "sourcePages": [
+          2630,
+          2631
         ]
       }
     ]
