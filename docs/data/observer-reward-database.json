@@ -479,7 +479,8 @@
       "combatRole",
       "functionalDirection",
       "secondaryDirections",
-      "directionEvidence"
+      "directionEvidence",
+      "directionConfidence"
     ],
     "runeCategoryValues": [
       "PROPERTY",
@@ -5045,8 +5046,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Описание прямо указывает на блокирование физических, энергетических и рунных ударов.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_002",
@@ -5070,8 +5073,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "attack",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Оружие ближнего боя, способное проламывать броню.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_003",
@@ -5095,8 +5100,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "attack",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Дальнобойное оружие для уничтожения противника.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_004",
@@ -5164,8 +5171,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "utility",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Основная описанная функция — маскировка владельца.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_007",
@@ -5189,8 +5198,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "reconnaissance",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Поиск скрытого, изучение и опознание предметов.",
+        "secondaryDirections": [
+          "utility"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_008",
@@ -5214,8 +5227,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "mobility",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Перевозка груза и всадников; также может служить укрытием.",
+        "secondaryDirections": [
+          "support"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_009",
@@ -5239,8 +5256,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "attack",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Боевые действия и уничтожение врагов; также скрытность и прохождение препятствий.",
+        "secondaryDirections": [
+          "mobility"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_010",
@@ -5264,8 +5285,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "support",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Хранение и транспортировка снаряжения, развёртывание укрытия.",
+        "secondaryDirections": [
+          "utility"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_011",
@@ -5288,8 +5313,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "attack",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Боевой охотник, специализирующийся на уничтожении Червей.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_012",
@@ -5313,8 +5340,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "support",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Лечение и нейтрализация токсинов; также создаёт защитный купол.",
+        "secondaryDirections": [
+          "defense"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_013",
@@ -5337,8 +5368,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Может создавать броню для владельца; дополнительно способен атаковать.",
+        "secondaryDirections": [
+          "attack"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_014",
@@ -5361,8 +5396,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "mobility",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Перевозка владельца и перемещение по вертикальным поверхностям.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_015",
@@ -5385,8 +5422,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "reconnaissance",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Разведка и поиск; может собирать Руны и Звёздную Кровь.",
+        "secondaryDirections": [
+          "utility"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_016",
@@ -5409,8 +5450,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "support",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Святилище и доступ к знаниям.",
+        "secondaryDirections": [
+          "utility"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_017",
@@ -5457,8 +5502,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "creation",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Зародыш Домена, который прорастает в Руну-Домен.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_019",
@@ -5481,8 +5528,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "reconnaissance",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Обеспечивает зрение в естественной темноте.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_020",
@@ -5505,8 +5554,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Защищает от токсинов Червей.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_021",
@@ -5528,8 +5579,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Повышает устойчивость кожи к внешним воздействиям.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_022",
@@ -5552,8 +5605,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Позволяет выдерживать давление водяной толщи.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_023",
@@ -5576,8 +5631,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "reconnaissance",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Улучшает зрение в мутной, заиленной или тёмной воде.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_024",
@@ -5600,8 +5657,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "utility",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Обеспечивает дыхание под водой.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_025",
@@ -5624,8 +5683,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "transformation",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Рунное преображение, наделяющее физической мощью.",
+        "secondaryDirections": [
+          "attack"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_026",
@@ -5648,8 +5711,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Создаёт защитную оболочку для владельца и союзников.",
+        "secondaryDirections": [
+          "support"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "rwd_027",
@@ -5672,8 +5739,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "transformation",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Превращает владельца в гигантопитека.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_item_plash_iskatelya",
@@ -5700,8 +5769,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "utility",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Маскировка, бесшумность и планирование.",
+        "secondaryDirections": [
+          "reconnaissance"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_item_amulet_molchaniya",
@@ -5727,8 +5800,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Защищает от червивого шёпота и ментального давления.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_item_igg_strela",
@@ -5754,8 +5829,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "attack",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Предназначена для уничтожения летающей цели.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_creature_child_of_sky",
@@ -5778,8 +5855,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "reconnaissance",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Невидимый разведчик, наблюдающий за землёй и небом.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_creature_rocky_karkh",
@@ -5802,8 +5881,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "attack",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Описан как боец и охотник; также может переносить хозяина.",
+        "secondaryDirections": [
+          "mobility"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_creature_white_krylan",
@@ -5826,8 +5909,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "mobility",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Переносит наездника для дальних воздушных перемещений.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_domain_house_of_cups",
@@ -5849,8 +5934,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "support",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Место отдыха, торговли, бесед и сделок.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_domain_lighthouse_by_sea",
@@ -5872,8 +5959,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "support",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Сокровище с Рунами и охраняющим стражем.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_domain_cursed_sanctuary",
@@ -5919,8 +6008,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Защищает от червивого шёпота и ментального давления.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_item_storm_glove",
@@ -5965,8 +6056,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "support",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Предмет целительского назначения.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_skill_consumption_of_taint",
@@ -5989,8 +6082,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "utility",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Позволяет питаться червивой мощью.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_skill_golden_blood",
@@ -6013,8 +6108,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "defense",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Даёт иммунитет к ядам.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_skill_harmony_of_elements",
@@ -6036,8 +6133,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "attack",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Позволяет создавать комбинированные удары.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_spell_igg_mark",
@@ -6059,8 +6158,10 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "control",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Помечает цель и делает её уязвимой для игг-света.",
+        "secondaryDirections": [],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_spell_absorption_of_runes",
@@ -6082,8 +6183,12 @@
           "observer_reward"
         ],
         "observerOfferConfirmed": true,
-        "functionalDirection": "unknown",
-        "directionEvidence": "Направление пока не классифицировано."
+        "functionalDirection": "control",
+        "directionEvidence": "Редакционная классификация по описанию Руны, не отдельный термин источника. Позволяет отбить чужую Руну, включая проклятую.",
+        "secondaryDirections": [
+          "defense"
+        ],
+        "directionConfidence": "inference"
       },
       {
         "id": "observer_spell_chain_of_lightning",
@@ -9807,8 +9912,13 @@
         "description": "Функция недостаточно описана или требует проверки."
       }
     ],
-    "assignmentPolicy": "Назначать направление только по описанию и подтверждённым сведениям. Не классифицировать автоматически только по названию. Дополнительные функции указывать отдельно.",
-    "evidencePolicy": "Сохранять основание классификации; не выдавать аналитическую классификацию за прямое книжное обозначение."
+    "assignmentPolicy": "Назначать направление только по описанию и подтверждённым сведениям. Не классифицировать автоматически только по названию. Дополнительные функции указывать отдельно. Если классификация выведена из описания, помечать directionConfidence=inference.",
+    "evidencePolicy": "Сохранять основание классификации; не выдавать аналитическую классификацию за прямое книжное обозначение.",
+    "confidenceValues": [
+      "direct",
+      "inference",
+      "unknown"
+    ]
   },
   "categoryAvailabilityModel": {
     "principle": "Категории доступны не автоматически все сразу. Набор зависит от конкретного задания/этапа; подтверждённые сочетания фиксируются как отдельные правила. Неизвестные сочетания нельзя выводить только из ранга.",
