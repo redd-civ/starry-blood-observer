@@ -170,7 +170,7 @@ function drawOptions(){
  if(!pool.length){$("offerStatus").textContent="В базе пока нет допущенных Рун выбранной категории, направления и качества. Другие направления автоматически не подставляются.";return;}
  const context=taskContextText();
  const direct=pool.filter(e=>{const hay=[e.name,e.description,...(e.tags||[])].join(" ").toLowerCase();const terms=context.split(/[^a-zа-яё0-9]+/i).filter(x=>x.length>3);return terms.some(t=>hay.includes(t));});
- drawn=sampleThree(direct.length?direct:pool);
+ drawn=sampleThree(direct.length>=3?direct:pool);
  $("offerStatus").textContent="Найдено вариантов: "+pool.length+". Показано: "+drawn.length+". Выбери одну Руну.";
  $("options").innerHTML=drawn.map((e,i)=>{const direction=(db.functionalDirectionSchema?.controlledVocabulary||[]).find(d=>d.id===(e.functionalDirection||"unknown"));return '<label class="option" data-index="'+i+'"><div class="row"><input type="radio" name="rune" value="'+i+'"><b>Вариант '+(i+1)+'</b></div><h3>'+escapeHtml(e.name)+'</h3><span class="pill">'+escapeHtml(direction?.label||"Направление не установлено")+'</span>'+(e.directionConfidence==="inference"?'<span class="pill">по описанию</span>':'')+'<span class="pill">'+escapeHtml(rankLabel(e.quality))+'</span><p>'+escapeHtml(e.description||"Описание не добавлено.")+'</p></label>';}).join("");
  $("options").querySelectorAll('input[name="rune"]').forEach(r=>r.addEventListener("change",()=>{selected=Number(r.value);$("options").querySelectorAll(".option").forEach(el=>el.classList.toggle("selected",Number(el.dataset.index)===selected));$("confirm").disabled=false;}));
@@ -178,7 +178,8 @@ function drawOptions(){
 $("confirm").addEventListener("click",()=>{
  if(selected<0||!drawn[selected])return;
  const e=drawn[selected];
- $("selectionStatus").textContent="Выбрана Руна: "+e.name+". Остальные два варианта не выдаются.";
+ const fame=$("fameAward").value.trim()||"не указана";const coins=$("coinsAward").value.trim()||"не указаны";
+ $("selectionStatus").textContent="Комплект сформирован: Слава — "+fame+"; Звёздные Монеты — "+coins+"; Руна — "+e.name+". Остальные варианты не выдаются.";
  $("confirm").disabled=true;
 });
 $("direction").addEventListener("change",()=>{selectedDirection=$("direction").value;drawOptions();});
