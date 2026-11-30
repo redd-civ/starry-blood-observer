@@ -69,7 +69,16 @@ function isPoolCandidate(e){
  return (confirmed||potential)&&!!e.runeCategory&&!!e.quality&&e.quality!=="unknown"&&e.quality!=="gold_damaged"&&e.runeClass!=="DRAGON";
 }
 function taskContextText(){
- return ["theme","location","taskProgress","taskType","locationFeatures","target","factors"].map(id=>$(id).value||"").join(" ").toLowerCase();
+ const aliases={
+  theme:{worm_related:"черв червив личинк кокон гнездо игг",ordinary:"обычн",underwater:"подводн вод глубин",aerial:"воздушн небесн полёт",grassland_taur:"море трав тавр трава",observer_technology:"наблюдател технолог кел",igg_tree_growth:"игг-древ росток игг"},
+  location:{settlement:"поселен город деревн",wilderness:"дикая местность лес поле",dungeon:"подземелье пещер тоннел",ruin:"руин развалин",underwater:"подводн вод глубин",aerial:"воздушн небесн высот",space:"космос пустот безвоздушн",domain:"домен",other:""},
+  taskType:{combat:"бой боев атак уничтож враг противник",protection:"защит оборон охран",delivery:"достав установк перенос",exploration:"исслед развед поиск обнаруж",rescue:"спас эвакуац",capture:"захват удерж плен",information_dissemination:"информац распростран сведени"}
+ };
+ return ["theme","location","taskProgress","taskType","locationFeatures","target","factors"].map(id=>{
+  const value=$(id).value||"";
+  const extra=id==="theme"?(aliases.theme[value]||""):id==="location"?(aliases.location[value]||""):id==="taskType"?(aliases.taskType[value]||""):"";
+  return value+" "+extra;
+ }).join(" ").toLowerCase();
 }
 function loadSourceScenarios(){
  const select=$("sourceScenario");
