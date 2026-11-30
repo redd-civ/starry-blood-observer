@@ -6564,7 +6564,13 @@
         "eligibility": "candidate_not_yet_verified",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [
+          "attack"
+        ],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Навык одновременно исцеляет владельца и наносит вред врагам; основная функция поддержки по описанию."
       },
       {
         "id": "loot_orin_2",
@@ -6585,7 +6591,11 @@
         "eligibility": "candidate_not_yet_verified",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "transformation",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Временно меняет форму/состояние тела владельца."
       },
       {
         "id": "loot_orin_3",
@@ -7340,7 +7350,13 @@
         "eligibility": "candidate_not_yet_verified",
         "provenance": [
           "combat_loot"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [
+          "attack"
+        ],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Временно усиливает владельца, поглощая силу побеждённого."
       },
       {
         "id": "loot_rezchiki_gon",
@@ -7484,7 +7500,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "wild_ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "mobility",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Облегчает передвижение за счёт невесомости."
       },
       {
         "id": "loot_unnamed_ascendant_development",
@@ -7664,7 +7684,13 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "defense",
+        "secondaryDirections": [
+          "support"
+        ],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Защитный эффект с целительным компонентом."
       },
       {
         "id": "loot_water_body",
@@ -7682,7 +7708,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "transformation",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Превращает тело владельца в воду."
       },
       {
         "id": "loot_triglav_claw",
@@ -7700,7 +7730,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "attack",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Оружие из когтя чудовища."
       },
       {
         "id": "loot_silver_geyser",
@@ -7718,7 +7752,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Создаёт чистую питьевую воду."
       },
       {
         "id": "loot_star_seeker",
@@ -7736,7 +7774,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Ускоряет восполнение Звёздной Крови."
       },
       {
         "id": "loot_bolotnitsa",
@@ -7754,7 +7796,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "mobility",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Подводный транспорт."
       },
       {
         "id": "loot_property_development_silver",
@@ -7790,7 +7836,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "transformation",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Руна-Свойство Изменение; направление выведено из назначения свойства."
       },
       {
         "id": "loot_property_enhance_silver",
@@ -7808,7 +7858,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Руна-Свойство Усиление; направление выведено из усиления другого объекта."
       },
       {
         "id": "loot_property_transform_silver",
@@ -7826,7 +7880,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "transformation",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Руна-Свойство Превращение."
       },
       {
         "id": "loot_vershitel_development",
@@ -7880,7 +7938,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "control",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Позволяет воздействовать на материальные объекты усилием воли."
       },
       {
         "id": "loot_vershitel_enhancement",
@@ -7898,7 +7960,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Усиливает другую Руну-Существо дополнительной способностью."
       },
       {
         "id": "loot_pozhiratel_change",
@@ -7916,7 +7982,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "transformation",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Золотая Руна-Свойство Изменение."
       },
       {
         "id": "loot_pozhiratel_enhancement_probable",
@@ -8044,7 +8114,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Руна-Свойство Усиление."
       },
       {
         "id": "loot_drak_pterosaur_element_air",
@@ -8170,7 +8244,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "transformation",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Трансформирует Восходящего в крупное летающее существо."
       },
       {
         "id": "loot_blackwing_dark_cargon_swarm",
@@ -8206,7 +8284,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Руна-Свойство Связь; конкретный эффект в записи не раскрыт."
       },
       {
         "id": "loot_blackwing_merge",
@@ -8224,7 +8306,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "transformation",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Руна-Свойство Слияние."
       },
       {
         "id": "loot_blackwing_light_sleep",
@@ -8278,7 +8364,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Энергетическая таблетка для восстановления/поддержания сил."
       },
       {
         "id": "loot_blackwing_safe_fall",
@@ -8296,7 +8386,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "defense",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Обеспечивает безопасное падение."
       },
       {
         "id": "loot_blackwing_full_invisibility",
@@ -8314,7 +8408,13 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "defense",
+        "secondaryDirections": [
+          "reconnaissance"
+        ],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Невидимость защищает от обнаружения и может применяться для разведки."
       },
       {
         "id": "loot_blackwing_void_cloak",
@@ -8332,7 +8432,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "defense",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Защищает от холода и пустоты."
       },
       {
         "id": "loot_morkan_living_fortress",
@@ -8350,7 +8454,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "defense",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Название и тип Умения указывают на оборонительную крепость; подробности в записи не раскрыты."
       },
       {
         "id": "loot_morkan_destroyer",
@@ -8368,7 +8476,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "attack",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Название Умения указывает на разрушительное/боевое назначение; подробности в записи не раскрыты."
       },
       {
         "id": "loot_morkan_black_serum",
@@ -8458,7 +8570,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "attack",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Оружие с руническими усилениями."
       },
       {
         "id": "loot_mother_development",
@@ -8494,7 +8610,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "control",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Усиливает телепатические и ментальные способности."
       },
       {
         "id": "loot_mother_pheromones",
@@ -8512,7 +8632,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "control",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Создаёт метку, привлекающую отродий Червей."
       },
       {
         "id": "loot_imaго_biolocation",
@@ -8530,7 +8654,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "reconnaissance",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Пространственное чутьё служит обнаружению и ориентированию."
       },
       {
         "id": "loot_imaго_aloe_claw",
@@ -8692,7 +8820,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "other_world_find"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Руна-Свойство Усиление."
       },
       {
         "id": "loot_onora_trade_agent",
@@ -8710,7 +8842,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Торговый представитель обеспечивает торговое взаимодействие."
       },
       {
         "id": "loot_onora_dragon_soul_cage",
@@ -8728,7 +8864,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "control",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Запечатанная клетка удерживает/содержит драконьи души; это не Драконья Руна."
       },
       {
         "id": "loot_onora_snake_mask",
@@ -8764,7 +8904,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "mobility",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Разлом обеспечивает пространственный переход."
       },
       {
         "id": "loot_onora_sucking_whirlwind",
@@ -8782,7 +8926,13 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "attack",
+        "secondaryDirections": [
+          "control"
+        ],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Втягивающий вихрь оказывает активное воздействие на цели; точные детали требуют уточнения."
       },
       {
         "id": "loot_onora_all_purity",
@@ -8818,7 +8968,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "attack",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Луч Небесного Огня — направленное боевое воздействие."
       },
       {
         "id": "loot_onora_star_sleep_elixir",
@@ -8836,7 +8990,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Эликсир сна; вспомогательное применение."
       },
       {
         "id": "loot_onora_shadow_hand",
@@ -8854,7 +9012,13 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "control",
+        "secondaryDirections": [
+          "attack"
+        ],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Рука Теней — воздействие/манипуляция; точные боевые свойства не раскрыты."
       },
       {
         "id": "loot_onora_crystalloid_archdragon",
@@ -8872,7 +9036,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "attack",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Руна-Существо; направление предварительно отнесено к боевому по названию, требует описания."
       },
       {
         "id": "loot_onora_debaucher_blood",
@@ -8908,7 +9076,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "reconnaissance",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Око предназначено для наблюдения/обнаружения по названию; описание требует проверки."
       },
       {
         "id": "loot_onora_hundred_noble_scents",
@@ -8926,7 +9098,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "utility",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Специализированное практическое применение не раскрыто."
       },
       {
         "id": "loot_onora_thousand_outfits",
@@ -8944,7 +9120,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "utility",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Практическое применение, связанное с одеждой/нарядами."
       },
       {
         "id": "loot_onora_void_sphere",
@@ -8980,7 +9160,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Слуги обеспечивают вспомогательные функции."
       },
       {
         "id": "loot_onora_corps_key",
@@ -8998,7 +9182,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "utility",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Ключ служит доступу/открытию."
       },
       {
         "id": "loot_onora_message",
@@ -9016,7 +9204,13 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "support",
+        "secondaryDirections": [
+          "reconnaissance"
+        ],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Послание обеспечивает передачу информации."
       },
       {
         "id": "loot_onora_hartland_portal",
@@ -9034,7 +9228,11 @@
         "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "shard_fragment"
-        ]
+        ],
+        "functionalDirection": "mobility",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Портал обеспечивает перемещение."
       },
       {
         "id": "loot_karkh_development",
@@ -9232,7 +9430,11 @@
         "gmNote": "Происхождение — метаданные; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "utility",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Ключ Колонны Ветров; назначение связано с доступом к объекту."
       },
       {
         "id": "loot_mother_venom_spit",
@@ -9250,7 +9452,11 @@
         "gmNote": "Происхождение — метаданные; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "attack",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Ядовитый плевок — непосредственное атакующее воздействие."
       },
       {
         "id": "loot_mother_enhancement",
@@ -9343,7 +9549,11 @@
         "gmNote": "Входит в общую добычу после охоты на табун. Прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "attack",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Звериная Мощь связана с боевой мощью альфа-тавра."
       },
       {
         "id": "offer_легионная_фляга",
