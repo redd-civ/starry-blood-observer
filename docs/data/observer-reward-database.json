@@ -12305,7 +12305,8 @@
     "categoriesWithoutEligibleRunes": [
       "PORTAL",
       "SAGA"
-    ]
+    ],
+    "categoryCoverageNote": "PORTAL и SAGA имеют 0 автоматически доступных Рун, но в runeRegistry присутствуют известные записи: Огненный Куб и Хартленд Корпуса (PORTAL), Послание Оноры (SAGA). Нулевой показатель отражает блокировку по недостающим параметрам, а не отсутствие таких Рун в каталоге."
   },
   "runePoolReviewQueue": {
     "generatedAt": "2026-11-30",
@@ -16855,5 +16856,58 @@
         "sourcePages": []
       }
     ]
+  },
+  "categoryCoverageReview": {
+    "generatedAt": "2026-11-30",
+    "status": "source_inventory_review",
+    "principle": "Нулевое число автоматически доступных Рун в категории не означает отсутствия известных записей этой категории. Следует отдельно учитывать наличие записи, прямое свидетельство категории, качество, состояние слотов и допуск.",
+    "categories": {
+      "PORTAL": {
+        "automaticallyEligible": 0,
+        "knownRegistryEntries": [
+          {
+            "id": "loot_orin_10",
+            "name": "Огненный Куб",
+            "category": "PORTAL",
+            "quality": "unknown",
+            "slotState": "UNKNOWN",
+            "eligibility": "candidate_not_yet_verified",
+            "sourcePages": [
+              113,
+              114
+            ],
+            "description": "Руна-Портал; ведёт в Огненный Куб."
+          },
+          {
+            "id": "loot_onora_hartland_portal",
+            "name": "Хартленд Корпуса",
+            "category": "PORTAL",
+            "quality": "серебро",
+            "slotState": "UNKNOWN",
+            "eligibility": "candidate_not_yet_verified",
+            "sourcePages": "3015",
+            "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах."
+          }
+        ],
+        "conclusion": "Есть как минимум две записи категории Портал. Обе пока не допущены: у Огненного Куба неизвестно качество и состояние слотов; у Хартленда Корпуса качество серебро, но состояние слотов неизвестно."
+      },
+      "SAGA": {
+        "automaticallyEligible": 0,
+        "knownRegistryEntries": [
+          {
+            "id": "loot_onora_message",
+            "name": "Послание Оноры",
+            "category": "SAGA",
+            "quality": "серебро",
+            "slotState": "UNKNOWN",
+            "eligibility": "candidate_not_yet_verified",
+            "sourcePages": "3015-3017",
+            "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах."
+          }
+        ],
+        "conclusion": "Есть запись Послание Оноры с категорией Сага и серебряным качеством. Состояние слотов неизвестно, поэтому автоматический допуск преждевременен."
+      }
+    },
+    "nextReview": "Проверить первоисточник и энциклопедические записи по страницам 113–114 и 3015–3017: описания, качество, базовые слоты и точную механику. Не назначать неизвестные параметры по названию."
   }
 }
