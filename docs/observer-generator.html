@@ -18,13 +18,13 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 <body><main>
 <a href="../index.html">← На главную</a>
 <h1>Генератор наград Наблюдателя</h1>
-<p class="lead">Игрок задаёт ранг и контекст задания. Наблюдатель формирует доступные категории, предлагает три подходящие Руны выбранной категории, а игрок выбирает одну.</p>
-<div class="notice"><b>Принцип работы.</b> Ранг задаёт игрок — генератор не рассчитывает его по сложности задания. Категории доступны не всегда все. Если для контекста пока нет подтверждённого правила, генератор не будет выдумывать список.</div>
+<p class="lead">Игрок задаёт ранг и контекст выполненного задания. Генератор формирует Славу и Звёздные Монеты, затем предлагает выбрать категорию, направление и одну из доступных Рун.</p>
+<div class="notice"><b>Принцип работы.</b> Ранг задаёт игрок — генератор не рассчитывает его по сложности задания. Числовые диапазоны предварительные. Категории доступны не всегда все; направление выбирается отдельно внутри категории. Генератор не проверяет выполнение задания.</div>
 
 <section class="panel">
 <span class="step">Этап 1</span><h2>Параметры задания</h2>
 <div class="grid">
- <div class="field"><label for="rank">Ранг задания</label><select id="rank"><option value="">Выберите ранг</option><option value="дерево">Дерево</option><option value="бронза">Бронза</option><option value="серебро">Серебро</option><option value="золото">Золото</option></select></div>
+ <div class="field"><label for="rank">Ранг задания</label><select id="rank"><option value="">Выберите ранг</option><option value="дерево">Дерево</option><option value="бронза">Бронза</option><option value="серебро">Серебро</option><option value="золото">Золото</option><option value="небо">Небо</option></select></div>
  <div class="field"><label for="theme">Тематика задания</label><select id="theme"><option value="">Выберите тематику</option><option value="worm_related">Задание, связанное с Червями</option><option value="ordinary">Обычное задание</option><option value="underwater">Подводная среда</option><option value="aerial">Воздушная среда</option><option value="grassland_taur">Море Трав и тавры</option><option value="observer_technology">Технологии Наблюдателя</option><option value="igg_tree_growth">Росток Игг-Древа</option><option value="other">Другая тематика</option></select></div>
  <div class="field"><label for="location">Тип локации</label><select id="location"><option value="">Выберите тип локации</option><option value="settlement">Поселение</option><option value="wilderness">Дикая местность</option><option value="dungeon">Подземелье / комплекс</option><option value="ruin">Руины</option><option value="underwater">Под водой</option><option value="aerial">Воздушное пространство</option><option value="space">Космос</option><option value="domain">Домен</option><option value="other">Другое</option></select></div>
  <div class="field"><label for="taskProgress">Этап / объём задания</label><input id="taskProgress" placeholder="Например: 10/10, 100/100, 1000 уничтоженных целей"></div>
@@ -39,14 +39,22 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 <p class="small">Категории определяются по подтверждённым правилам, совпадающим с выбранной тематикой, характером, рангом, этапом и целью задания. Тип локации и дополнительные факторы участвуют в тематическом подборе Рун; их влияние на доступность категорий будет добавляться только при наличии подтверждений.</p>
 </section>
 
-<section class="panel">
-<span class="step">Этап 2</span><h2>Доступные категории награды</h2>
+<section class="panel" id="numericRewards">
+<span class="step">Этап 2</span><h2>Слава и Звёздные Монеты</h2>
+<p class="small">Предварительные рабочие диапазоны, не точная книжная формула. Для неизвестных значений можно ввести сумму вручную.</p>
+<div class="grid"><div class="field"><label for="fameAward">Слава</label><input id="fameAward" type="number" min="0" step="1" placeholder="Не установлено"></div><div class="field"><label for="coinsAward">Звёздные Монеты</label><input id="coinsAward" type="number" min="0" step="1" placeholder="Не установлено"></div></div>
+<p class="status" id="numericRange" aria-live="polite">Выбери ранг задания, чтобы увидеть рабочие диапазоны.</p>
+<div class="row"><button id="generateNumbers" class="primary" type="button" disabled>Сформировать числовую выплату</button><span class="small" id="numericStatus" aria-live="polite"></span></div></section>
+<section class="panel"><span class="step">Этап 3</span><h2>Доступные категории награды</h2>
 <p class="status" id="categoryStatus" aria-live="polite">Сначала заполни параметры задания и выбери подтверждённый пример, если он подходит.</p>
 <div id="categories" class="category-list"></div>
 </section>
 
 <section class="panel">
-<span class="step">Этап 3</span><h2>Три варианта Руны</h2>
+<span class="step">Этап 4</span><h2>Функциональное направление</h2>
+<p class="status" id="directionStatus">Сначала выбери категорию Руны.</p>
+<div class="field" id="directionField" style="max-width:420px"><label for="direction">Направление внутри выбранной категории</label><select id="direction" disabled><option value="">Сначала выбери категорию</option><option value="attack">Нападение</option><option value="defense">Защита</option><option value="other">Другое</option></select></div></section>
+<section class="panel"><span class="step">Этап 5</span><h2>Варианты Руны</h2>
 <p class="status" id="offerStatus" aria-live="polite">Выбери категорию награды.</p>
 <div id="options" class="options"></div>
 <div class="row" style="margin-top:14px"><button class="primary" id="confirm" disabled>Выбрать эту Руну</button><span class="status" id="selectionStatus" aria-live="polite"></span></div>
@@ -58,9 +66,9 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 "use strict";
 const DATA_URL="data/observer-reward-database.json";
 const $=id=>document.getElementById(id);
-let db=null,availableCategories=[],drawn=[],selected=-1,selectedCategory="";
+let db=null,availableCategories=[],drawn=[],selected=-1,selectedCategory="",selectedDirection="";
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rankLabel=v=>({дерево:"Дерево",бронза:"Бронза",серебро:"Серебро",золото:"Золото"}[v]||v);
+const rankLabel=v=>({дерево:"Дерево",бронза:"Бронза",серебро:"Серебро",золото:"Золото",небо:"Небо"}[v]||v);
 const categoryLabel=id=>(db.runeCategories.find(c=>c.id===id)||{}).label||id;
 function isPoolCandidate(e){
  const status=e.eligibility;
@@ -117,7 +125,7 @@ function getMatchedRule(){
 }
 function renderCategories(){
  const match=getMatchedRule();
- availableCategories=[];selectedCategory="";drawn=[];selected=-1;
+ availableCategories=[];selectedCategory="";selectedDirection="";drawn=[];selected=-1;$("direction").value="";$("direction").disabled=true;$("directionStatus").textContent="Сначала выбери категорию Руны.";
  $("options").innerHTML="";$("categories").innerHTML="";
  $("confirm").disabled=true;
  $("offerStatus").textContent="Выбери категорию награды.";
@@ -141,7 +149,7 @@ function renderCategories(){
   const count=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===id&&e.quality===$("rank").value).length;
   return '<label class="category"><input type="radio" name="category" value="'+escapeHtml(id)+'"><span>'+escapeHtml(categoryLabel(id))+' <span class="small">('+count+' вариантов в базе)</span></span></label>';
  }).join("");
- $("categories").querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener("change",()=>{selectedCategory=r.value;renderCategoriesSelection();drawOptions();}));
+ $("categories").querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener("change",()=>{selectedCategory=r.value;selectedDirection="";$("direction").disabled=false;$("direction").value="";$("directionStatus").textContent="Категория выбрана: "+categoryLabel(selectedCategory)+". Теперь выбери направление внутри неё.";$("offerStatus").textContent="Выбери направление внутри выбранной категории.";$("options").innerHTML="";renderCategoriesSelection();}));
 }
 function renderCategoriesSelection(){
  $("categories").querySelectorAll(".category").forEach(el=>el.classList.toggle("selected",el.querySelector("input").checked));
@@ -151,47 +159,20 @@ function shuffle(items){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
  return a;
 }
-function chooseCandidates(pool,fallbackPool=pool){
- const result=[],directions=new Set();
- const addDistinct=(items)=>{
-  for(const e of shuffle(items)){
-   const d=e.functionalDirection||"unknown";
-   if(d!=="unknown"&&!directions.has(d)&&!result.some(x=>x.id===e.id)){result.push(e);directions.add(d);}
-   if(result.length===3)return;
-  }
- };
- addDistinct(pool);
- if(result.length<3)addDistinct(fallbackPool.filter(e=>!result.some(x=>x.id===e.id)));
- const fill=[...shuffle(pool),...shuffle(fallbackPool)];
- for(const e of fill){if(!result.some(x=>x.id===e.id))result.push(e);if(result.length===3)break;}
- return result;
-}
+function directionGroup(e){const d=e.functionalDirection||"unknown";return d==="attack"?"attack":d==="defense"?"defense":"other";}
+function sampleThree(items){return shuffle(items).slice(0,3);}
 function drawOptions(){
  drawn=[];selected=-1;$("confirm").disabled=true;$("selectionStatus").textContent="";$("options").innerHTML="";
- if(!selectedCategory){$("offerStatus").textContent="Выбери категорию награды.";return;}
+ if(!selectedCategory){$("offerStatus").textContent="Сначала выбери категорию Руны.";return;}
+ if(!selectedDirection){$("offerStatus").textContent="Теперь выбери направление внутри категории.";return;}
  const q=$("rank").value;
- let pool=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q);
- if(!pool.length){
-  $("offerStatus").textContent="В базе пока нет допущенных Рун категории «"+categoryLabel(selectedCategory)+"» с рангом «"+rankLabel(q)+"».";
-  return;
- }
+ const pool=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q&&directionGroup(e)===selectedDirection);
+ if(!pool.length){$("offerStatus").textContent="В базе пока нет допущенных Рун выбранной категории, направления и качества. Другие направления автоматически не подставляются.";return;}
  const context=taskContextText();
- const direct=pool.filter(e=>{
-  const hay=[e.name,e.description,...(e.tags||[])].join(" ").toLowerCase();
-  const terms=context.split(/[^a-zа-яё0-9]+/i).filter(x=>x.length>3);
-  return terms.some(t=>hay.includes(t));
- });
- const source=direct.length>=3?direct:pool;
- drawn=chooseCandidates(source,pool);
- if(drawn.length<3){
-  $("offerStatus").textContent="В базе найдено только "+drawn.length+" подходящих вариантов. Генератор показывает все найденные Руны и не добавляет неподходящие ради заполнения тройки.";
- }else{
-  $("offerStatus").textContent="Выбери одну из трёх предложенных Рун. Направления показываются, если они установлены по описанию. Некоторые классификации являются редакционными выводами, а не терминами источника.";
- }
- $("options").innerHTML=drawn.map((e,i)=>{
-  const direction=(db.functionalDirectionSchema?.controlledVocabulary||[]).find(d=>d.id===(e.functionalDirection||"unknown"));
-  return '<label class="option" data-index="'+i+'"><div class="row"><input type="radio" name="rune" value="'+i+'"><b>Вариант '+(i+1)+'</b></div><h3>'+escapeHtml(e.name)+'</h3><span class="pill">'+escapeHtml(direction?.label||"Направление не установлено")+'</span>'+(e.directionConfidence==="inference"?'<span class="pill">по описанию</span>':'')+'<span class="pill">'+escapeHtml(rankLabel(e.quality))+'</span><p>'+escapeHtml(e.description||"Описание не добавлено.")+'</p></label>';
- }).join("");
+ const direct=pool.filter(e=>{const hay=[e.name,e.description,...(e.tags||[])].join(" ").toLowerCase();const terms=context.split(/[^a-zа-яё0-9]+/i).filter(x=>x.length>3);return terms.some(t=>hay.includes(t));});
+ drawn=sampleThree(direct.length?direct:pool);
+ $("offerStatus").textContent="Найдено вариантов: "+pool.length+". Показано: "+drawn.length+". Выбери одну Руну.";
+ $("options").innerHTML=drawn.map((e,i)=>{const direction=(db.functionalDirectionSchema?.controlledVocabulary||[]).find(d=>d.id===(e.functionalDirection||"unknown"));return '<label class="option" data-index="'+i+'"><div class="row"><input type="radio" name="rune" value="'+i+'"><b>Вариант '+(i+1)+'</b></div><h3>'+escapeHtml(e.name)+'</h3><span class="pill">'+escapeHtml(direction?.label||"Направление не установлено")+'</span>'+(e.directionConfidence==="inference"?'<span class="pill">по описанию</span>':'')+'<span class="pill">'+escapeHtml(rankLabel(e.quality))+'</span><p>'+escapeHtml(e.description||"Описание не добавлено.")+'</p></label>';}).join("");
  $("options").querySelectorAll('input[name="rune"]').forEach(r=>r.addEventListener("change",()=>{selected=Number(r.value);$("options").querySelectorAll(".option").forEach(el=>el.classList.toggle("selected",Number(el.dataset.index)===selected));$("confirm").disabled=false;}));
 }
 $("confirm").addEventListener("click",()=>{
@@ -200,11 +181,16 @@ $("confirm").addEventListener("click",()=>{
  $("selectionStatus").textContent="Выбрана Руна: "+e.name+". Остальные два варианта не выдаются.";
  $("confirm").disabled=true;
 });
-["rank","theme","location","taskProgress","taskType","locationFeatures","target","factors","sourceScenario"].forEach(id=>$(id).addEventListener("change",renderCategories));
+$("direction").addEventListener("change",()=>{selectedDirection=$("direction").value;drawOptions();});
+const provisionalRanges={дерево:{fame:null,coins:null,labels:"Дерево: числовые выплаты пока не установлены."},бронза:{fame:[3,5],coins:[1,5],labels:"Бронза — Слава 3–5; Звёздные Монеты 1–5."},серебро:{fame:[10,10],coins:[10,25],labels:"Серебро — около 10 Славы; Звёздные Монеты 10–25."},золото:{fame:[100,100],coins:[100,500],labels:"Золото — около 100 Славы; Звёздные Монеты 100–500."},небо:{fame:null,coins:[1000,null],labels:"Небо — Слава не установлена; Звёздные Монеты от 1000 (верхняя граница неизвестна)."}};
+function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function refreshNumericRange(){const rank=$("rank").value,range=provisionalRanges[rank];$("fameAward").value="";$("coinsAward").value="";$("numericRange").textContent=range?range.labels:"Выбери ранг задания.";$("numericStatus").textContent="";$("generateNumbers").disabled=!range;}
+$("generateNumbers").addEventListener("click",()=>{const range=provisionalRanges[$("rank").value];if(!range)return;if(range.fame)$("fameAward").value=randomInt(range.fame[0],range.fame[1]);if(range.coins)$("coinsAward").value=range.coins[1]===null?range.coins[0]:randomInt(range.coins[0],range.coins[1]);$("numericStatus").textContent="Выплата сформирована по предварительным диапазонам. Неизвестные значения оставлены для ручного ввода.";});
+["rank","theme","location","taskProgress","taskType","locationFeatures","target","factors","sourceScenario"].forEach(id=>$(id).addEventListener("change",()=>{renderCategories();if(id==="rank")refreshNumericRange();}));
 async function init(){
  const response=await fetch(DATA_URL);
  if(!response.ok)throw new Error("Не удалось загрузить базу наград.");
- db=await response.json();loadSourceScenarios();
+ db=await response.json();loadSourceScenarios();refreshNumericRange();
  $("categoryStatus").textContent="Заполни параметры задания и выбери подходящий подтверждённый пример, чтобы получить список категорий.";
 }
 init().catch(e=>{$("categoryStatus").textContent="Ошибка загрузки базы: "+e.message;});
