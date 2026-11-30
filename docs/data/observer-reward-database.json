@@ -1401,13 +1401,13 @@
       "quality": "дерево",
       "description": "Обычный охотничий нож, используемый для разделки Червей.",
       "tags": [],
-      "eligibility": "provisional",
-      "enabled": false,
-      "confidence": "example",
+      "eligibility": "confirmed_reward",
+      "enabled": true,
+      "confidence": "confirmed",
       "sourcePages": [
         125
       ],
-      "sourceNote": "Конкретная выбранная деревянная награда Наблюдателя; тройка альтернатив в тексте не перечислена.",
+      "sourceNote": "Конкретная выбранная деревянная награда Наблюдателя; тройка альтернатив в тексте не перечислена. Факт выдачи подтверждён; альтернативы наградной тройки в эпизоде не перечислены.",
       "conditionIds": []
     },
     {
@@ -1420,13 +1420,13 @@
       "tags": [
         "igg_effect"
       ],
-      "eligibility": "provisional",
-      "enabled": false,
-      "confidence": "example",
+      "eligibility": "confirmed_reward",
+      "enabled": true,
+      "confidence": "confirmed",
       "sourcePages": [
         125
       ],
-      "sourceNote": "Конкретная выбранная бронзовая награда Наблюдателя; тройка альтернатив в тексте не перечислена.",
+      "sourceNote": "Конкретная выбранная бронзовая награда Наблюдателя; тройка альтернатив в тексте не перечислена. Факт выдачи подтверждён; альтернативы наградной тройки в эпизоде не перечислены.",
       "conditionIds": []
     },
     {
