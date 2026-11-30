@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#121d2a;--panel2:#172535;--line:#29394a;--text:#e8eef5;--muted:#9aabbd;--gold:#d8b66c;--blue:#79b8d8;--green:#55b7a2;--red:#d47e7e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a3042 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:1000px;margin:auto;padding:25px 20px 70px}a{color:var(--blue)}h1{font-size:clamp(2rem,5vw,2.7rem);line-height:1.12;margin:18px 0 8px}h2{font-size:1.2rem;color:var(--gold);margin:0 0 12px}.lead{color:var(--muted);max-width:800px}
+main{max-width:1000px;margin:auto;padding:25px 20px 70px}a{color:var(--blue)}.tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#0d1722}.tool-nav a{padding:9px 14px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.92rem}.tool-nav a:hover{background:#1b2b3b;color:var(--text)}.tool-nav a.active{background:#3a3020;color:#f0d99e;border:1px solid #806a3c;font-weight:650}h1{font-size:clamp(2rem,5vw,2.7rem);line-height:1.12;margin:18px 0 8px}h2{font-size:1.2rem;color:var(--gold);margin:0 0 12px}.lead{color:var(--muted);max-width:800px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label,.muted{font-size:.9rem;color:var(--muted)}
 input,select,textarea{width:100%;border:1px solid #40536a;border-radius:9px;background:#0c1520;color:var(--text);padding:10px 12px;font:inherit}textarea{min-height:90px;resize:vertical}
 button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(--text);padding:10px 15px;font:inherit;cursor:pointer}button.primary{background:#5a4926;border-color:#8a713c;color:#fff1c8}button:disabled{opacity:.45;cursor:not-allowed}
@@ -17,9 +17,10 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 </head>
 <body><main>
 <a href="../index.html">← На главную</a>
+<nav class="tool-nav" aria-label="Инструменты мастера"><a class="active" href="observer-generator.html" aria-current="page">Награды Наблюдателя</a><a href="rune-drop-generator.html">Генератор лута</a></nav>
 <h1>Генератор наград Наблюдателя</h1>
-<p class="lead">Игрок задаёт ранг и контекст выполненного задания. Генератор формирует Славу и Звёздные Монеты, затем предлагает выбрать категорию, направление и одну из доступных Рун.</p>
-<div class="notice"><b>Принцип работы.</b> Ранг задаёт игрок — генератор не рассчитывает его по сложности задания. Числовые диапазоны предварительные. Категории доступны не всегда все; направление выбирается отдельно внутри категории. Генератор не проверяет выполнение задания.</div>
+<p class="lead">Игрок задаёт ранг и контекст выполненного задания. Генератор формирует только награду Наблюдателя: Славу, Звёздные Монеты и одну выбранную игроком Руну. Предметная добыча вынесена на отдельную страницу.</p>
+<div class="notice"><b>Границы инструмента.</b> Здесь нет генерации предметов, материалов или обычной добычи. Для этого используй отдельную страницу «Генератор лута».<br><br><b>Принцип работы.</b> Ранг задаёт игрок — генератор не рассчитывает его по сложности задания. Числовые диапазоны предварительные. Категории доступны не всегда все; направление выбирается отдельно внутри категории. Генератор не проверяет выполнение задания.</div>
 <div class="panel" style="border-color:#8a713c">
  <div class="row" style="align-items:flex-start">
   <input id="testMode" type="checkbox" style="width:auto;margin-top:7px">
