@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Полный каталог Рун — Звёздная Кровь</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--panel:#121d2a;--panel2:#172535;--line:#29394a;--text:#e8eef5;--muted:#9aabbd;--gold:#d8b66c;--blue:#79b8d8;--green:#67c4a4;--red:#d98a8a;--amber:#d9ad66}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a3042 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 20px 70px}a{color:var(--blue)}h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:18px 0 8px}h2{font-size:1.1rem;color:var(--gold);margin:0 0 12px}.lead{color:var(--muted);max-width:900px}.tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#0d1722}.tool-nav a{padding:9px 13px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.9rem}.tool-nav a:hover,.tool-nav a.active{background:#1b2b3b;color:var(--text)}.tool-nav a.active{border:1px solid #806a3c;color:#f0d99e}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:16px 0}.notice{border-left:3px solid var(--gold);background:#211d15;padding:12px 15px;border-radius:8px;color:#e8d6ae}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px}.stat strong{display:block;font-size:1.65rem;line-height:1.2}.stat span{color:var(--muted);font-size:.83rem}.filters{display:grid;grid-template-columns:2fr repeat(4,minmax(130px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:.82rem;color:var(--muted)}input,select{width:100%;border:1px solid #40536a;border-radius:9px;background:#0c1520;color:var(--text);padding:10px 11px;font:inherit}.checkrow{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.9rem;margin-top:12px}.checkrow input{width:auto}.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.muted{color:var(--muted);font-size:.88rem}.rune-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin-top:14px}.rune{background:linear-gradient(145deg,#172535,#101923);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.rune.available{border-left:3px solid var(--green)}.rune.unavailable{border-left:3px solid var(--amber)}.rune h3{font-size:1rem;margin:0 0 7px}.meta{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 9px}.pill{display:inline-block;border:1px solid #40536a;border-radius:20px;padding:2px 8px;color:#b8c8d8;font-size:.75rem}.pill.good{border-color:#34775f;color:#9be0c3}.pill.bad{border-color:#80613a;color:#e7c48e}.pill.test{border-color:#7665a2;color:#d4c7ff}.desc{color:#d2dce6;font-size:.9rem;margin:8px 0}.reason{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;color:#e7c48e;font-size:.84rem}.evidence{color:var(--muted);font-size:.8rem;margin-top:7px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.hidden{display:none!important}button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(--text);padding:9px 13px;font:inherit;cursor:pointer}button:hover{border-color:var(--blue)}@media(max-width:850px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .wide{grid-column:1/-1}}@media(max-width:560px){main{padding:16px 13px 50px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr}.filters .wide{grid-column:auto}.rune-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<a href="../index.html">← На главную</a>
+<nav class="tool-nav" aria-label="Разделы проекта">
+<a href="observer-generator.html">Награды Наблюдателя</a>
+<a href="rune-drop-generator.html">Генератор лута</a>
+<a class="active" href="rune-catalog.html" aria-current="page">Полный каталог Рун</a>
+</nav>
+<h1>Полный каталог Рун</h1>
+<p class="lead">Единый перечень всех Рун, внесённых в основной реестр проекта. Здесь видны как Руны, уже допущенные к выдаче генератором наград Наблюдателя, так и записи, которые пока заблокированы для выдачи. Статус рассчитывается по тем же техническим условиям допуска, что и в генераторе.</p>
+<div class="notice"><b>Важно о статусе.</b> «Пока не допущена» не означает, что Руна в принципе не может быть наградой Наблюдателя. Это означает, что в текущей записи не выполнено одно или несколько условий допуска: должны быть установлены категория, качество и направление, а три базовые ячейки Скрижали должны быть подтверждённо свободны. Истинные Руны и Вечность в рабочий наградной пул не включаются.</div>
+<section class="panel">
+<div class="stats">
+<div class="stat"><strong id="totalCount">—</strong><span>Рун в основном реестре</span></div>
+<div class="stat"><strong id="availableCount">—</strong><span>доступны для выдачи сейчас</span></div>
+<div class="stat"><strong id="blockedCount">—</strong><span>пока не допущены</span></div>
+<div class="stat"><strong id="shownCount">—</strong><span>показано с учётом фильтров</span></div>
+</div>
+</section>
+<section class="panel">
+<h2>Поиск и фильтры</h2>
+<div class="filters">
+<div class="field wide"><label for="search">Поиск по названию, описанию, тегам и ID</label><input id="search" type="search" placeholder="Например: Игг-Молот, защита, observer_..."></div>
+<div class="field"><label for="category">Категория</label><select id="category"><option value="">Все категории</option></select></div>
+<div class="field"><label for="quality">Качество</label><select id="quality"><option value="">Все качества</option><option value="дерево">Дерево</option><option value="бронза">Бронза</option><option value="серебро">Серебро</option><option value="золото">Золото</option><option value="unknown">Не установлено</option><option value="gold_damaged">Повреждённое золото</option></select></div>
+<div class="field"><label for="direction">Направление</label><select id="direction"><option value="">Все направления</option><option value="attack">Нападение</option><option value="defense">Защита</option><option value="other">Другое</option><option value="unknown">Не установлено</option></select></div>
+<div class="field"><label for="status">Статус</label><select id="status"><option value="">Все статусы</option><option value="available">Доступна для выдачи</option><option value="blocked">Пока не допущена</option></select></div>
+</div>
+<label class="checkrow"><input id="showFixtures" type="checkbox"> Показать тестовые заглушки (324 синтетические записи; не являются настоящими Рунами)</label>
+</section>
+<section class="panel">
+<div class="results-head"><div><h2 style="margin-bottom:2px">Перечень Рун</h2><div class="muted" id="resultSummary">Загрузка базы данных…</div></div><button id="reset" type="button">Сбросить фильтры</button></div>
+<div id="runeList" class="rune-list"><div class="empty">Загружаю основной реестр Рун…</div></div>
+</section>
+<p class="muted">Источник данных: основной реестр <code>observer-reward-database.json</code>. Страница не редактирует базу и не меняет доступность Рун. Тестовые заглушки отображаются отдельно и никогда не считаются настоящими наградами.</p>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let db=null,all=[];
+const categories={PROPERTY:"Руна-Свойство",ITEM:"Руна-Предмет",ABILITY:"Руна-Умение",SKILL:"Руна-Навык",CREATURE:"Руна-Существо",SPELL:"Руна-Заклинание",PORTAL:"Руна-Портал",DOMAIN:"Руна-Домен",SAGA:"Руна-Сага"};
+const qualities={дерево:"Дерево",бронза:"Бронза",серебро:"Серебро",золото:"Золото",unknown:"Не установлено",gold_damaged:"Повреждённое золото"};
+const directions={attack:"Нападение",defense:"Защита",other:"Другое",unknown:"Не установлено"};
+const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function directionGroup(e){const d=e.functionalDirection||"unknown";if(d==="attack")return "attack";if(d==="defense")return "defense";return ["support","reconnaissance","mobility","control","creation","transformation","utility","development"].includes(d)?"other":null;}
+function allowed(e){
+ if(e.testFixture)return false;
+ const status=e.eligibility;
+ const eligible=((status==="confirmed_reward"||status==="gm_approved")&&e.enabled===true)||(status==="candidate_not_yet_verified"&&e.potentialObserverRewardCandidate===true);
+ const slots=e.slot_state==="CONFIRMED_EMPTY"&&e.base_slot_count===3&&e.used_base_slots===0;
+ return eligible&&slots&&!!e.runeCategory&&!!categories[e.runeCategory]&&!!e.quality&&e.quality!=="unknown"&&e.quality!=="gold_damaged"&&e.runeClass!=="DRAGON"&&directionGroup(e)!==null;
+}
+function reasons(e){
+ const r=[];
+ const eligibilityOK=((["confirmed_reward","gm_approved"].includes(e.eligibility)&&e.enabled===true)||(e.eligibility==="candidate_not_yet_verified"&&e.potentialObserverRewardCandidate===true));
+ if(!eligibilityOK){
+  if(e.eligibility==="candidate_requires_confirmation")r.push("Требуется подтверждение допуска к наградам.");
+  else if(e.eligibility==="candidate_not_yet_verified")r.push("Кандидат ещё не проверен и не отмечен как потенциальная награда.");
+  else if(e.enabled===false)r.push("Запись отключена в реестре.");
+  else r.push("Статус допуска не соответствует условиям генератора.");
+ }
+ if(!e.runeCategory||!categories[e.runeCategory])r.push("Категория Руны не установлена или не распознана.");
+ if(!e.quality||e.quality==="unknown")r.push("Качество не установлено.");
+ else if(e.quality==="gold_damaged")r.push("Качество отмечено как повреждённое золото и не входит в текущие ранги наград.");
+ if(e.runeClass==="DRAGON")r.push("Руны класса DRAGON исключены из текущего наградного пула.");
+ if(!directionGroup(e))r.push("Функциональное направление не установлено или не классифицировано.");
+ if(e.slot_state==="UNKNOWN"||!e.slot_state)r.push("Состояние базовых ячеек Скрижали неизвестно: свободные слоты не подтверждены.");
+ else if(e.slot_state==="USED")r.push("В базовых ячейках Скрижали уже есть занятые слоты.");
+ else if(e.slot_state!=="CONFIRMED_EMPTY")r.push("Состояние базовых ячеек не подтверждает их полную свободу.");
+ if(e.base_slot_count!==3)r.push("Не подтверждено наличие ровно трёх базовых ячеек.");
+ if(e.used_base_slots!==0)r.push("Количество занятых базовых ячеек не равно нулю.");
+ return r;
+}
+function sourceText(e){const s=e.sourcePages;if(Array.isArray(s))return s.join(", ");return s==null?"":String(s);}
+function render(){
+ const query=$("search").value.trim().toLowerCase(),cat=$("category").value,q=$("quality").value,d=$("direction").value,st=$("status").value,fixtures=$("showFixtures").checked;
+ let rows=all.filter(e=>{
+  const isFixture=e.testFixture===true;
+  if(isFixture&&!fixtures)return false;
+  const text=[e.id,e.name,e.description,...(e.tags||[]),e.sourceNote].join(" ").toLowerCase();
+  if(query&&!text.includes(query))return false;
+  if(cat&&e.runeCategory!==cat)return false;
+  if(q&&(e.quality||"unknown")!==q)return false;
+  const dir=directionGroup(e)||"unknown";
+  if(d&&dir!==d)return false;
+  const ok=allowed(e);
+  if(st==="available"&&!ok)return false;
+  if(st==="blocked"&&ok)return false;
+  return true;
+ });
+ rows.sort((a,b)=>{
+  const ac=categories[a.runeCategory]||"Категория не установлена",bc=categories[b.runeCategory]||"Категория не установлена";
+  return ac.localeCompare(bc,"ru")||String(a.name||"").localeCompare(String(b.name||""),"ru");
+ });
+ $("shownCount").textContent=rows.length;
+ $("resultSummary").textContent="Найдено записей: "+rows.length+". Полный реестр содержит "+all.filter(e=>!e.testFixture).length+" настоящих записей"+(fixtures?" и "+all.filter(e=>e.testFixture).length+" тестовых заглушек.":".");
+ if(!rows.length){$("runeList").innerHTML='<div class="empty">По выбранным условиям ничего не найдено.</div>';return;}
+ $("runeList").innerHTML=rows.map(e=>{
+  const test=e.testFixture===true,ok=allowed(e),catName=categories[e.runeCategory]||e.legacyCategory||"Категория не установлена";
+  const dir=directionGroup(e),dirLabel=dir?directions[dir]:"Не установлено";
+  const quality=qualities[e.quality]||"Не установлено";
+  const why=test?["Синтетическая тестовая запись. Не является настоящей Руной и не участвует в обычной выдаче."]:reasons(e);
+  const src=sourceText(e);
+  return '<article class="rune '+(test?"":ok?"available":"unavailable")+'"><h3>'+escapeHtml(e.name||"Без названия")+'</h3><div class="meta"><span class="pill">'+escapeHtml(catName)+'</span><span class="pill">'+escapeHtml(quality)+'</span><span class="pill">'+escapeHtml(dirLabel)+'</span>'+(test?'<span class="pill test">ТЕСТОВАЯ ЗАГЛУШКА</span>':ok?'<span class="pill good">ДОСТУПНА ДЛЯ ВЫДАЧИ</span>':'<span class="pill bad">ПОКА НЕ ДОПУЩЕНА</span>')+'</div><p class="desc">'+escapeHtml(e.description||"Описание не добавлено.")+'</p>'+(why.length?'<div class="reason"><b>'+(test?"Статус:": "Причина недоступности:")+'</b><ul>'+why.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul></div>':'')+'<div class="evidence">ID: '+escapeHtml(e.id||"—")+(src?' · Страницы источника: '+escapeHtml(src):"")+(e.directionConfidence==="inference"?" · Направление классифицировано по описанию": "")+'</div>'+(e.sourceNote?'<div class="evidence">'+escapeHtml(e.sourceNote)+'</div>':'')+'</article>';
+ }).join("");
+}
+function populateCategories(){
+ const sel=$("category");
+ db.runeCategories.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.label;sel.appendChild(o);});
+}
+async function init(){
+ const res=await fetch("data/observer-reward-database.json");
+ if(!res.ok)throw new Error("Не удалось загрузить базу ("+res.status+").");
+ db=await res.json();
+ all=db.runeRegistry.entries.map(e=>({...e,testFixture:false}));
+ all.push(...(db.testRuneFixtures?.entries||[]).map(e=>({...e,testFixture:true})));
+ const actual=all.filter(e=>!e.testFixture),available=actual.filter(allowed).length;
+ $("totalCount").textContent=actual.length;
+ $("availableCount").textContent=available;
+ $("blockedCount").textContent=actual.length-available;
+ populateCategories();render();
+}
+["search","category","quality","direction","status","showFixtures"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+$("reset").addEventListener("click",()=>{$("search").value="";$("category").value="";$("quality").value="";$("direction").value="";$("status").value="";$("showFixtures").checked=false;render();});
+init().catch(err=>{$("runeList").innerHTML='<div class="empty">Ошибка загрузки каталога: '+escapeHtml(err.message)+'</div>';$("resultSummary").textContent="База данных недоступна.";});
+})();
+</script>
+</body></html>
