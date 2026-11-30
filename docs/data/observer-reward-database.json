@@ -10522,7 +10522,9 @@
       "required": "All conditions present in a rule must match the player's selected task theme/type/rank/progress and target text.",
       "targetTerms": "At least one listed target term must occur in the target description; where multiple terms are listed, all are required.",
       "noFuzzyInference": "Do not infer category availability from location or broad thematic similarity when no explicit rule matches.",
-      "ambiguousMatches": "If more than one equally specific rule matches, require clarification or an explicit scenario selection; do not merge category lists."
+      "ambiguousMatches": "If more than one equally specific rule matches, require clarification or an explicit scenario selection; do not merge category lists.",
+      "scenarioOverride": "If the player explicitly selects a matching sourceScenarioId, use that exact task example's availableRuneCategories and validate its recorded reward rank. This is a manual exact-example selection, not a fuzzy match.",
+      "automaticRules": "Without a selected source example, use only rules with explicit conditions. Examples with no unique matching conditions remain available through the optional exact-example selector and must not be inferred from rank alone."
     }
   },
   "legacyTaskContextSchema": {
