@@ -45,7 +45,7 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 <p class="small">Предварительные рабочие диапазоны, не точная книжная формула. Для неизвестных значений можно ввести сумму вручную.</p>
 <div class="grid"><div class="field"><label for="fameAward">Слава</label><input id="fameAward" type="number" min="0" step="1" placeholder="Не установлено"></div><div class="field"><label for="coinsAward">Звёздные Монеты</label><input id="coinsAward" type="number" min="0" step="1" placeholder="Не установлено"></div></div>
 <p class="status" id="numericRange" aria-live="polite">Выбери ранг задания, чтобы увидеть рабочие диапазоны.</p>
-<div class="row"><button id="generateNumbers" class="primary" type="button" disabled>Сформировать числовую выплату</button><span class="small" id="numericStatus" aria-live="polite"></span></div></section>
+<div class="row"><button id="generateNumbers" class="primary" type="button" disabled>Пересчитать числовую выплату</button><span class="small" id="numericStatus" aria-live="polite"></span></div></section>
 <section class="panel"><span class="step">Этап 3</span><h2>Доступные категории награды</h2>
 <p class="status" id="categoryStatus" aria-live="polite">Сначала заполни параметры задания и выбери подтверждённый пример, если он подходит.</p>
 <div id="categories" class="category-list"></div>
@@ -222,8 +222,8 @@ $("clearHistory").addEventListener("click",()=>{
 });
 const provisionalRanges={дерево:{fame:null,coins:null,labels:"Дерево: числовые выплаты пока не установлены."},бронза:{fame:[3,5],coins:[1,5],labels:"Бронза — Слава 3–5; Звёздные Монеты 1–5."},серебро:{fame:[10,10],coins:[10,25],labels:"Серебро — около 10 Славы; Звёздные Монеты 10–25."},золото:{fame:[100,100],coins:[100,500],labels:"Золото — около 100 Славы; Звёздные Монеты 100–500."},небо:{fame:null,coins:[1000,null],labels:"Небо — Слава не установлена; Звёздные Монеты от 1000 (верхняя граница неизвестна)."}};
 function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
-function refreshNumericRange(){const rank=$("rank").value,range=provisionalRanges[rank];$("fameAward").value="";$("coinsAward").value="";$("numericRange").textContent=range?range.labels:"Выбери ранг задания.";$("numericStatus").textContent="";$("generateNumbers").disabled=!range;}
-$("generateNumbers").addEventListener("click",()=>{const range=provisionalRanges[$("rank").value];if(!range)return;if(range.fame)$("fameAward").value=randomInt(range.fame[0],range.fame[1]);if(range.coins)$("coinsAward").value=range.coins[1]===null?range.coins[0]:randomInt(range.coins[0],range.coins[1]);$("numericStatus").textContent="Выплата сформирована по предварительным диапазонам. Неизвестные значения оставлены для ручного ввода.";});
+function generateNumericValues(){const range=provisionalRanges[$("rank").value];if(!range)return;$("fameAward").value=range.fame?randomInt(range.fame[0],range.fame[1]):"";$("coinsAward").value=range.coins?(range.coins[1]===null?range.coins[0]:randomInt(range.coins[0],range.coins[1])):"";$("numericStatus").textContent="Числовая выплата сформирована по предварительным диапазонам. Можно вручную изменить значения или пересчитать их.";}\nfunction refreshNumericRange(){const rank=$("rank").value,range=provisionalRanges[rank];$("fameAward").value="";$("coinsAward").value="";$("numericRange").textContent=range?range.labels:"Выбери ранг задания.";$("numericStatus").textContent="";$("generateNumbers").disabled=!range;if(range)generateNumericValues();}
+$("generateNumbers").addEventListener("click",generateNumericValues);
 ["rank","theme","location","taskProgress","taskType","locationFeatures","target","factors","sourceScenario"].forEach(id=>$(id).addEventListener("change",()=>{renderCategories();if(id==="rank")refreshNumericRange();}));
 async function init(){
  const response=await fetch(DATA_URL);
