@@ -35,7 +35,8 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
  <div class="field"><label for="target">Цель, объект или противник</label><textarea id="target" placeholder="Кого или что нужно было найти, уничтожить, защитить, доставить или исследовать? Какие у цели свойства?"></textarea></div>
  <div class="field"><label for="factors">Дополнительные факторы</label><textarea id="factors" placeholder="Обстоятельства выполнения, способ действий, опасности, тематические связи и другие важные детали…"></textarea></div>
 </div>
-<p class="small" style="margin-top:12px">Категории определяются по подтверждённым правилам, совпадающим с выбранной тематикой, характером, рангом, этапом и целью задания. Тип локации и дополнительные факторы участвуют в тематическом подборе Рун; их влияние на доступность категорий будет добавляться только при наличии подтверждений.</p>
+<div class="field" style="margin-top:12px"><label for="sourceScenario">Точное совпадение с известным примером (необязательно)</label><select id="sourceScenario"><option value="">Определить по параметрам задания</option></select><p class="small">Выбирай пример только если задание действительно соответствует описанному в источнике эпизоду. Это позволяет использовать точный список категорий даже там, где недостаточно данных для автоматического сопоставления.</p></div>
+<p class="small">Категории определяются по подтверждённым правилам, совпадающим с выбранной тематикой, характером, рангом, этапом и целью задания. Тип локации и дополнительные факторы участвуют в тематическом подборе Рун; их влияние на доступность категорий будет добавляться только при наличии подтверждений.</p>
 </section>
 
 <section class="panel">
@@ -70,7 +71,20 @@ function isPoolCandidate(e){
 function taskContextText(){
  return ["theme","location","taskProgress","taskType","locationFeatures","target","factors"].map(id=>$(id).value||"").join(" ").toLowerCase();
 }
+function loadSourceScenarios(){
+ const select=$("sourceScenario");
+ const examples=(db.taskExamples||[]).filter(e=>Array.isArray(e.availableRuneCategories));
+ select.innerHTML='<option value="">Определить по параметрам задания</option>'+examples.map(e=>'<option value="'+escapeHtml(e.id)+'">'+escapeHtml(e.task)+' — '+escapeHtml(Array.isArray(e.rewardQuality)?e.rewardQuality.join(", "):e.rewardQuality||"ранг не указан")+'</option>').join("");
+}
 function getMatchedRule(){
+ const scenarioId=$("sourceScenario")?.value;
+ if(scenarioId){
+  const example=(db.taskExamples||[]).find(e=>e.id===scenarioId&&Array.isArray(e.availableRuneCategories));
+  if(!example)return null;
+  const ranks=Array.isArray(example.rewardQuality)?example.rewardQuality:[example.rewardQuality];
+  if(!ranks.includes($("rank").value))return {rankMismatch:true,rule:example};
+  return {rule:{...example,availableCategories:example.availableRuneCategories,taskDescription:example.task}};
+ }
  const q=$("rank").value,theme=$("theme").value,type=$("taskType").value;
  const progress=$("taskProgress").value.trim().toLowerCase().replace(/\s+/g,"");
  const target=$("target").value.toLowerCase();
@@ -101,6 +115,11 @@ function renderCategories(){
  }
  if(!match){
   $("categoryStatus").textContent="Для этого контекста пока нет выбранного подтверждённого правила доступности категорий. Необходимо добавить правило на основании источника или решение мастера.";
+  $("categories").innerHTML="";return;
+ }
+ if(match.rankMismatch){
+  const expected=Array.isArray(match.rule.rewardQuality)?match.rule.rewardQuality.join(" / "):match.rule.rewardQuality;
+  $("categoryStatus").textContent="Выбранный пример относится к рангу «"+rankLabel(expected)+"», а в запросе указан «"+rankLabel($("rank").value)+"». Выбери соответствующий ранг или убери выбор точного примера.";
   $("categories").innerHTML="";return;
  }
  availableCategories=match.rule.availableCategories||[];
@@ -163,11 +182,11 @@ $("confirm").addEventListener("click",()=>{
  $("selectionStatus").textContent="Выбрана Руна: "+e.name+". Остальные два варианта не выдаются.";
  $("confirm").disabled=true;
 });
-["rank","theme","location","taskProgress","taskType","locationFeatures","target","factors"].forEach(id=>$(id).addEventListener("change",renderCategories));
+["rank","theme","location","taskProgress","taskType","locationFeatures","target","factors","sourceScenario"].forEach(id=>$(id).addEventListener("change",renderCategories));
 async function init(){
  const response=await fetch(DATA_URL);
  if(!response.ok)throw new Error("Не удалось загрузить базу наград.");
- db=await response.json();
+ db=await response.json();loadSourceScenarios();
  $("categoryStatus").textContent="Заполни параметры задания и выбери подходящий подтверждённый пример, чтобы получить список категорий.";
 }
 init().catch(e=>{$("categoryStatus").textContent="Ошибка загрузки базы: "+e.message;});
