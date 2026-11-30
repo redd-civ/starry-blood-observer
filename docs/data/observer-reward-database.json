@@ -13,87 +13,25 @@
     "Игрок выбирает одну из трёх предложенных Рун. Остальные две не выдаются."
   ],
   "taskContextSchema": {
-    "taskId": "string",
-    "taskName": "string",
-    "taskRank": "unknown | дерево | бронза | серебро | золото | ...",
-    "assignmentScope": "solo | group | people | multiple_peoples | open | unknown",
-    "assignedTo": "array of participant or group identifiers",
-    "participants": [
-      {
-        "participantId": "string",
-        "role": "leader | member | specialist | support | unknown",
-        "contribution": "text or structured assessment"
-      }
-    ],
-    "completion": {
-      "status": "success | partial | failed | abandoned | unknown",
-      "quality": "poor | adequate | good | exceptional | unknown",
-      "objectiveAchieved": "boolean | null",
-      "optionalObjectives": "array",
-      "complications": "array"
-    },
-    "execution": {
-      "locationType": "settlement | wilderness | dungeon | ruin | underwater | aerial | space | domain | other | unknown",
-      "locationName": "string",
-      "environment": [
-        "array of tags: climate, terrain, hazards, dimension, etc."
+    "purpose": "Минимальный контекст запроса награды Руной. Игрок указывает уже известное задание и факторы; генератор не проверяет выполнение, не оценивает заслуги и не рассчитывает другие награды.",
+    "taskId": "optional string",
+    "taskName": "optional string",
+    "taskRank": {
+      "type": "string",
+      "required": true,
+      "selection": "manual",
+      "allowedValues": [
+        "дерево",
+        "бронза",
+        "серебро",
+        "золото"
       ],
-      "method": [
-        "array: combat, stealth, negotiation, research, crafting, rescue, delivery, exploration, etc."
-      ],
-      "danger": "none | low | moderate | high | extreme | unknown",
-      "timePressure": "none | low | high | unknown",
-      "resourcesUsed": [
-        "array"
-      ],
-      "assistance": [
-        "array: allies, tools, artifacts, local factions, etc."
-      ],
-      "locationFeatures": {
-        "type": "array",
-        "description": "Особенности локации: среда, климат, рельеф, опасности, измерение, инфраструктура и другие значимые свойства."
-      }
+      "rule": "Ранг вводит игрок; не рассчитывать и не проверять по сложности задания."
     },
-    "consequences": {
-      "casualties": "number or null",
-      "damage": "none | minor | major | catastrophic | unknown",
-      "rescuedOrProtected": "number or null",
-      "threatsRemoved": "number or null",
-      "discoveries": [
-        "array"
-      ],
-      "socialOrPoliticalImpact": "text"
-    },
-    "adjudication": {
-      "fameAwarded": "number or null — рассчитывается генератором по подтверждённой модели ранга и дополнительных факторов; допускает ручную корректировку мастером. До завершения исследования формулы — null/предварительный расчёт, не выдавать неподтверждённое значение как книжное правило.",
-      "coinsAwarded": "number or null — рассчитывается генератором по подтверждённой модели ранга и дополнительных факторов; допускает ручную корректировку мастером. До завершения исследования формулы — null/предварительный расчёт, не выдавать неподтверждённое значение как книжное правило.",
-      "shameOrPenalty": "text or null",
-      "gmNotes": "text",
-      "fameBefore": "number or null — баланс Славы до обработки задания",
-      "fameAfter": "number or null — баланс Славы после начисления/штрафа",
-      "titleThresholdCheck": "array — результаты проверки достижения подтверждённых порогов Титулов; не формировать случайным выбором",
-      "rewardCalculation": "object — calculationStatus, baseByRank, modifiers, evidenceRefs, gmOverride, finalValue"
-    },
-    "rewardSelection": {
-      "availabilityBasis": "confirmed_rule | gm_decision | unresolved",
-      "selectionNotes": "text",
-      "availableRuneCategories": "array of category IDs from runeCategories",
-      "selectedRuneCategory": "category ID from runeCategories | null"
-    },
-    "taskType": "string — тип/предмет задания, выбирается вручную мастером (например: защита Летоцветов, уничтожение тавров, доставка Ока Наблюдателя, уничтожение Гнезда Червей, спасение/эвакуация, разведка, захват/удержание объекта). Не выводить автоматически из ранга.",
-    "taskTypeSelection": "manual",
-    "taskRankSelection": "manual",
-    "taskThemeSelection": "manual",
-    "taskThemeDescription": "Мастер отмечает тематическую группу задания (Черви / обычное / иное); тематика влияет на относительный вес предложений с Игг-эффектами.",
-    "taskPurpose": "editorial classification: combat | protection | delivery | exploration | information_dissemination | rescue | capture | other | unknown; this field is for classifying the task's purpose, not a confirmed book formula.",
     "taskTheme": {
       "type": "string",
-      "description": "Тематика задания, выбирается игроком из управляемого списка тем. Не рассчитывается автоматически из ранга.",
-      "examples": [
-        "worm_related",
-        "ordinary",
-        "other"
-      ],
+      "required": true,
+      "selection": "manual",
       "allowedValues": [
         {
           "id": "worm_related",
@@ -129,27 +67,69 @@
         }
       ]
     },
+    "taskType": {
+      "type": "string",
+      "required": true,
+      "selection": "manual",
+      "description": "Характер/предмет задания: бой, защита, доставка, исследование, спасение, захват, распространение информации или другое."
+    },
+    "taskProgress": {
+      "type": "string",
+      "required": false,
+      "description": "Этап, объём или измеримый результат; учитывается только в правилах, где прогресс прямо влияет на доступный список категорий."
+    },
+    "execution": {
+      "locationType": {
+        "type": "string",
+        "required": false,
+        "allowedValues": [
+          "settlement",
+          "wilderness",
+          "dungeon",
+          "ruin",
+          "underwater",
+          "aerial",
+          "space",
+          "domain",
+          "other",
+          "unknown"
+        ]
+      },
+      "locationFeatures": {
+        "type": "array|string",
+        "required": false,
+        "description": "Среда, климат, рельеф, опасности, измерение, инфраструктура и иные особенности места."
+      },
+      "locationName": {
+        "type": "string",
+        "required": false
+      }
+    },
     "taskTarget": {
       "type": "object",
-      "description": "Цель задания, объект, существо, противник или явление; включает тип и значимые свойства.",
+      "required": false,
       "fields": {
         "type": "string",
         "name": "string",
         "properties": "array"
-      }
+      },
+      "description": "Цель, объект, существо, противник или явление и его свойства."
     },
     "additionalFactors": {
-      "type": "array",
-      "description": "Дополнительные обстоятельства и тематические связи, которые могут влиять на доступные категории и тематическую уместность Рун."
+      "type": "array|string",
+      "required": false,
+      "description": "Обстоятельства выполнения и тематические связи, влияющие на уместность категорий и Рун."
+    },
+    "sourceScenarioId": {
+      "type": "string",
+      "required": false,
+      "description": "Необязательная ссылка на точный пример из книги, если задание ему соответствует."
     },
     "rewardRequest": {
-      "requestedTaskRank": "дерево | бронза | серебро | золото",
-      "rule": "Ранг вводит игрок; генератор не рассчитывает, не повышает и не проверяет его по сложности задания.",
-      "selectedCategory": "Одна категория из списка, сформированного для контекста задания."
-    },
-    "taskProgress": {
-      "type": "string",
-      "description": "Этап, объём или измеримый результат задания; используется только там, где конкретное правило категорий прямо связывает прогресс с доступным списком."
+      "availableRuneCategories": "array — категории, подтверждённые для конкретного задания/примера; список может быть неполным и не обязан включать все девять.",
+      "selectedRuneCategory": "category ID selected by player from availableRuneCategories",
+      "offeredRunes": "up to three generated candidates of exact requested rank and selected category",
+      "selectedRuneId": "one Rune selected by player; null until chosen"
     }
   },
   "factorRules": [
@@ -493,7 +473,9 @@
       "confirmed_reward",
       "provisional",
       "gm_approved",
-      "excluded"
+      "excluded",
+      "candidate_not_yet_verified",
+      "candidate_requires_confirmation"
     ],
     "confidenceValues": [
       "confirmed",
@@ -1682,11 +1664,12 @@
     ],
     "qualityPolicy": "Качество Руны должно точно совпадать с рангом, указанным игроком. Записи с неизвестным качеством не участвуют.",
     "directionPolicy": "Сначала стремиться предложить три Руны с разными основными функциональными направлениями. Если это невозможно, не подменять кандидатов неподходящими и не придумывать направления; сообщить о недостатке данных/кандидатов.",
-    "candidateHandling": "Использовать общий реестр обычных Рун. Происхождение Руны само по себе не ограничивает её участие. Для автоматического предложения необходим подтверждённый допуск или решение мастера.",
+    "candidateHandling": "Использовать общий реестр обычных Рун. Допуск подтверждённой наградной Руны и потенциального кандидата определяется отдельными условиями; происхождение само по себе не ограничивает участие.",
     "exclusions": "Вечность, Истинные и Драконьи Руны исключены из текущей модели.",
     "contextualMatching": "Использовать тематику задания, локацию, цель и дополнительные факторы для формирования категорий и тематического подбора Рун. Не применять неподтверждённые числовые коэффициенты.",
     "candidateEligibility": "Include ordinary candidate_not_yet_verified entries with potentialObserverRewardCandidate=true when runeCategory and quality are known. Keep their unverified-as-Observer-offer status visible only in internal metadata; do not present them as previously documented offers.",
-    "entryActivationPolicy": "confirmed_reward and gm_approved entries require enabled=true; candidate_not_yet_verified entries may participate when potentialObserverRewardCandidate=true and category/quality are known."
+    "entryActivationPolicy": "confirmed_reward and gm_approved entries require enabled=true; candidate_not_yet_verified entries may participate when potentialObserverRewardCandidate=true and category/quality are known.",
+    "categoryHandling": "Показывать все категории, подтверждённые для задания, даже если в реестре пока нет кандидатов требуемого ранга. Отсутствие пула обнаруживается после выбора категории."
   },
   "evidence": {
     "questDataFile": "quests.json",
@@ -2058,7 +2041,8 @@
       "Не установлено, может ли Титул утрачиваться при снижении Славы ниже порога во всех случаях; есть частный пример потери первого Титула как наказания.",
       "Не установлены все источники начисления Славы и формулы её изменения."
     ],
-    "generatorPolicy": "Генератор задания фиксирует только явно назначенное количество Славы. После изменения общего баланса Славы система отдельно проверяет достижение подтверждённых порогов Титулов. Не выдавать Титул как случайную награду и не выводить неизвестные пороги интерполяцией."
+    "generatorPolicy": "Не используется генератором Рунных наград; хранится как справочная механика Славы и Титулов.",
+    "scopeStatus": "reference_only_not_used_by_observer_rune_reward_generator"
   },
   "fameLedgerSchema": {
     "purpose": "Отдельный журнал изменений Славы, чтобы не смешивать награды за задания с другими источниками её изменения и с присвоением Титулов.",
@@ -2102,7 +2086,8 @@
         ],
         "evidence": "example"
       }
-    ]
+    ],
+    "scopeStatus": "separate_system_not_used_by_observer_rune_reward_generator"
   },
   "offeredTriplets": [
     {
@@ -2440,11 +2425,12 @@
     "rules": [
       "Игрок задаёт ранг задания; генератор использует его без пересчёта и проверки по сложности.",
       "Игрок указывает тематику задания, тип локации, особенности местности, характер задания, цель и дополнительные факторы.",
-      "Наблюдатель формирует список доступных категорий на основании подтверждённых правил для конкретного задания/этапа. Не считать, что все девять категорий доступны всегда.",
-      "В интерфейсе показывать только те категории, для которых одновременно подтверждена доступность и в реестре есть хотя бы одна допущенная Руна требуемого ранга. Категории, подтверждённые источником, но пока не обеспеченные данными, не выдавать за готовые к выбору.",
+      "Наблюдатель формирует список категорий на основании подтверждённого правила для конкретного задания/этапа. Не считать, что все девять категорий доступны всегда.",
+      "Показывать все категории, которые подтверждены для выбранного задания. Не скрывать подтверждённую категорию только потому, что реестр пока не содержит подходящих Рун; при выборе такой категории сообщить об отсутствии кандидатов и не подменять категорию.",
       "Игрок выбирает одну категорию.",
-      "Наблюдатель предлагает до трёх Рун этой категории строго заданного ранга. При наличии достаточного числа классифицированных кандидатов стремиться к различным функциональным направлениям; неизвестные направления не угадывать.",
-      "Если кандидатов меньше трёх, показать все доступные варианты и не добавлять неподходящие записи ради заполнения тройки.",
+      "Наблюдатель предлагает до трёх Рун этой категории строго заданного ранга. В пул входят подтверждённые наградные Руны и обычные потенциальные кандидаты с известными категорией и качеством; происхождение само по себе не исключает Руну.",
+      "При наличии достаточного числа классифицированных кандидатов стремиться к различным функциональным направлениям. Неизвестные направления не угадывать.",
+      "Если кандидатов меньше трёх, показать все доступные варианты; если кандидатов нет, сообщить об этом.",
       "Игрок выбирает одну из предложенных Рун; остальные не выдаются.",
       "Не учитывать текущие Руны, потребности, предпочтения, развитие, личную историю наград или лимиты повторов Восходящего.",
       "Не рассчитывать Славу и Звёздные Монеты в рамках этого генератора; не вести журнал прошлых выборов."
@@ -9989,7 +9975,9 @@
       "Не доказано, что Слава и Монеты всегда равны друг другу.",
       "Нельзя автоматически распределять награду между участниками по числу участников."
     ],
-    "implementationRule": "До завершения исследования хранить численные выплаты как null либо помечать расчёт как provisional. После установления модели генератор рассчитывает Славу и Монеты автоматически; мастер может изменить итог с фиксацией причины и источника."
+    "implementationRule": "Сохраняется как отдельный справочный раздел исследования. Этот генератор не рассчитывает и не показывает Славу или Звёздные Монеты.",
+    "scopeStatus": "out_of_scope_for_observer_rune_reward_generator",
+    "automaticOutputsForThisGenerator": []
   },
   "dropGenerationPolicy": {
     "status": "partially_confirmed",
@@ -10181,7 +10169,8 @@
       },
       "confidence": "direct_book_example",
       "note": "Пять Рун собраны в ходе уничтожения табуна; Звериная Мощь отдельно связана с альфа-тавром. Нельзя считать, что все пять выпали с одной особи. Добыча распределялась между участниками по договорённости."
-    }
+    },
+    "scopeStatus": "separate_loot_generator_not_used_by_observer_rune_reward_generator"
   },
   "functionalDirectionSchema": {
     "field": "functionalDirection",
@@ -10501,5 +10490,188 @@
       "noFuzzyInference": "Do not infer category availability from location or broad thematic similarity when no explicit rule matches.",
       "ambiguousMatches": "If more than one equally specific rule matches, require clarification or an explicit scenario selection; do not merge category lists."
     }
+  },
+  "legacyTaskContextSchema": {
+    "taskId": "string",
+    "taskName": "string",
+    "taskRank": "unknown | дерево | бронза | серебро | золото | ...",
+    "assignmentScope": "solo | group | people | multiple_peoples | open | unknown",
+    "assignedTo": "array of participant or group identifiers",
+    "participants": [
+      {
+        "participantId": "string",
+        "role": "leader | member | specialist | support | unknown",
+        "contribution": "text or structured assessment"
+      }
+    ],
+    "completion": {
+      "status": "success | partial | failed | abandoned | unknown",
+      "quality": "poor | adequate | good | exceptional | unknown",
+      "objectiveAchieved": "boolean | null",
+      "optionalObjectives": "array",
+      "complications": "array"
+    },
+    "execution": {
+      "locationType": "settlement | wilderness | dungeon | ruin | underwater | aerial | space | domain | other | unknown",
+      "locationName": "string",
+      "environment": [
+        "array of tags: climate, terrain, hazards, dimension, etc."
+      ],
+      "method": [
+        "array: combat, stealth, negotiation, research, crafting, rescue, delivery, exploration, etc."
+      ],
+      "danger": "none | low | moderate | high | extreme | unknown",
+      "timePressure": "none | low | high | unknown",
+      "resourcesUsed": [
+        "array"
+      ],
+      "assistance": [
+        "array: allies, tools, artifacts, local factions, etc."
+      ],
+      "locationFeatures": {
+        "type": "array",
+        "description": "Особенности локации: среда, климат, рельеф, опасности, измерение, инфраструктура и другие значимые свойства."
+      }
+    },
+    "consequences": {
+      "casualties": "number or null",
+      "damage": "none | minor | major | catastrophic | unknown",
+      "rescuedOrProtected": "number or null",
+      "threatsRemoved": "number or null",
+      "discoveries": [
+        "array"
+      ],
+      "socialOrPoliticalImpact": "text"
+    },
+    "adjudication": {
+      "fameAwarded": "number or null — рассчитывается генератором по подтверждённой модели ранга и дополнительных факторов; допускает ручную корректировку мастером. До завершения исследования формулы — null/предварительный расчёт, не выдавать неподтверждённое значение как книжное правило.",
+      "coinsAwarded": "number or null — рассчитывается генератором по подтверждённой модели ранга и дополнительных факторов; допускает ручную корректировку мастером. До завершения исследования формулы — null/предварительный расчёт, не выдавать неподтверждённое значение как книжное правило.",
+      "shameOrPenalty": "text or null",
+      "gmNotes": "text",
+      "fameBefore": "number or null — баланс Славы до обработки задания",
+      "fameAfter": "number or null — баланс Славы после начисления/штрафа",
+      "titleThresholdCheck": "array — результаты проверки достижения подтверждённых порогов Титулов; не формировать случайным выбором",
+      "rewardCalculation": "object — calculationStatus, baseByRank, modifiers, evidenceRefs, gmOverride, finalValue"
+    },
+    "rewardSelection": {
+      "availabilityBasis": "confirmed_rule | gm_decision | unresolved",
+      "selectionNotes": "text",
+      "availableRuneCategories": "array of category IDs from runeCategories",
+      "selectedRuneCategory": "category ID from runeCategories | null"
+    },
+    "taskType": "string — тип/предмет задания, выбирается вручную мастером (например: защита Летоцветов, уничтожение тавров, доставка Ока Наблюдателя, уничтожение Гнезда Червей, спасение/эвакуация, разведка, захват/удержание объекта). Не выводить автоматически из ранга.",
+    "taskTypeSelection": "manual",
+    "taskRankSelection": "manual",
+    "taskThemeSelection": "manual",
+    "taskThemeDescription": "Мастер отмечает тематическую группу задания (Черви / обычное / иное); тематика влияет на относительный вес предложений с Игг-эффектами.",
+    "taskPurpose": "editorial classification: combat | protection | delivery | exploration | information_dissemination | rescue | capture | other | unknown; this field is for classifying the task's purpose, not a confirmed book formula.",
+    "taskTheme": {
+      "type": "string",
+      "description": "Тематика задания, выбирается игроком из управляемого списка тем. Не рассчитывается автоматически из ранга.",
+      "examples": [
+        "worm_related",
+        "ordinary",
+        "other"
+      ],
+      "allowedValues": [
+        {
+          "id": "worm_related",
+          "label": "Задание, связанное с Червями"
+        },
+        {
+          "id": "ordinary",
+          "label": "Обычное задание"
+        },
+        {
+          "id": "underwater",
+          "label": "Подводная среда"
+        },
+        {
+          "id": "aerial",
+          "label": "Воздушная среда"
+        },
+        {
+          "id": "grassland_taur",
+          "label": "Море Трав и тавры"
+        },
+        {
+          "id": "observer_technology",
+          "label": "Технологии Наблюдателя"
+        },
+        {
+          "id": "igg_tree_growth",
+          "label": "Росток Игг-Древа"
+        },
+        {
+          "id": "other",
+          "label": "Другая тематика"
+        }
+      ]
+    },
+    "taskTarget": {
+      "type": "object",
+      "description": "Цель задания, объект, существо, противник или явление; включает тип и значимые свойства.",
+      "fields": {
+        "type": "string",
+        "name": "string",
+        "properties": "array"
+      }
+    },
+    "additionalFactors": {
+      "type": "array",
+      "description": "Дополнительные обстоятельства и тематические связи, которые могут влиять на доступные категории и тематическую уместность Рун."
+    },
+    "rewardRequest": {
+      "requestedTaskRank": "дерево | бронза | серебро | золото",
+      "rule": "Ранг вводит игрок; генератор не рассчитывает, не повышает и не проверяет его по сложности задания.",
+      "selectedCategory": "Одна категория из списка, сформированного для контекста задания."
+    },
+    "taskProgress": {
+      "type": "string",
+      "description": "Этап, объём или измеримый результат задания; используется только там, где конкретное правило категорий прямо связывает прогресс с доступным списком."
+    }
+  },
+  "generatorScope": {
+    "name": "Observer Rune Reward Generator",
+    "includes": [
+      "Игрок задаёт ранг задания",
+      "Контекст задания: тематика, характер, тип локации, особенности места, цель и дополнительные факторы",
+      "Определение доступных категорий награды по подтверждённым примерам/правилам",
+      "Предложение до трёх обычных Рун выбранной категории и точного ранга",
+      "Выбор одной Руны игроком"
+    ],
+    "excludes": [
+      "Проверка факта или качества выполнения задания",
+      "Пересчёт ранга задания",
+      "Расчёт или выдача Славы и Звёздных Монет",
+      "Присвоение Титулов",
+      "Проверка потребностей, развития, текущих Рун или истории Восходящего",
+      "Генерация добычи со Звёздных существ"
+    ],
+    "principle": "Сведения о Славе, Монетах, Титулах и добыче сохраняются в базе как отдельные справочные механики, но не используются этим генератором."
+  },
+  "runeRegistryEntrySchema": {
+    "required": [
+      "id",
+      "name",
+      "eligibility",
+      "potentialObserverRewardCandidate",
+      "provenance"
+    ],
+    "fields": {
+      "runeCategory": "category ID or null",
+      "quality": "дерево | бронза | серебро | золото | unknown",
+      "runeClass": "ordinary | DRAGON | other special class; do not infer from a name alone",
+      "eligibility": "confirmed_reward | gm_approved | candidate_not_yet_verified | candidate_requires_confirmation | excluded",
+      "enabled": "boolean; required true for confirmed_reward and gm_approved",
+      "potentialObserverRewardCandidate": "boolean; true when an ordinary Rune can in principle be held by an Ascendant and considered for the Observer pool",
+      "observerOfferConfirmed": "boolean; true only when an Observer offer is directly evidenced",
+      "functionalDirection": "controlled vocabulary ID or unknown",
+      "secondaryDirections": "array of additional supported functions",
+      "directionConfidence": "direct | inference | unknown",
+      "directionEvidence": "short explanation for internal classification",
+      "provenance": "array; informational only, not a pool exclusion"
+    },
+    "inclusion": "confirmed_reward/GM-approved enabled entries, plus candidate_not_yet_verified entries with potentialObserverRewardCandidate=true; require known category and exact known quality; exclude DRAGON, Eternity, True and other excluded special classes."
   }
 }
