@@ -1675,16 +1675,18 @@
     "noRecipientPersonalization": true,
     "noHistoryOrRepeatLimits": true,
     "noManualNumericWeights": true,
-    "onlyEnabledEntries": true,
+    "onlyEnabledEntries": "confirmed_reward and gm_approved require enabled=true; candidate_not_yet_verified may participate when potentialObserverRewardCandidate=true and category/quality are known.",
     "onlyEligibleStatuses": [
       "confirmed_reward",
-      "gm_approved"
+      "gm_approved",
+      "candidate_not_yet_verified_with_potential_flag"
     ],
     "qualityPolicy": "Качество Руны должно точно совпадать с рангом, указанным игроком. Записи с неизвестным качеством не участвуют.",
     "directionPolicy": "Сначала стремиться предложить три Руны с разными основными функциональными направлениями. Если это невозможно, не подменять кандидатов неподходящими и не придумывать направления; сообщить о недостатке данных/кандидатов.",
     "candidateHandling": "Использовать общий реестр обычных Рун. Происхождение Руны само по себе не ограничивает её участие. Для автоматического предложения необходим подтверждённый допуск или решение мастера.",
     "exclusions": "Вечность, Истинные и Драконьи Руны исключены из текущей модели.",
-    "contextualMatching": "Использовать тематику задания, локацию, цель и дополнительные факторы для формирования категорий и тематического подбора Рун. Не применять неподтверждённые числовые коэффициенты."
+    "contextualMatching": "Использовать тематику задания, локацию, цель и дополнительные факторы для формирования категорий и тематического подбора Рун. Не применять неподтверждённые числовые коэффициенты.",
+    "candidateEligibility": "Include ordinary candidate_not_yet_verified entries with potentialObserverRewardCandidate=true when runeCategory and quality are known. Keep their unverified-as-Observer-offer status visible only in internal metadata; do not present them as previously documented offers."
   },
   "evidence": {
     "questDataFile": "quests.json",
@@ -5053,7 +5055,7 @@
       "star_creature_drop"
     ],
     "generationRule": "Каталог наград формируется из общего реестра обычных Рун. Источник первого обнаружения — только метаданные происхождения и не является основанием для исключения из пула.",
-    "eligibilityRule": "Потенциальная возможность быть наградой не равна подтверждению, что Наблюдатель уже предлагал конкретную Руну. Для автоматической генерации по-прежнему требуется подтверждённый допуск или решение мастера.",
+    "eligibilityRule": "Любая подтверждённая обычная Руна, которой может владеть Восходящий, потенциально может попасть в пул Наблюдателя независимо от происхождения. Статус confirmed_reward означает, что Руна прямо зафиксирована в предложении Наблюдателя; candidate_not_yet_verified при potentialObserverRewardCandidate=true означает допустимого кандидата, который не засвидетельствован в конкретной наградной тройке. Для генерации обязательны известные категория и качество. Записи с неизвестными значениями не участвуют до проверки.",
     "specialDeathContexts": [
       {
         "context": "arena_duel",
@@ -5066,6 +5068,18 @@
       "Вечность",
       "Истинные Руны",
       "Драконьи Руны"
+    ],
+    "automaticPoolStatuses": [
+      "confirmed_reward",
+      "gm_approved",
+      "candidate_not_yet_verified"
+    ],
+    "automaticPoolRequirements": [
+      "potentialObserverRewardCandidate=true для candidate_not_yet_verified",
+      "known runeCategory",
+      "known quality exactly matching requested task rank",
+      "not DRAGON",
+      "ordinary rune; exclude Eternity and True Runes"
     ]
   },
   "runeRegistry": {
