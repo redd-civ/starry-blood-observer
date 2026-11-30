@@ -7818,7 +7818,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "ascendant_loot"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_property_change_silver",
@@ -7902,7 +7906,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_vershitel_minds_union",
@@ -8096,7 +8104,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_drak_pterosaur_enhancement",
@@ -8226,7 +8238,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_blackwing_transformation_skill",
@@ -8516,7 +8532,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_morkan_development_2",
@@ -8534,7 +8554,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_morkan_blood_sacrifice",
@@ -8592,7 +8616,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_mother_hypnotism",
@@ -8694,7 +8722,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_firefang_development_2",
@@ -8712,7 +8744,11 @@
         "gmNote": "Происхождение не исключает эту Руну из потенциального пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_firefang_enhancement",
@@ -9358,7 +9394,11 @@
         "gmNote": "Происхождение — метаданные; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_nixie_development_2",
@@ -9376,7 +9416,11 @@
         "gmNote": "Происхождение — метаданные; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_nixie_enhancement",
@@ -9394,7 +9438,11 @@
         "gmNote": "Происхождение — метаданные; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_nixie_air_wings",
@@ -9474,7 +9522,11 @@
         "gmNote": "Происхождение — метаданные; прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_lifeflower_empty_rune",
@@ -9530,7 +9582,11 @@
         "gmNote": "Групповой пример добычи; не считать обе Руны добычей с одного альфа-тавра. Прямое предложение Наблюдателем не подтверждено.",
         "provenance": [
           "star_creature_drop"
-        ]
+        ],
+        "functionalDirection": "development",
+        "secondaryDirections": [],
+        "directionConfidence": "inference",
+        "directionEvidence": "Редакционная классификация по названию и контексту получения: Руна используется для развития, повышения или улучшения системы/свойства; не отдельный термин источника."
       },
       {
         "id": "loot_tavr_alpha_beast_power",
@@ -10181,6 +10237,11 @@
         "id": "unknown",
         "label": "Не определено",
         "description": "Функция недостаточно описана или требует проверки."
+      },
+      {
+        "id": "development",
+        "label": "Развитие",
+        "description": "Улучшение, развитие или расширение свойств Рун, Скрижали, Атрибутов и других систем."
       }
     ],
     "assignmentPolicy": "Назначать направление только по описанию и подтверждённым сведениям. Не классифицировать автоматически только по названию. Дополнительные функции указывать отдельно. Если классификация выведена из описания, помечать directionConfidence=inference.",
