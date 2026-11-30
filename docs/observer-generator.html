@@ -61,6 +61,12 @@ let db=null,availableCategories=[],drawn=[],selected=-1,selectedCategory="";
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rankLabel=v=>({дерево:"Дерево",бронза:"Бронза",серебро:"Серебро",золото:"Золото"}[v]||v);
 const categoryLabel=id=>(db.runeCategories.find(c=>c.id===id)||{}).label||id;
+function isPoolCandidate(e){
+ const status=e.eligibility;
+ const confirmed=(status==="confirmed_reward"||status==="gm_approved")&&e.enabled===true;
+ const potential=status==="candidate_not_yet_verified"&&e.potentialObserverRewardCandidate===true;
+ return (confirmed||potential)&&!!e.runeCategory&&!!e.quality&&e.quality!=="unknown"&&e.quality!=="gold_damaged"&&e.runeClass!=="DRAGON";
+}
 function taskContextText(){
  return ["theme","location","taskProgress","taskType","locationFeatures","target","factors"].map(id=>$(id).value||"").join(" ").toLowerCase();
 }
@@ -100,7 +106,7 @@ function renderCategories(){
  availableCategories=match.rule.availableCategories||[];
  $("categoryStatus").textContent="Для этого задания источник подтверждает "+availableCategories.length+" доступных категорий. Выбери одну из них. Если в реестре пока нет Рун нужного ранга, генератор сообщит об этом после выбора категории.";
  $("categories").innerHTML=availableCategories.map(id=>{
-  const count=db.runeRegistry.entries.filter(e=>e.enabled===true&&["confirmed_reward","gm_approved"].includes(e.eligibility)&&e.runeCategory===id&&e.quality===$("rank").value).length;
+  const count=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===id&&e.quality===$("rank").value).length;
   return '<label class="category"><input type="radio" name="category" value="'+escapeHtml(id)+'"><span>'+escapeHtml(categoryLabel(id))+' <span class="small">('+count+' вариантов в базе)</span></span></label>';
  }).join("");
  $("categories").querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener("change",()=>{selectedCategory=r.value;renderCategoriesSelection();drawOptions();}));
@@ -127,7 +133,7 @@ function drawOptions(){
  drawn=[];selected=-1;$("confirm").disabled=true;$("selectionStatus").textContent="";$("options").innerHTML="";
  if(!selectedCategory){$("offerStatus").textContent="Выбери категорию награды.";return;}
  const q=$("rank").value;
- let pool=db.runeRegistry.entries.filter(e=>e.enabled===true&&["confirmed_reward","gm_approved"].includes(e.eligibility)&&e.runeCategory===selectedCategory&&e.quality===q);
+ let pool=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q);
  if(!pool.length){
   $("offerStatus").textContent="В базе пока нет допущенных Рун категории «"+categoryLabel(selectedCategory)+"» с рангом «"+rankLabel(q)+"».";
   return;
