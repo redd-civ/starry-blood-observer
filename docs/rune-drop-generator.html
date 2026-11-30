@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101722"><title>Генератор добычи Рун — Звёздная Кровь</title>
+<meta name="theme-color" content="#101722"><title>Генератор лута — Звёздная Кровь</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#121d2a;--panel2:#172535;--line:#29394a;--text:#e8eef5;--muted:#9aabbd;--gold:#d8b66c;--blue:#79b8d8;--green:#55b7a2;--red:#d47e7e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a3042 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:1100px;margin:auto;padding:25px 20px 70px}a{color:var(--blue)}h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:18px 0 8px}h2{font-size:1.2rem;color:var(--gold);margin:0 0 12px}.lead{color:var(--muted);max-width:850px}
+main{max-width:1100px;margin:auto;padding:25px 20px 70px}a{color:var(--blue)}.tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#0d1722}.tool-nav a{padding:9px 14px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.92rem}.tool-nav a:hover{background:#1b2b3b;color:var(--text)}.tool-nav a.active{background:#203342;color:#b9e2f5;border:1px solid #496b83;font-weight:650}h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;margin:18px 0 8px}h2{font-size:1.2rem;color:var(--gold);margin:0 0 12px}.lead{color:var(--muted);max-width:850px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label,.muted{font-size:.9rem;color:var(--muted)}
 input,select{width:100%;border:1px solid #40536a;border-radius:9px;background:#0c1520;color:var(--text);padding:10px 12px;font:inherit}
 button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(--text);padding:10px 15px;font:inherit;cursor:pointer}button.primary{background:#5a4926;border-color:#8a713c;color:#fff1c8}button:disabled{opacity:.45;cursor:not-allowed}
@@ -15,8 +15,9 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 </style></head>
 <body><main>
 <a href="../index.html">← На главную</a>
-<h1>Генератор добычи Рун</h1>
-<p class="lead">Инструмент мастера для случайного определения Рун, которые могут быть найдены в добыче со Звёздных существ, растений, погибших Восходящих и в Обломках Скрижалей. Использует каталог подтверждённых примеров происхождения из общей базы.</p>
+<nav class="tool-nav" aria-label="Инструменты мастера"><a href="observer-generator.html">Награды Наблюдателя</a><a class="active" href="rune-drop-generator.html" aria-current="page">Генератор лута</a></nav>
+<h1>Генератор лута</h1>
+<p class="lead">Отдельный инструмент для предметной добычи, не связанной с выдачей наград Наблюдателя. Текущая версия реализует модуль добычи Рун со Звёздных существ, растений, погибших Восходящих и из Обломков Скрижалей. Категории обычных предметов, материалов и артефактов можно добавлять сюда независимо от наградного каталога.</p>
 <div class="notice"><b>Важно:</b> это генератор состава добычи, а не наград Наблюдателя. Источники и свойства Рун берутся из найденных в книге примеров. Для Звёздных зверей и диких Восходящих действует сущностный механизм: их суть и наиболее выраженное свойство сплавляются в Руну. Обычно одну, редко две или три. Известно исключение: с одной Локи описаны пять серебряных Рун (стр. 391), причина не раскрыта. Наблюдатель выбирает свойство не случайно. Для Звёздных тварей и диких Восходящих по умолчанию используется режим ручного определения доминирующего свойства. Случайный выбор из каталога — только условное правило мастера. Не всякое существо, содержащее Звёздную Кровь, обязательно оставляет Руну: известен пример искусственных слуг Вечности без выпадения Рун (стр. 2028).</div>
 
 <section class="panel">
@@ -54,7 +55,7 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 </section>
 
 <section class="panel">
-<h2>3. Примечания к правилам</h2>
+<h2>3. Примечания к правилам добычи Рун</h2>
 <ul>
 <li><b>Обычный Восходящий:</b> один фрагмент текста говорит, что часть Рун пропадает, часть выпадает наружу, часть остаётся в Обломках; другой — что большая часть остаётся в обломках, а стигмат забирает Обломки, кроме того, что достаётся победителю и пополняет сокровищницу Наблюдателя. Точные доли и согласование описаний требуют отдельной проверки. Генератор не распределяет весь набор автоматически.</li>
 <li><b>Звёздные твари и дикие Восходящие:</b> если существо содержит Звёздную Кровь, его суть, повадки и природа сплавляются в Руну. Обычно одну, редко две или три. В Руну попадает свойство, которое проявлялось ярче всего; это не случайный выбор. Убей сотню тварей одной породы — и получишь сотню похожих Рун (стр. 498). В каноническом режиме генератор фиксирует доминирующее свойство, а не выдумывает название Руны.</li>
