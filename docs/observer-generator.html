@@ -154,7 +154,7 @@ function renderCategories(){
  $("categoryStatus").textContent="Для этого задания источник подтверждает "+availableCategories.length+" доступных категорий. Выбери одну из них. Если в реестре пока нет Рун нужного ранга, генератор сообщит об этом после выбора категории.";
  $("categories").innerHTML=availableCategories.map(id=>{
   const count=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===id&&e.quality===$("rank").value&&directionGroup(e)!==null).length;
-  return '<label class="category"><input type="radio" name="category" value="'+escapeHtml(id)+'"><span>'+escapeHtml(categoryLabel(id))+' <span class="small">('+count+' вариантов в базе)</span></span></label>';
+  return '<label class="category"><input type="radio" name="category" value="'+escapeHtml(id)+'" '+(count===0?"disabled":"")+'><span>'+escapeHtml(categoryLabel(id))+' <span class="small">('+(count===0?"нет допущенных Рун":count+" вариантов в базе")+')</span></span></label>';
  }).join("");
  $("categories").querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener("change",()=>{selectedCategory=r.value;selectedDirection="";$("direction").value="";$("options").innerHTML="";$("confirm").disabled=true;
  const q=$("rank").value;const categoryPool=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q&&directionGroup(e)!==null);
