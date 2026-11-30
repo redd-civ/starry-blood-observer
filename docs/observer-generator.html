@@ -24,6 +24,7 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 <section class="panel">
 <span class="step">Этап 1</span><h2>Параметры задания</h2>
 <div class="grid">
+ <div class="field"><label for="taskName">Название задания (необязательно)</label><input id="taskName" placeholder="Например: Уничтожение Гнезда Червей"></div>
  <div class="field"><label for="rank">Ранг задания</label><select id="rank"><option value="">Выберите ранг</option><option value="дерево">Дерево</option><option value="бронза">Бронза</option><option value="серебро">Серебро</option><option value="золото">Золото</option><option value="небо">Небо</option></select></div>
  <div class="field"><label for="theme">Тематика задания</label><select id="theme"><option value="">Выберите тематику</option><option value="worm_related">Задание, связанное с Червями</option><option value="ordinary">Обычное задание</option><option value="underwater">Подводная среда</option><option value="aerial">Воздушная среда</option><option value="grassland_taur">Море Трав и тавры</option><option value="observer_technology">Технологии Наблюдателя</option><option value="igg_tree_growth">Росток Игг-Древа</option><option value="other">Другая тематика</option></select></div>
  <div class="field"><label for="location">Тип локации</label><select id="location"><option value="">Выберите тип локации</option><option value="settlement">Поселение</option><option value="wilderness">Дикая местность</option><option value="dungeon">Подземелье / комплекс</option><option value="ruin">Руины</option><option value="underwater">Под водой</option><option value="aerial">Воздушное пространство</option><option value="space">Космос</option><option value="domain">Домен</option><option value="other">Другое</option></select></div>
@@ -57,7 +58,13 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 <section class="panel"><span class="step">Этап 5</span><h2>Варианты Руны</h2>
 <p class="status" id="offerStatus" aria-live="polite">Выбери категорию награды.</p>
 <div id="options" class="options"></div>
-<div class="row" style="margin-top:14px"><button class="primary" id="confirm" disabled>Выбрать эту Руну</button><span class="status" id="selectionStatus" aria-live="polite"></span></div>
+<div class="row" style="margin-top:14px"><button class="primary" id="confirm" disabled>Выбрать Руну и сохранить комплект</button><span class="status" id="selectionStatus" aria-live="polite"></span></div>
+</section>
+<section class="panel" id="rewardHistory">
+ <span class="step">История</span><h2>Сформированные награды</h2>
+ <p class="small">История хранится локально в этом браузере и не синхронизируется с другими устройствами. Сохраняются только комплекты, в которых выбрана Руна.</p>
+ <div class="row" style="margin-bottom:12px"><button id="exportHistory" type="button">Экспортировать историю JSON</button><button id="clearHistory" type="button">Очистить историю</button></div>
+ <div id="historyList" class="status" aria-live="polite">Здесь появятся сохранённые комплекты наград.</div>
 </section>
 
 </main>
@@ -183,14 +190,36 @@ function drawOptions(){
  $("options").innerHTML=drawn.map((e,i)=>{const direction=(db.functionalDirectionSchema?.controlledVocabulary||[]).find(d=>d.id===(e.functionalDirection||"unknown"));return '<label class="option" data-index="'+i+'"><div class="row"><input type="radio" name="rune" value="'+i+'"><b>Вариант '+(i+1)+'</b></div><h3>'+escapeHtml(e.name)+'</h3><span class="pill">'+escapeHtml(direction?.label||"Направление не установлено")+'</span>'+(e.directionConfidence==="inference"?'<span class="pill">по описанию</span>':'')+'<span class="pill">'+escapeHtml(rankLabel(e.quality))+'</span><p>'+escapeHtml(e.description||"Описание не добавлено.")+'</p></label>';}).join("");
  $("options").querySelectorAll('input[name="rune"]').forEach(r=>r.addEventListener("change",()=>{selected=Number(r.value);$("options").querySelectorAll(".option").forEach(el=>el.classList.toggle("selected",Number(el.dataset.index)===selected));$("confirm").disabled=false;}));
 }
+const HISTORY_KEY="starryBloodObserverRewardHistory.v1";
+function readHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");}catch(_){return [];}}
+function renderHistory(){
+ const rows=readHistory();
+ if(!rows.length){$("historyList").textContent="Сохранённых наград пока нет.";return;}
+ $("historyList").innerHTML='<div style="overflow-x:auto"><table class="history-table"><thead><tr><th>Дата</th><th>Задание</th><th>Ранг</th><th>Слава</th><th>Монеты</th><th>Руна</th></tr></thead><tbody>'+rows.slice(0,30).map(x=>'<tr><td>'+escapeHtml(new Date(x.createdAt).toLocaleString())+'</td><td>'+escapeHtml(x.taskName||"Без названия")+'</td><td>'+escapeHtml(rankLabel(x.taskRank))+'</td><td>'+escapeHtml(x.fameAwarded===null?"—":String(x.fameAwarded))+'</td><td>'+escapeHtml(x.starCoinsAwarded===null?"—":String(x.starCoinsAwarded))+'</td><td>'+escapeHtml(x.runeName)+'</td></tr>').join("")+'</tbody></table></div><p class="small">Показаны последние '+Math.min(rows.length,30)+' из '+rows.length+' записей.</p>';
+}
+function storeReward(entry){
+ const rows=readHistory();rows.unshift(entry);localStorage.setItem(HISTORY_KEY,JSON.stringify(rows));renderHistory();
+}
 $("confirm").addEventListener("click",()=>{
  if(selected<0||!drawn[selected])return;
  const e=drawn[selected];
- const fame=$("fameAward").value.trim()||"не указана";const coins=$("coinsAward").value.trim()||"не указаны";
- $("selectionStatus").textContent="Комплект сформирован: Слава — "+fame+"; Звёздные Монеты — "+coins+"; Руна — "+e.name+". Остальные варианты не выдаются.";
+ const fameText=$("fameAward").value.trim(),coinsText=$("coinsAward").value.trim();
+ const fame=fameText===""?null:Number(fameText),coins=coinsText===""?null:Number(coinsText);
+ const entry={createdAt:new Date().toISOString(),taskName:$("taskName").value.trim(),taskRank:$("rank").value,taskTheme:$("theme").value,locationType:$("location").value,taskProgress:$("taskProgress").value.trim(),taskType:$("taskType").value,locationFeatures:$("locationFeatures").value.trim(),target:$("target").value.trim(),additionalFactors:$("factors").value.trim(),sourceScenarioId:$("sourceScenario").value,fameAwarded:Number.isFinite(fame)?fame:null,starCoinsAwarded:Number.isFinite(coins)?coins:null,runeCategory:selectedCategory,functionalDirection:selectedDirection,runeId:e.id,runeName:e.name,runeQuality:e.quality,provenance:e.provenance||[]};
+ try{storeReward(entry);}catch(err){$("selectionStatus").textContent="Не удалось сохранить историю в этом браузере: "+err.message;return;}
+ $("selectionStatus").textContent="Комплект сохранён: Слава — "+(entry.fameAwarded===null?"не указана":entry.fameAwarded)+"; Звёздные Монеты — "+(entry.starCoinsAwarded===null?"не указаны":entry.starCoinsAwarded)+"; Руна — "+e.name+". Остальные варианты не выдаются.";
  $("confirm").disabled=true;
 });
 $("direction").addEventListener("change",()=>{selectedDirection=$("direction").value;drawOptions();});
+$("exportHistory").addEventListener("click",()=>{
+ const data=JSON.stringify(readHistory(),null,2);
+ const blob=new Blob([data],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="observer-reward-history.json";a.click();URL.revokeObjectURL(url);
+});
+$("clearHistory").addEventListener("click",()=>{
+ if(!window.confirm("Удалить всю локальную историю сформированных наград?"))return;
+ localStorage.removeItem(HISTORY_KEY);renderHistory();
+});
 const provisionalRanges={дерево:{fame:null,coins:null,labels:"Дерево: числовые выплаты пока не установлены."},бронза:{fame:[3,5],coins:[1,5],labels:"Бронза — Слава 3–5; Звёздные Монеты 1–5."},серебро:{fame:[10,10],coins:[10,25],labels:"Серебро — около 10 Славы; Звёздные Монеты 10–25."},золото:{fame:[100,100],coins:[100,500],labels:"Золото — около 100 Славы; Звёздные Монеты 100–500."},небо:{fame:null,coins:[1000,null],labels:"Небо — Слава не установлена; Звёздные Монеты от 1000 (верхняя граница неизвестна)."}};
 function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
 function refreshNumericRange(){const rank=$("rank").value,range=provisionalRanges[rank];$("fameAward").value="";$("coinsAward").value="";$("numericRange").textContent=range?range.labels:"Выбери ранг задания.";$("numericStatus").textContent="";$("generateNumbers").disabled=!range;}
@@ -199,7 +228,7 @@ $("generateNumbers").addEventListener("click",()=>{const range=provisionalRanges
 async function init(){
  const response=await fetch(DATA_URL);
  if(!response.ok)throw new Error("Не удалось загрузить базу наград.");
- db=await response.json();loadSourceScenarios();refreshNumericRange();
+ db=await response.json();loadSourceScenarios();refreshNumericRange();renderHistory();
  $("categoryStatus").textContent="Заполни параметры задания и выбери подходящий подтверждённый пример, чтобы получить список категорий.";
 }
 init().catch(e=>{$("categoryStatus").textContent="Ошибка загрузки базы: "+e.message;});
