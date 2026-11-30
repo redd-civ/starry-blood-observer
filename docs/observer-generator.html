@@ -147,14 +147,19 @@ function shuffle(items){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
  return a;
 }
-function chooseCandidates(pool){
- const shuffled=shuffle(pool),result=[],directions=new Set();
- for(const e of shuffled){
-  const d=e.functionalDirection||"unknown";
-  if(d!=="unknown"&&!directions.has(d)){result.push(e);directions.add(d);}
-  if(result.length===3)return result;
- }
- for(const e of shuffled){if(!result.some(x=>x.id===e.id))result.push(e);if(result.length===3)break;}
+function chooseCandidates(pool,fallbackPool=pool){
+ const result=[],directions=new Set();
+ const addDistinct=(items)=>{
+  for(const e of shuffle(items)){
+   const d=e.functionalDirection||"unknown";
+   if(d!=="unknown"&&!directions.has(d)&&!result.some(x=>x.id===e.id)){result.push(e);directions.add(d);}
+   if(result.length===3)return;
+  }
+ };
+ addDistinct(pool);
+ if(result.length<3)addDistinct(fallbackPool.filter(e=>!result.some(x=>x.id===e.id)));
+ const fill=[...shuffle(pool),...shuffle(fallbackPool)];
+ for(const e of fill){if(!result.some(x=>x.id===e.id))result.push(e);if(result.length===3)break;}
  return result;
 }
 function drawOptions(){
@@ -173,7 +178,7 @@ function drawOptions(){
   return terms.some(t=>hay.includes(t));
  });
  const source=direct.length>=3?direct:pool;
- drawn=chooseCandidates(source);
+ drawn=chooseCandidates(source,pool);
  if(drawn.length<3){
   $("offerStatus").textContent="В базе найдено только "+drawn.length+" подходящих вариантов. Генератор показывает все найденные Руны и не добавляет неподходящие ради заполнения тройки.";
  }else{
