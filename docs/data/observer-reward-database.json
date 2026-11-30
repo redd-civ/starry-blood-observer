@@ -1675,7 +1675,6 @@
     "noRecipientPersonalization": true,
     "noHistoryOrRepeatLimits": true,
     "noManualNumericWeights": true,
-    "onlyEnabledEntries": "confirmed_reward and gm_approved require enabled=true; candidate_not_yet_verified may participate when potentialObserverRewardCandidate=true and category/quality are known.",
     "onlyEligibleStatuses": [
       "confirmed_reward",
       "gm_approved",
@@ -1686,7 +1685,8 @@
     "candidateHandling": "Использовать общий реестр обычных Рун. Происхождение Руны само по себе не ограничивает её участие. Для автоматического предложения необходим подтверждённый допуск или решение мастера.",
     "exclusions": "Вечность, Истинные и Драконьи Руны исключены из текущей модели.",
     "contextualMatching": "Использовать тематику задания, локацию, цель и дополнительные факторы для формирования категорий и тематического подбора Рун. Не применять неподтверждённые числовые коэффициенты.",
-    "candidateEligibility": "Include ordinary candidate_not_yet_verified entries with potentialObserverRewardCandidate=true when runeCategory and quality are known. Keep their unverified-as-Observer-offer status visible only in internal metadata; do not present them as previously documented offers."
+    "candidateEligibility": "Include ordinary candidate_not_yet_verified entries with potentialObserverRewardCandidate=true when runeCategory and quality are known. Keep their unverified-as-Observer-offer status visible only in internal metadata; do not present them as previously documented offers.",
+    "entryActivationPolicy": "confirmed_reward and gm_approved entries require enabled=true; candidate_not_yet_verified entries may participate when potentialObserverRewardCandidate=true and category/quality are known."
   },
   "evidence": {
     "questDataFile": "quests.json",
