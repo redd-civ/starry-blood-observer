@@ -4745,36 +4745,6 @@
       "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено."
     },
     {
-      "id": "loot_onora_message",
-      "name": "Послание Оноры",
-      "runeCategory": "SAGA",
-      "quality": "серебро",
-      "acquisitionMethod": "shard_fragment",
-      "sourceEntity": "Обломок Скрижали Оноры",
-      "sourcePages": "3015-3017",
-      "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах.",
-      "evidence": "confirmed_example",
-      "potentialObserverRewardCandidate": true,
-      "observerOfferConfirmed": false,
-      "eligibility": "candidate_not_yet_verified",
-      "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено."
-    },
-    {
-      "id": "loot_onora_hartland_portal",
-      "name": "Хартленд Корпуса",
-      "runeCategory": "PORTAL",
-      "quality": "серебро",
-      "acquisitionMethod": "shard_fragment",
-      "sourceEntity": "Обломок Скрижали Оноры",
-      "sourcePages": "3015",
-      "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах.",
-      "evidence": "confirmed_example",
-      "potentialObserverRewardCandidate": true,
-      "observerOfferConfirmed": false,
-      "eligibility": "candidate_not_yet_verified",
-      "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено."
-    },
-    {
       "id": "loot_karkh_development",
       "name": "Развитие",
       "runeCategory": "PROPERTY",
@@ -10237,62 +10207,6 @@
         "slot_state_evidence": "Происхождение или состояние экземпляра не позволяет подтвердить три свободные исходные ячейки; дополнительные ячейки не компенсируют неизвестное/занятое состояние исходных."
       },
       {
-        "id": "loot_onora_message",
-        "name": "Послание Оноры",
-        "runeCategory": "SAGA",
-        "quality": "серебро",
-        "acquisitionMethod": "shard_fragment",
-        "sourceEntity": "Обломок Скрижали Оноры",
-        "sourcePages": "3015-3017",
-        "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах.",
-        "evidence": "confirmed_example",
-        "potentialObserverRewardCandidate": true,
-        "observerOfferConfirmed": false,
-        "eligibility": "candidate_not_yet_verified",
-        "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
-        "provenance": [
-          "shard_fragment"
-        ],
-        "functionalDirection": "support",
-        "secondaryDirections": [
-          "reconnaissance"
-        ],
-        "directionConfidence": "inference",
-        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Послание обеспечивает передачу информации.",
-        "base_slot_count": 3,
-        "extra_slots": null,
-        "used_base_slots": null,
-        "slot_state": "UNKNOWN",
-        "slot_state_evidence": "Происхождение или состояние экземпляра не позволяет подтвердить три свободные исходные ячейки; дополнительные ячейки не компенсируют неизвестное/занятое состояние исходных."
-      },
-      {
-        "id": "loot_onora_hartland_portal",
-        "name": "Хартленд Корпуса",
-        "runeCategory": "PORTAL",
-        "quality": "серебро",
-        "acquisitionMethod": "shard_fragment",
-        "sourceEntity": "Обломок Скрижали Оноры",
-        "sourcePages": "3015",
-        "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах.",
-        "evidence": "confirmed_example",
-        "potentialObserverRewardCandidate": true,
-        "observerOfferConfirmed": false,
-        "eligibility": "candidate_not_yet_verified",
-        "gmNote": "Происхождение не исключает эту обычную Руну из потенциального общего пула наград Наблюдателя; прямое предложение Наблюдателем не подтверждено.",
-        "provenance": [
-          "shard_fragment"
-        ],
-        "functionalDirection": "mobility",
-        "secondaryDirections": [],
-        "directionConfidence": "inference",
-        "directionEvidence": "Редакционная классификация по доступному описанию, не отдельный термин источника. Портал обеспечивает перемещение.",
-        "base_slot_count": 3,
-        "extra_slots": null,
-        "used_base_slots": null,
-        "slot_state": "UNKNOWN",
-        "slot_state_evidence": "Происхождение или состояние экземпляра не позволяет подтвердить три свободные исходные ячейки; дополнительные ячейки не компенсируют неизвестное/занятое состояние исходных."
-      },
-      {
         "id": "loot_karkh_development",
         "name": "Развитие",
         "runeCategory": "PROPERTY",
@@ -12035,12 +11949,12 @@
   },
   "runePoolAudit": {
     "generatedAt": "2026-11-30",
-    "totalEntries": 220,
+    "totalEntries": 218,
     "automaticallyEligible": 66,
     "automaticallyEligibleConfirmed": 46,
     "automaticallyEligiblePotential": 20,
-    "blocked": 154,
-    "reviewQueueCount": 154,
+    "blocked": 152,
+    "reviewQueueCount": 152,
     "blockedReasonCounts": {
       "functional_direction_unknown": 106,
       "eligibility_or_candidate_flag": 10,
@@ -12306,7 +12220,14 @@
       "PORTAL",
       "SAGA"
     ],
-    "categoryCoverageNote": "PORTAL и SAGA имеют 0 автоматически доступных Рун, но в runeRegistry присутствуют известные записи: Огненный Куб и Хартленд Корпуса (PORTAL), Послание Оноры (SAGA). Нулевой показатель отражает блокировку по недостающим параметрам, а не отсутствие таких Рун в каталоге."
+    "categoryCoverageNote": "В текущем реестре оставлена одна запись категории PORTAL — Огненный Куб (пока заблокирована из-за неизвестного качества и состояния слотов). Записей категории SAGA после удаления пользователем нет.",
+    "reviewQueueBlockerCounts": {
+      "functional_direction_unknown": 106,
+      "eligibility_or_candidate_flag": 10,
+      "quality_unknown_or_unsupported": 75,
+      "slot_state_not_confirmed_empty": 116,
+      "category_missing_or_invalid": 62
+    }
   },
   "runePoolReviewQueue": {
     "generatedAt": "2026-11-30",
@@ -16434,60 +16355,6 @@
         "sourcePages": "3017"
       },
       {
-        "id": "loot_onora_message",
-        "name": "Послание Оноры",
-        "provenance": [
-          "shard_fragment"
-        ],
-        "eligibility": "candidate_not_yet_verified",
-        "enabled": null,
-        "potentialObserverRewardCandidate": true,
-        "runeClass": null,
-        "runeCategory": "SAGA",
-        "quality": "серебро",
-        "functionalDirection": "support",
-        "directionConfidence": "inference",
-        "slot_state": "UNKNOWN",
-        "base_slot_count": 3,
-        "used_base_slots": null,
-        "blockers": [
-          "slot_state_not_confirmed_empty"
-        ],
-        "blockerCount": 1,
-        "reviewGroup": "single_blocker",
-        "priority": "medium",
-        "nextAction": "Проверить состояние базовых слотов по источнику.",
-        "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах.",
-        "sourcePages": "3015-3017"
-      },
-      {
-        "id": "loot_onora_hartland_portal",
-        "name": "Хартленд Корпуса",
-        "provenance": [
-          "shard_fragment"
-        ],
-        "eligibility": "candidate_not_yet_verified",
-        "enabled": null,
-        "potentialObserverRewardCandidate": true,
-        "runeClass": null,
-        "runeCategory": "PORTAL",
-        "quality": "серебро",
-        "functionalDirection": "mobility",
-        "directionConfidence": "inference",
-        "slot_state": "UNKNOWN",
-        "base_slot_count": 3,
-        "used_base_slots": null,
-        "blockers": [
-          "slot_state_not_confirmed_empty"
-        ],
-        "blockerCount": 1,
-        "reviewGroup": "single_blocker",
-        "priority": "medium",
-        "nextAction": "Проверить состояние базовых слотов по источнику.",
-        "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах.",
-        "sourcePages": "3015"
-      },
-      {
         "id": "loot_karkh_development",
         "name": "Развитие",
         "provenance": [
@@ -16877,37 +16744,16 @@
               114
             ],
             "description": "Руна-Портал; ведёт в Огненный Куб."
-          },
-          {
-            "id": "loot_onora_hartland_portal",
-            "name": "Хартленд Корпуса",
-            "category": "PORTAL",
-            "quality": "серебро",
-            "slotState": "UNKNOWN",
-            "eligibility": "candidate_not_yet_verified",
-            "sourcePages": "3015",
-            "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах."
           }
         ],
-        "conclusion": "Есть как минимум две записи категории Портал. Обе пока не допущены: у Огненного Куба неизвестно качество и состояние слотов; у Хартленда Корпуса качество серебро, но состояние слотов неизвестно."
+        "conclusion": "В текущем каталоге оставлена только запись Огненный Куб. Она пока не допущена: неизвестны качество и состояние базовых слотов."
       },
       "SAGA": {
         "automaticallyEligible": 0,
-        "knownRegistryEntries": [
-          {
-            "id": "loot_onora_message",
-            "name": "Послание Оноры",
-            "category": "SAGA",
-            "quality": "серебро",
-            "slotState": "UNKNOWN",
-            "eligibility": "candidate_not_yet_verified",
-            "sourcePages": "3015-3017",
-            "description": "Руна получена из добычи/Обломка Скрижали; описание и свойства зафиксированы в тексте на указанных страницах."
-          }
-        ],
-        "conclusion": "Есть запись Послание Оноры с категорией Сага и серебряным качеством. Состояние слотов неизвестно, поэтому автоматический допуск преждевременен."
+        "knownRegistryEntries": [],
+        "conclusion": "Записей категории Сага в текущем каталоге не осталось."
       }
     },
-    "nextReview": "Проверить первоисточник и энциклопедические записи по страницам 113–114 и 3015–3017: описания, качество, базовые слоты и точную механику. Не назначать неизвестные параметры по названию."
+    "nextReview": "Проверять оставшиеся записи категорий по первоисточникам; удалённые пользователем записи не восстанавливать без прямой просьбы."
   }
 }
