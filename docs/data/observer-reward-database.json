@@ -11959,7 +11959,7 @@
       "functional_direction_unknown": 106,
       "eligibility_or_candidate_flag": 10,
       "quality_unknown_or_unsupported": 75,
-      "slot_state_not_confirmed_empty": 118,
+      "slot_state_not_confirmed_empty": 116,
       "category_missing_or_invalid": 62
     },
     "eligibleByQualityCategoryDirection": [
