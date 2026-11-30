@@ -146,10 +146,18 @@ function renderCategories(){
  availableCategories=match.rule.availableCategories||[];
  $("categoryStatus").textContent="Для этого задания источник подтверждает "+availableCategories.length+" доступных категорий. Выбери одну из них. Если в реестре пока нет Рун нужного ранга, генератор сообщит об этом после выбора категории.";
  $("categories").innerHTML=availableCategories.map(id=>{
-  const count=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===id&&e.quality===$("rank").value).length;
+  const count=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===id&&e.quality===$("rank").value&&directionGroup(e)!==null).length;
   return '<label class="category"><input type="radio" name="category" value="'+escapeHtml(id)+'"><span>'+escapeHtml(categoryLabel(id))+' <span class="small">('+count+' вариантов в базе)</span></span></label>';
  }).join("");
- $("categories").querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener("change",()=>{selectedCategory=r.value;selectedDirection="";$("direction").disabled=false;$("direction").value="";$("directionStatus").textContent="Категория выбрана: "+categoryLabel(selectedCategory)+". Теперь выбери направление внутри неё.";$("offerStatus").textContent="Выбери направление внутри выбранной категории.";$("options").innerHTML="";renderCategoriesSelection();}));
+ $("categories").querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener("change",()=>{selectedCategory=r.value;selectedDirection="";$("direction").value="";$("options").innerHTML="";$("confirm").disabled=true;
+ const q=$("rank").value;const categoryPool=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q&&directionGroup(e)!==null);
+ const groups=[["attack","Нападение"],["defense","Защита"],["other","Другое"]];
+ const available=groups.map(([id,label])=>({id,label,count:categoryPool.filter(e=>directionGroup(e)===id).length}));
+ $("direction").innerHTML='<option value="">Выбери направление</option>'+available.map(x=>'<option value="'+x.id+'" '+(x.count===0?'disabled':'')+'>'+x.label+' ('+x.count+')</option>').join("");
+ $("direction").disabled=available.every(x=>x.count===0);
+ $("directionStatus").textContent="Категория выбрана: "+categoryLabel(selectedCategory)+". Направления с нулевым числом доступных Рун отключены.";
+ $("offerStatus").textContent=available.every(x=>x.count===0)?"Для этой категории и качества пока нет Рун с классифицированным направлением.":"Выбери направление внутри выбранной категории.";
+ renderCategoriesSelection();}));
 }
 function renderCategoriesSelection(){
  $("categories").querySelectorAll(".category").forEach(el=>el.classList.toggle("selected",el.querySelector("input").checked));
@@ -159,7 +167,7 @@ function shuffle(items){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
  return a;
 }
-function directionGroup(e){const d=e.functionalDirection||"unknown";return d==="attack"?"attack":d==="defense"?"defense":"other";}
+function directionGroup(e){const d=e.functionalDirection||"unknown";if(d==="attack")return "attack";if(d==="defense")return "defense";return ["support","reconnaissance","mobility","control","creation","transformation","utility","development"].includes(d)?"other":null;}
 function sampleThree(items){return shuffle(items).slice(0,3);}
 function drawOptions(){
  drawn=[];selected=-1;$("confirm").disabled=true;$("selectionStatus").textContent="";$("options").innerHTML="";
@@ -167,7 +175,7 @@ function drawOptions(){
  if(!selectedDirection){$("offerStatus").textContent="Теперь выбери направление внутри категории.";return;}
  const q=$("rank").value;
  const pool=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q&&directionGroup(e)===selectedDirection);
- if(!pool.length){$("offerStatus").textContent="В базе пока нет допущенных Рун выбранной категории, направления и качества. Другие направления автоматически не подставляются.";return;}
+ if(!pool.length){$("offerStatus").textContent="В базе пока нет допущенных Рун выбранной категории, направления и качества. Неопределённые направления не подставляются в «Другое».";return;}
  const context=taskContextText();
  const direct=pool.filter(e=>{const hay=[e.name,e.description,...(e.tags||[])].join(" ").toLowerCase();const terms=context.split(/[^a-zа-яё0-9]+/i).filter(x=>x.length>3);return terms.some(t=>hay.includes(t));});
  drawn=sampleThree(direct.length>=3?direct:pool);
