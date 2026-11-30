@@ -97,12 +97,12 @@ function renderCategories(){
   $("categoryStatus").textContent="Для этого контекста пока нет выбранного подтверждённого правила доступности категорий. Необходимо добавить правило на основании источника или решение мастера.";
   $("categories").innerHTML="";return;
  }
- const sourceCategories=match.rule.availableCategories||[];
- availableCategories=sourceCategories.filter(id=>db.runeRegistry.entries.some(e=>e.enabled===true&&["confirmed_reward","gm_approved"].includes(e.eligibility)&&e.runeCategory===id&&e.quality===$("rank").value));
- const missing=sourceCategories.length-availableCategories.length;
- $("categoryStatus").textContent="Источник подтверждает "+sourceCategories.length+" категорий для этого примера. Сейчас в реестре есть допущенные Руны нужного ранга для "+availableCategories.length+" из них."+(missing?" "+missing+" категорий скрыты, пока для них не заполнен пул Рун.":"")+" Выбери одну из доступных:";
- $("categories").innerHTML=availableCategories.map(id=>'<label class="category"><input type="radio" name="category" value="'+escapeHtml(id)+'"><span>'+escapeHtml(categoryLabel(id))+'</span></label>').join("");
- if(!availableCategories.length)$("categoryStatus").textContent+=" Подходящих пулов пока нет.";
+ availableCategories=match.rule.availableCategories||[];
+ $("categoryStatus").textContent="Для этого задания источник подтверждает "+availableCategories.length+" доступных категорий. Выбери одну из них. Если в реестре пока нет Рун нужного ранга, генератор сообщит об этом после выбора категории.";
+ $("categories").innerHTML=availableCategories.map(id=>{
+  const count=db.runeRegistry.entries.filter(e=>e.enabled===true&&["confirmed_reward","gm_approved"].includes(e.eligibility)&&e.runeCategory===id&&e.quality===$("rank").value).length;
+  return '<label class="category"><input type="radio" name="category" value="'+escapeHtml(id)+'"><span>'+escapeHtml(categoryLabel(id))+' <span class="small">('+count+' вариантов в базе)</span></span></label>';
+ }).join("");
  $("categories").querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener("change",()=>{selectedCategory=r.value;renderCategoriesSelection();drawOptions();}));
 }
 function renderCategoriesSelection(){
