@@ -46,16 +46,26 @@ main{max-width:1180px;margin:auto;padding:24px 20px 70px}a{color:var(--blue)}h1{
 <label class="checkrow"><input id="showFixtures" type="checkbox"> Показать тестовые заглушки (324 синтетические записи; не являются настоящими Рунами)</label>
 </section>
 <section class="panel">
+<h2>Ручной допуск Рун</h2>
+<p class="muted">Отметь Руны, которые считаешь допустимыми для наград. Выбор сохраняется в этом браузере и пока не меняет общий наградный пул. После экспорта пришли список мне: я заполню недостающие поля редакционными оценками, отмечу степень уверенности и подготовлю обновление общей базы.</p>
+<div class="results-head"><strong id="manualCount">Выбрано: 0</strong><button id="exportManual" type="button">Сформировать список выбранных Рун</button></div>
+<div class="field" style="margin-top:12px"><label for="manualExport">Скопируй сформированный JSON и отправь его в чат</label><textarea id="manualExport" rows="5" spellcheck="false" placeholder="Здесь появится список выбранных Рун…"></textarea></div>
+</section>
+<section class="panel">
 <div class="results-head"><div><h2 style="margin-bottom:2px">Перечень Рун</h2><div class="muted" id="resultSummary">Загрузка базы данных…</div></div><button id="reset" type="button">Сбросить фильтры</button></div>
 <div id="runeList" class="rune-list"><div class="empty">Загружаю основной реестр Рун…</div></div>
 </section>
-<p class="muted">Источник данных: основной реестр <code>observer-reward-database.json</code>. Страница не редактирует базу и не меняет доступность Рун. Тестовые заглушки отображаются отдельно и никогда не считаются настоящими наградами.</p>
+<p class="muted">Источник данных: основной реестр <code>observer-reward-database.json</code>. Страница не редактирует общую базу автоматически. Ручные отметки хранятся локально в браузере до экспорта и обработки; тестовые заглушки никогда не считаются настоящими наградами.</p>
 </main>
 <script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
 let db=null,all=[];
+const MANUAL_KEY="sbRuneManualApprovalsV1";
+let manualSelected=new Set();
+try{manualSelected=new Set(JSON.parse(localStorage.getItem(MANUAL_KEY)||"[]"));}catch(_){manualSelected=new Set();}
+function saveManual(){try{localStorage.setItem(MANUAL_KEY,JSON.stringify([...manualSelected]));}catch(_){}}
 const categories={PROPERTY:"Руна-Свойство",ITEM:"Руна-Предмет",ABILITY:"Руна-Умение",SKILL:"Руна-Навык",CREATURE:"Руна-Существо",SPELL:"Руна-Заклинание",PORTAL:"Руна-Портал",DOMAIN:"Руна-Домен",SAGA:"Руна-Сага"};
 const qualities={дерево:"Дерево",бронза:"Бронза",серебро:"Серебро",золото:"Золото",unknown:"Не установлено",gold_damaged:"Повреждённое золото"};
 const directions={attack:"Нападение",defense:"Защита",other:"Другое",unknown:"Не установлено"};
@@ -119,8 +129,11 @@ function render(){
   const quality=qualities[e.quality]||"Не установлено";
   const why=test?["Синтетическая тестовая запись. Не является настоящей Руной и не участвует в обычной выдаче."]:reasons(e);
   const src=sourceText(e);
-  return '<article class="rune '+(test?"":ok?"available":"unavailable")+'"><h3>'+escapeHtml(e.name||"Без названия")+'</h3><div class="meta"><span class="pill">'+escapeHtml(catName)+'</span><span class="pill">'+escapeHtml(quality)+'</span><span class="pill">'+escapeHtml(dirLabel)+'</span>'+(test?'<span class="pill test">ТЕСТОВАЯ ЗАГЛУШКА</span>':ok?'<span class="pill good">ДОСТУПНА ДЛЯ ВЫДАЧИ</span>':'<span class="pill bad">ПОКА НЕ ДОПУЩЕНА</span>')+'</div><p class="desc">'+escapeHtml(e.description||"Описание не добавлено.")+'</p>'+(why.length?'<div class="reason"><b>'+(test?"Статус:": "Причина недоступности:")+'</b><ul>'+why.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul></div>':'')+'<div class="evidence">ID: '+escapeHtml(e.id||"—")+(src?' · Страницы источника: '+escapeHtml(src):"")+(e.directionConfidence==="inference"?" · Направление классифицировано по описанию": "")+'</div>'+(e.sourceNote?'<div class="evidence">'+escapeHtml(e.sourceNote)+'</div>':'')+'</article>';
+  const manuallySelected=!test&&manualSelected.has(e.id);
+  return '<article class="rune '+(test?"":ok?"available":"unavailable")+'"><div class="results-head"><h3>'+escapeHtml(e.name||"Без названия")+'</h3>'+(!test?'<label class="checkrow"><input type="checkbox" data-manual-approve="'+escapeHtml(e.id)+'" '+(manuallySelected?'checked':'')+'> Разрешить к выдаче</label>':'')+'</div><div class="meta"><span class="pill">'+escapeHtml(catName)+'</span><span class="pill">'+escapeHtml(quality)+'</span><span class="pill">'+escapeHtml(dirLabel)+'</span>'+(test?'<span class="pill test">ТЕСТОВАЯ ЗАГЛУШКА</span>':manuallySelected?'<span class="pill good">ВЫБРАНА ДЛЯ РУЧНОГО ДОПУСКА</span>':ok?'<span class="pill good">ДОСТУПНА ДЛЯ ВЫДАЧИ</span>':'<span class="pill bad">ПОКА НЕ ДОПУЩЕНА</span>')+'</div><p class="desc">'+escapeHtml(e.description||"Описание не добавлено.")+'</p>'+(why.length?'<div class="reason"><b>'+(test?"Статус:": "Причина недоступности:")+'</b><ul>'+why.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul></div>':'')+'<div class="evidence">ID: '+escapeHtml(e.id||"—")+(src?' · Страницы источника: '+escapeHtml(src):"")+(e.directionConfidence==="inference"?" · Направление классифицировано по описанию": "")+'</div>'+(e.sourceNote?'<div class="evidence">'+escapeHtml(e.sourceNote)+'</div>':'')+'</article>';
  }).join("");
+ $("manualCount").textContent="Выбрано для ручного допуска: "+manualSelected.size;
+ $("runeList").querySelectorAll("[data-manual-approve]").forEach(box=>box.addEventListener("change",()=>{const id=box.dataset.manualApprove;if(box.checked)manualSelected.add(id);else manualSelected.delete(id);saveManual();render();}));
 }
 function populateCategories(){
  const sel=$("category");
@@ -145,6 +158,12 @@ async function init(){
  populateCategories();render();
 }
 ["search","category","quality","direction","status","showFixtures"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+$("exportManual").addEventListener("click",()=>{
+ const selected=all.filter(e=>!e.testFixture&&manualSelected.has(e.id));
+ const payload={schema:"sb-rune-manual-approval-review-v1",note:"Ручной выбор пользователя. Не считать фактом источника; требуется редакционная проверка и заполнение пробелов.",selectedCount:selected.length,runes:selected.map(e=>({id:e.id,name:e.name,category:e.runeCategory??null,quality:e.quality??null,functionalDirection:e.functionalDirection??null,eligibility:e.eligibility??null,enabled:e.enabled??null,slot_state:e.slot_state??null,base_slot_count:e.base_slot_count??null,used_base_slots:e.used_base_slots??null,missingFields:["runeCategory","quality","functionalDirection","slot_state","base_slot_count","used_base_slots"].filter(k=>e[k]===undefined||e[k]===null||e[k]==="unknown"),sourcePages:e.sourcePages??null,description:e.description??null,sourceNote:e.sourceNote??null}))};
+ $("manualExport").value=JSON.stringify(payload,null,2);
+ $("manualExport").focus();$("manualExport").select();
+});
 $("reset").addEventListener("click",()=>{$("search").value="";$("category").value="";$("quality").value="";$("direction").value="";$("status").value="";$("showFixtures").checked=false;render();});
 init().catch(err=>{$("runeList").innerHTML='<div class="empty">Ошибка загрузки каталога: '+escapeHtml(err.message)+'</div>';$("resultSummary").textContent="База данных недоступна.";});
 })();
