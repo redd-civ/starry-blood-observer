@@ -12227,6 +12227,21 @@
       "quality_unknown_or_unsupported": 75,
       "slot_state_not_confirmed_empty": 116,
       "category_missing_or_invalid": 62
+    },
+    "singleBlockerReview": {
+      "total": 46,
+      "functionalDirectionUnknown": 5,
+      "slotStateUnknown": 35,
+      "slotStateUsed": 6,
+      "usedRuneIds": [
+        "loot_orin_2",
+        "loot_rezchiki_nevesomaya_postup",
+        "loot_healing_scales",
+        "loot_triglav_claw",
+        "loot_blackwing_full_invisibility",
+        "loot_morkan_rune_breaker"
+      ],
+      "note": "Все записи с единственным блокером состояния слотов имеют соответствующие записи о приобретении/получении, но факт получения не подтверждает наличие свободных базовых слотов для выдачи."
     }
   },
   "runePoolReviewQueue": {
