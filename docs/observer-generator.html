@@ -20,6 +20,14 @@ button{border:1px solid #55718a;border-radius:9px;background:#1b3347;color:var(-
 <h1>Генератор наград Наблюдателя</h1>
 <p class="lead">Игрок задаёт ранг и контекст выполненного задания. Генератор формирует Славу и Звёздные Монеты, затем предлагает выбрать категорию, направление и одну из доступных Рун.</p>
 <div class="notice"><b>Принцип работы.</b> Ранг задаёт игрок — генератор не рассчитывает его по сложности задания. Числовые диапазоны предварительные. Категории доступны не всегда все; направление выбирается отдельно внутри категории. Генератор не проверяет выполнение задания.</div>
+<div class="panel" style="border-color:#8a713c">
+ <div class="row" style="align-items:flex-start">
+  <input id="testMode" type="checkbox" style="width:auto;margin-top:7px">
+  <div><label for="testMode"><b>Тестовый режим — включить Руны-заглушки</b></label>
+  <p class="small">Добавляет 324 синтетические записи: по 3 варианта для каждой комбинации категории, направления и качества. В тестовом режиме доступны все 9 категорий. Заглушки не являются настоящими наградами и не участвуют в обычной выдаче.</p></div>
+ </div>
+ <p class="status" id="testModeStatus" aria-live="polite">Тестовый режим выключен. Используется только основной каталог.</p>
+</div>
 
 <section class="panel">
 <span class="step">Этап 1</span><h2>Параметры задания</h2>
@@ -77,7 +85,9 @@ let db=null,availableCategories=[],drawn=[],selected=-1,selectedCategory="",sele
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rankLabel=v=>({дерево:"Дерево",бронза:"Бронза",серебро:"Серебро",золото:"Золото",небо:"Небо"}[v]||v);
 const categoryLabel=id=>(db.runeCategories.find(c=>c.id===id)||{}).label||id;
+function poolEntries(){return db.runeRegistry.entries.concat($("testMode")?.checked?(db.testRuneFixtures?.entries||[]):[]);}
 function isPoolCandidate(e){
+ if(e.testFixture)return $("testMode")?.checked===true;
  const status=e.eligibility;
  const confirmed=(status==="confirmed_reward"||status==="gm_approved")&&e.enabled===true;
  const potential=status==="candidate_not_yet_verified"&&e.potentialObserverRewardCandidate===true;
@@ -131,7 +141,7 @@ function getMatchedRule(){
  return {rule:matches[0]};
 }
 function renderCategories(){
- const match=getMatchedRule();
+ const match=$("testMode")?.checked?{rule:{availableCategories:db.runeCategories.map(c=>c.id)}}:getMatchedRule();
  availableCategories=[];selectedCategory="";selectedDirection="";drawn=[];selected=-1;$("direction").value="";$("direction").disabled=true;$("directionStatus").textContent="Сначала выбери категорию Руны.";
  $("options").innerHTML="";$("categories").innerHTML="";
  $("confirm").disabled=true;
@@ -151,13 +161,13 @@ function renderCategories(){
   $("categories").innerHTML="";return;
  }
  availableCategories=match.rule.availableCategories||[];
- $("categoryStatus").textContent="Для этого задания источник подтверждает "+availableCategories.length+" доступных категорий. Выбери одну из них. Если в реестре пока нет Рун нужного ранга, генератор сообщит об этом после выбора категории.";
+ $("categoryStatus").textContent=$("testMode").checked?"Тестовый режим: доступны все категории, независимо от контекста задания. Выбери любую для проверки.":"Для этого задания источник подтверждает "+availableCategories.length+" доступных категорий. Выбери одну из них. Если в реестре пока нет Рун нужного ранга, генератор сообщит об этом после выбора категории.";
  $("categories").innerHTML=availableCategories.map(id=>{
-  const count=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===id&&e.quality===$("rank").value&&directionGroup(e)!==null).length;
+  const count=poolEntries().filter(e=>isPoolCandidate(e)&&e.runeCategory===id&&e.quality===$("rank").value&&directionGroup(e)!==null).length;
   return '<label class="category"><input type="radio" name="category" value="'+escapeHtml(id)+'" '+(count===0?"disabled":"")+'><span>'+escapeHtml(categoryLabel(id))+' <span class="small">('+(count===0?"нет допущенных Рун":count+" вариантов в базе")+')</span></span></label>';
  }).join("");
  $("categories").querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener("change",()=>{selectedCategory=r.value;selectedDirection="";$("direction").value="";$("options").innerHTML="";$("confirm").disabled=true;
- const q=$("rank").value;const categoryPool=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q&&directionGroup(e)!==null);
+ const q=$("rank").value;const categoryPool=poolEntries().filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q&&directionGroup(e)!==null);
  const groups=[["attack","Нападение"],["defense","Защита"],["other","Другое"]];
  const available=groups.map(([id,label])=>({id,label,count:categoryPool.filter(e=>directionGroup(e)===id).length}));
  $("direction").innerHTML='<option value="">Выбери направление</option>'+available.map(x=>'<option value="'+x.id+'" '+(x.count===0?'disabled':'')+'>'+x.label+' ('+x.count+')</option>').join("");
@@ -181,13 +191,13 @@ function drawOptions(){
  if(!selectedCategory){$("offerStatus").textContent="Сначала выбери категорию Руны.";return;}
  if(!selectedDirection){$("offerStatus").textContent="Теперь выбери направление внутри категории.";return;}
  const q=$("rank").value;
- const pool=db.runeRegistry.entries.filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q&&directionGroup(e)===selectedDirection);
+ const pool=poolEntries().filter(e=>isPoolCandidate(e)&&e.runeCategory===selectedCategory&&e.quality===q&&directionGroup(e)===selectedDirection);
  if(!pool.length){$("offerStatus").textContent="В базе пока нет допущенных Рун выбранной категории, направления и качества. Неопределённые направления не подставляются в «Другое».";return;}
  const context=taskContextText();
  const direct=pool.filter(e=>{const hay=[e.name,e.description,...(e.tags||[])].join(" ").toLowerCase();const terms=context.split(/[^a-zа-яё0-9]+/i).filter(x=>x.length>3);return terms.some(t=>hay.includes(t));});
  drawn=[...shuffle(direct),...shuffle(pool.filter(e=>!direct.includes(e)))].slice(0,3);
  $("offerStatus").textContent="Найдено вариантов: "+pool.length+". Показано: "+drawn.length+". Выбери одну Руну.";
- $("options").innerHTML=drawn.map((e,i)=>{const direction=(db.functionalDirectionSchema?.controlledVocabulary||[]).find(d=>d.id===(e.functionalDirection||"unknown"));return '<label class="option" data-index="'+i+'"><div class="row"><input type="radio" name="rune" value="'+i+'"><b>Вариант '+(i+1)+'</b></div><h3>'+escapeHtml(e.name)+'</h3><span class="pill">'+escapeHtml(direction?.label||"Направление не установлено")+'</span>'+(e.directionConfidence==="inference"?'<span class="pill">по описанию</span>':'')+'<span class="pill">'+escapeHtml(rankLabel(e.quality))+'</span><p>'+escapeHtml(e.description||"Описание не добавлено.")+'</p></label>';}).join("");
+ $("options").innerHTML=drawn.map((e,i)=>{const direction=(db.functionalDirectionSchema?.controlledVocabulary||[]).find(d=>d.id===(e.functionalDirection||"unknown"));return '<label class="option" data-index="'+i+'"><div class="row"><input type="radio" name="rune" value="'+i+'"><b>Вариант '+(i+1)+'</b></div><h3>'+escapeHtml(e.name)+'</h3>'+(e.testFixture?'<span class="pill">ТЕСТОВАЯ ЗАГЛУШКА</span>':'')+'<span class="pill">'+escapeHtml(direction?.label||"Направление не установлено")+'</span>'+(e.directionConfidence==="inference"?'<span class="pill">по описанию</span>':'')+'<span class="pill">'+escapeHtml(rankLabel(e.quality))+'</span><p>'+escapeHtml(e.description||"Описание не добавлено.")+'</p></label>';}).join("");
  $("options").querySelectorAll('input[name="rune"]').forEach(r=>r.addEventListener("change",()=>{selected=Number(r.value);$("options").querySelectorAll(".option").forEach(el=>el.classList.toggle("selected",Number(el.dataset.index)===selected));$("confirm").disabled=false;}));
 }
 const HISTORY_KEY="starryBloodObserverRewardHistory.v1";
@@ -205,7 +215,7 @@ $("confirm").addEventListener("click",()=>{
  const e=drawn[selected];
  const fameText=$("fameAward").value.trim(),coinsText=$("coinsAward").value.trim();
  const fame=fameText===""?null:Number(fameText),coins=coinsText===""?null:Number(coinsText);
- const entry={createdAt:new Date().toISOString(),taskName:$("taskName").value.trim(),taskRank:$("rank").value,taskTheme:$("theme").value,locationType:$("location").value,taskProgress:$("taskProgress").value.trim(),taskType:$("taskType").value,locationFeatures:$("locationFeatures").value.trim(),target:$("target").value.trim(),additionalFactors:$("factors").value.trim(),sourceScenarioId:$("sourceScenario").value,fameAwarded:Number.isFinite(fame)?fame:null,starCoinsAwarded:Number.isFinite(coins)?coins:null,runeCategory:selectedCategory,functionalDirection:selectedDirection,runeId:e.id,runeName:e.name,runeQuality:e.quality,provenance:e.provenance||[]};
+ const entry={createdAt:new Date().toISOString(),taskName:$("taskName").value.trim(),taskRank:$("rank").value,taskTheme:$("theme").value,locationType:$("location").value,taskProgress:$("taskProgress").value.trim(),taskType:$("taskType").value,locationFeatures:$("locationFeatures").value.trim(),target:$("target").value.trim(),additionalFactors:$("factors").value.trim(),sourceScenarioId:$("sourceScenario").value,fameAwarded:Number.isFinite(fame)?fame:null,starCoinsAwarded:Number.isFinite(coins)?coins:null,runeCategory:selectedCategory,functionalDirection:selectedDirection,runeId:e.id,runeName:e.name,runeQuality:e.quality,provenance:e.provenance||[],testFixture:e.testFixture===true};
  try{storeReward(entry);}catch(err){$("selectionStatus").textContent="Не удалось сохранить историю в этом браузере: "+err.message;return;}
  $("selectionStatus").textContent="Комплект сохранён: Слава — "+(entry.fameAwarded===null?"не указана":entry.fameAwarded)+"; Звёздные Монеты — "+(entry.starCoinsAwarded===null?"не указаны":entry.starCoinsAwarded)+"; Руна — "+e.name+". Остальные варианты не выдаются.";
  $("confirm").disabled=true;
@@ -225,6 +235,7 @@ function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
 function generateNumericValues(){const range=provisionalRanges[$("rank").value];if(!range)return;$("fameAward").value=range.fame?randomInt(range.fame[0],range.fame[1]):"";$("coinsAward").value=range.coins?(range.coins[1]===null?range.coins[0]:randomInt(range.coins[0],range.coins[1])):"";$("numericStatus").textContent="Числовая выплата сформирована по предварительным диапазонам. Можно вручную изменить значения или пересчитать их.";}
 function refreshNumericRange(){const rank=$("rank").value,range=provisionalRanges[rank];$("fameAward").value="";$("coinsAward").value="";$("numericRange").textContent=range?range.labels:"Выбери ранг задания.";$("numericStatus").textContent="";$("generateNumbers").disabled=!range;if(range)generateNumericValues();}
 $("generateNumbers").addEventListener("click",generateNumericValues);
+$("testMode").addEventListener("change",()=>{$("testModeStatus").textContent=$("testMode").checked?"ВКЛЮЧЕНО: генератор использует только синтетические заглушки для проверки всех категорий, направлений и качеств.":"Тестовый режим выключен. Используется только основной каталог.";renderCategories();});
 ["rank","theme","location","taskProgress","taskType","locationFeatures","target","factors","sourceScenario"].forEach(id=>$(id).addEventListener("change",()=>{renderCategories();if(id==="rank")refreshNumericRange();}));
 async function init(){
  const response=await fetch(DATA_URL);
