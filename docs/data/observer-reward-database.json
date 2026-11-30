@@ -5104,7 +5104,24 @@
       "base_slot_count=3",
       "used_base_slots=0",
       "extra_slots do not compensate occupied original slots"
-    ]
+    ],
+    "slotPolicy": {
+      "base_slot_count": 3,
+      "eligibleState": "CONFIRMED_EMPTY",
+      "requiredUsedBaseSlots": 0,
+      "excludedStates": [
+        "USED",
+        "UNKNOWN"
+      ],
+      "extraSlotsRule": "Additional slots are tracked separately and never compensate for occupied or unknown original slots.",
+      "provenanceDefaults": [
+        "observer_reward: CONFIRMED_EMPTY unless explicit evidence says otherwise",
+        "star_creature_drop from a non-Ascendant star creature: CONFIRMED_EMPTY unless explicit evidence says otherwise",
+        "creature_drop from a non-Ascendant star creature: CONFIRMED_EMPTY unless explicit evidence says otherwise",
+        "Ascendant loot, shard fragments, transfers, plant drops, and other uncertain origins: UNKNOWN unless individually confirmed"
+      ],
+      "exceptionRule": "Explicit evidence of any occupied original slot overrides the provenance default and sets slot_state=USED."
+    }
   },
   "runeRegistry": {
     "description": "Нормализованный общий реестр обычных Рун. Включает зафиксированные наградные предложения и находки/трофеи; источник происхождения не создаёт отдельный тип Руны. Прямо засвидетельствованные варианты наградных троек отмечаются observerOfferConfirmed.",
@@ -11795,8 +11812,10 @@
       "id",
       "name",
       "eligibility",
-      "potentialObserverRewardCandidate",
-      "provenance"
+      "provenance",
+      "base_slot_count",
+      "used_base_slots",
+      "slot_state"
     ],
     "fields": {
       "runeCategory": "category ID or null",
@@ -11804,7 +11823,7 @@
       "runeClass": "ordinary | DRAGON | other special class; do not infer from a name alone",
       "eligibility": "confirmed_reward | gm_approved | candidate_not_yet_verified | candidate_requires_confirmation | excluded",
       "enabled": "boolean; required true for confirmed_reward and gm_approved",
-      "potentialObserverRewardCandidate": "boolean; true when an ordinary Rune can in principle be held by an Ascendant and considered for the Observer pool",
+      "potentialObserverRewardCandidate": "optional boolean; required true for candidate_not_yet_verified entries that may be held by an Ascendant and considered for the Observer pool; not required for confirmed reward entries",
       "observerOfferConfirmed": "boolean; true only when an Observer offer is directly evidenced",
       "functionalDirection": "controlled vocabulary ID or unknown",
       "secondaryDirections": "array of additional supported functions",
