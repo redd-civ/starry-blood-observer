@@ -118,7 +118,10 @@ function getMatchedRule(){
 function renderCategories(){
  const match=getMatchedRule();
  availableCategories=[];selectedCategory="";drawn=[];selected=-1;
- $("options").innerHTML="";$("confirm").disabled=true;
+ $("options").innerHTML="";$("categories").innerHTML="";
+ $("confirm").disabled=true;
+ $("offerStatus").textContent="Выбери категорию награды.";
+ $("selectionStatus").textContent="";
  if(!$("rank").value){
   $("categoryStatus").textContent="Укажи ранг задания. Его значение не рассчитывается автоматически.";
   $("categories").innerHTML="";return;
