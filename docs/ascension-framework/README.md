@@ -270,6 +270,12 @@
 - [Шаблон источника силы](templates/source.md).
 - [Шаблон награды](templates/reward.md).
 - [Шаблон состояния и эффекта](templates/state-effect.md).
+- [Шаблон модификатора](templates/modifier.md).
+- [Шаблон предметного носителя](templates/contained-object.md).
+- [Шаблон элемента, содержащего сущность](templates/contained-entity.md).
+- [Шаблон пространственного перехода](templates/portal.md).
+- [Шаблон отдельной области](templates/domain.md).
+- [Шаблон записи переживания](templates/experience-record.md).
 
 ## 16. Порядок дальнейшей работы
 
