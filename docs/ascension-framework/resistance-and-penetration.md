@@ -227,6 +227,7 @@
 ## 13. Связанные документы
 
 - [Взаимодействие эффектов и способностей](effect-interactions.md)
+- [Шаблон защитного профиля](templates/defense-profile.md)
 - [Шаблон состояния и эффекта](templates/state-effect.md)
 - [Шаблон способности](templates/ability.md)
 - [Повреждение, утрата и восстановление](loss-and-damage.md)
