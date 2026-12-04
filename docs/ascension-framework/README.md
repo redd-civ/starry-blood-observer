@@ -272,6 +272,7 @@
 - [Шаблон источника силы](templates/source.md).
 - [Шаблон награды](templates/reward.md).
 - [Шаблон состояния и эффекта](templates/state-effect.md).
+- [Шаблон защитного профиля](templates/defense-profile.md).
 - [Шаблон модификатора](templates/modifier.md).
 - [Шаблон предметного носителя](templates/contained-object.md).
 - [Шаблон элемента, содержащего сущность](templates/contained-entity.md).
