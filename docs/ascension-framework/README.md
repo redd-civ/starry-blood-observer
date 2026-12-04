@@ -266,6 +266,8 @@
 - [Шаблон ступени развития](templates/advancement-stage.md).
 - [Шаблон ресурса](templates/resource.md).
 - [Шаблон вместимости](templates/capacity.md).
+- [Конфигурация персонажа и размещение элементов](configuration.md).
+- [Установка, извлечение и интеграция элементов](installation.md).
 - [Шаблон процедуры](templates/procedure.md).
 - [Шаблон источника силы](templates/source.md).
 - [Шаблон награды](templates/reward.md).
