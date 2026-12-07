@@ -1,7 +1,7 @@
 {
   "_meta": {
     "title": "Система Восхождения — структурированные подтверждённые сведения",
-    "version": "0.6",
+    "version": "0.7",
     "status": "partial_verified",
     "source": "zvezdnaya_krov_mergered.pdf",
     "page_numbering": "PDF page numbers"
@@ -239,7 +239,13 @@
       "child_quality": "gold",
       "node_type": "golden flow / specialization",
       "status": "explicit",
-      "evidence": "docs/encyclopedia/ascent.html: Золотые ветви Витамантии"
+      "evidence": "docs/encyclopedia/ascent.html: Золотые ветви Витамантии",
+      "selection_note": "Три потока представлены как варианты специализации дальнейшего развития; в описанном случае все три были открыты как варианты выбора, а не как обязательное одновременное получение.",
+      "flow_descriptions": {
+        "Биомантия": "Управление живыми существами и растущими формами.",
+        "Творение": "Создание и изменение жизни.",
+        "Возрождение": "Исцеление и восстановление себя и союзников."
+      }
     }
   ],
   "special_attributes": [
@@ -251,5 +257,18 @@
       "status": "existence confirmed; parent and initial quality unknown",
       "evidence": "docs/encyclopedia/ascent.html"
     }
-  ]
+  ],
+  "silver_attribute_profiles": {
+    "Подчинение": {
+      "quality": "silver",
+      "parent": "unknown",
+      "confirmed_function": "Воздействует на волю и решения других Восходящих.",
+      "resistance_factors": [
+        "развитая Воля",
+        "развитая Ментальность"
+      ],
+      "caveat": "Источник описывает набор связанных воздействий и конкретные случаи; не устанавливает числовую силу, гарантированный результат или универсальный порог сопротивления.",
+      "evidence": "docs/encyclopedia/ascent.html: Подчинение — голос, внушение и клеймо верности"
+    }
+  }
 }
