@@ -5,7 +5,8 @@
     "status": "partial_verified",
     "source": "zvezdnaya_krov_mergered.pdf",
     "page_numbering": "PDF page numbers",
-    "attribute_tree_audit": "2026-12-08: user supplied the silver-to-gold continuation map for all 27 silver Attributes; 81 child slots inventoried, named children recorded as explicit edges, unknown slots preserved."
+    "attribute_tree_audit": "2026-12-08: user supplied the silver-to-gold continuation map for all 27 silver Attributes; 81 child slots inventoried, named children recorded as explicit edges, unknown slots preserved.",
+    "gold_attribute_profiles_updated": "2026-12-08: user supplied functional descriptions for 28 gold attributes; two profiles are explicitly partial."
   },
   "primary_attributes": [
     {
@@ -184,18 +185,20 @@
     {
       "name": "Искусность",
       "quality": "gold",
-      "description": "Необходима для некоторых операций с материей и Звёздной Кровью на золотом уровне.",
+      "description": "Мастерство в решении задач и техническая изобретательность.",
       "parent": "Интеллект",
-      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08",
-      "status": "name_parent_and_existence_confirmed; retain existing functional evidence"
+      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Анализ",
       "quality": "gold",
-      "description": "В одном случае открылся как новый золотой Атрибут с одной звездой после установки через особую Руну-Сагу.",
+      "description": "Стройное аналитическое мышление и выстраивание причинно-следственных связей.",
       "parent": "Интеллект",
-      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08",
-      "status": "name_parent_and_existence_confirmed; retain existing functional evidence"
+      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Память Прошлого",
@@ -256,90 +259,101 @@
     {
       "name": "Реактивность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Сверхбыстрые рефлексы.",
       "parent": "Ловкость",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Пластичность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Гибкость и способность протискиваться в узкие пространства.",
       "parent": "Ловкость",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Прецизионность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Филигранная точность мелких движений.",
       "parent": "Ловкость",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Кинетика",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Чистая скорость и динамика перемещения.",
       "parent": "Движение",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Импульсивность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Резкие старты, остановки и смены направления.",
       "parent": "Движение",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Плавность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Бесшумное, текучее, незаметное скольжение.",
       "parent": "Движение",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Баланс",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Абсолютная устойчивость в любых условиях.",
       "parent": "Координация",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Траекторика",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Мгновенный расчёт движения в пространстве.",
       "parent": "Координация",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Синхронизация",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Согласованность действий с внешними процессами.",
       "parent": "Координация",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Монолитность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Ориентир описания: «в стиле Тела Геймера». Точный функциональный смысл и механические проявления требуют уточнения.",
       "parent": "Совершенность",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_confirmed; function_partially_described",
+      "functional_profile_status": "partial_user_definition"
     },
     {
       "name": "Константность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Постоянство. Более подробное функциональное описание пока не задано.",
       "parent": "Совершенность",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_confirmed; function_partially_described",
+      "functional_profile_status": "partial_user_definition"
     },
     {
       "name": "Биопластичность",
@@ -352,18 +366,20 @@
     {
       "name": "Экстремофилия",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Выживание в любых условиях, включая вакуум и радиацию.",
       "parent": "Адаптивность",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Иммунность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Мгновенная выработка антител к ядам и болезням.",
       "parent": "Адаптивность",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Сверхметаболизм",
@@ -376,18 +392,20 @@
     {
       "name": "Созерцание",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Сбор энергоинформационного потока данных об окружающем мире.",
       "parent": "Познание",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Апперцепция",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Глубокое восприятие реальности через призму собственного опыта.",
       "parent": "Познание",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Трансцендентность",
@@ -400,10 +418,11 @@
     {
       "name": "Мидриатика",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Изменение зрачка и зрение во всех спектрах.",
       "parent": "Острота",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Сверхчувствительность/Утонченность",
@@ -416,34 +435,38 @@
     {
       "name": "Воображение",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Способность к творческому моделированию.",
       "parent": "Интеллект",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Озарение",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Мгновенное постижение истины без осознанных рассуждений.",
       "parent": "Интуиция",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Предчувствие",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Подсознательное восприятие будущих событий или опасностей.",
       "parent": "Интуиция",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Синхронистичность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Способность улавливать скрытые связи и совпадения в мире.",
       "parent": "Интуиция",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Владычество",
@@ -528,50 +551,56 @@
     {
       "name": "Танатокинетика",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Прямое управление смертью: ускорение увядания и остановка жизненных процессов.",
       "parent": "Некротика",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Некротеургия/некромантия",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Призыв и контроль над духами умерших, общение с потусторонним.",
       "parent": "Некротика",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Остеокинетика",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Манипуляция костями и создание конструкций из останков.",
       "parent": "Некротика",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Сакральная геометрия",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Использование символов и узоров для изменения реальности.",
       "parent": "Мистика",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Заклинательство",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Работа с вербальными и безмолвными формулами силы.",
       "parent": "Мистика",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Астральное проецирование",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Выход за пределы физического тела в тонкие планы.",
       "parent": "Мистика",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description supplied by user 2026-12-08",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "user_defined"
     },
     {
       "name": "Психоманипуляция",
