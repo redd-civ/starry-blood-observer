@@ -1,7 +1,7 @@
 {
   "_meta": {
     "title": "Система Восхождения — структурированные подтверждённые сведения",
-    "version": "0.4",
+    "version": "0.5",
     "status": "partial_verified",
     "source": "zvezdnaya_krov_mergered.pdf",
     "page_numbering": "PDF page numbers"
@@ -185,5 +185,39 @@
         2062
       ]
     }
-  }
+  },
+  "attribute_unlock_rule": {
+    "rule": "A parent Attribute at 10/10 unlocks access to its specifically linked child Attributes of the next rank.",
+    "exclusive_condition": true,
+    "additional_conditions": [],
+    "aggregation": "none",
+    "star_transfer": "none; each child Attribute develops independently",
+    "unknowns": "Only unconfirmed parent-child edges; the unlock condition itself is established."
+  },
+  "gold_attributes": [
+    {
+      "name": "Искусность",
+      "quality": "gold",
+      "description": "Необходима для некоторых операций с материей и Звёздной Кровью на золотом уровне.",
+      "parent": "unknown",
+      "evidence": "encyclopedia",
+      "status": "attribute existence confirmed; parent relation unknown"
+    },
+    {
+      "name": "Анализ",
+      "quality": "gold",
+      "description": "В одном случае открылся как новый золотой Атрибут с одной звездой после установки через особую Руну-Сагу.",
+      "parent": "unknown",
+      "evidence": "encyclopedia",
+      "status": "attribute existence confirmed; parent relation and ordinary unlock method unknown"
+    },
+    {
+      "name": "Память Прошлого",
+      "quality": "gold",
+      "description": "Необходима вместе с серебряной Мнемоникой для ясного сохранения воспоминаний о прошлых циклах.",
+      "parent": "unknown",
+      "evidence": "encyclopedia",
+      "status": "attribute existence confirmed; parent relation unknown"
+    }
+  ]
 }
