@@ -687,7 +687,7 @@
   "silver_attribute_profiles": {
     "Подчинение": {
       "quality": "silver",
-      "parent": "unknown",
+      "parent": "Воля",
       "confirmed_function": "Воздействует на волю и решения других Восходящих.",
       "resistance_factors": [
         "развитая Воля",
@@ -698,37 +698,37 @@
     },
     "Мнемоника": {
       "quality": "silver",
-      "parent": "unknown",
+      "parent": "Мышление",
       "confirmed_function": "Вместе с золотой Памятью Прошлого необходима для ясного сохранения воспоминаний о прошлых циклах.",
       "related_attribute": "Память Прошлого",
       "risks": [
         "психическая перегрузка от накопления воспоминаний множества жизней"
       ],
-      "caveat": "Источник не задаёт числовую ёмкость памяти, точную формулу сохранения или родительскую связь Мнемоники в дереве.",
+      "caveat": "Источник не задаёт числовую ёмкость памяти, точную формулу сохранения .",
       "evidence": "docs/encyclopedia/ascent.html: Память прошлых циклов и риск накопления воспоминаний"
     },
     "Интеллект": {
       "quality": "silver",
-      "parent": "unknown",
+      "parent": "Мышление",
       "confirmed_function": "unknown",
-      "status": "existence_confirmed_function_not_described",
-      "caveat": "Упомянут среди серебряных Атрибутов ветви Разума; индивидуальная функция и родительская связь не установлены.",
+      "status": "parent_confirmed_function_not_described",
+      "caveat": "Упомянут среди серебряных Атрибутов ветви Разума; индивидуальная функция не описана.",
       "evidence": "docs/encyclopedia/ascent.html: list of six silver Attributes"
     },
     "Интуиция": {
       "quality": "silver",
-      "parent": "unknown",
+      "parent": "Мышление",
       "confirmed_function": "unknown",
-      "status": "existence_confirmed_function_not_described",
-      "caveat": "Упомянута среди серебряных Атрибутов ветви Разума; индивидуальная функция и родительская связь не установлены.",
+      "status": "parent_confirmed_function_not_described",
+      "caveat": "Упомянута среди серебряных Атрибутов ветви Разума; индивидуальная функция не описана.",
       "evidence": "docs/encyclopedia/ascent.html: list of six silver Attributes"
     },
     "Контроль": {
       "quality": "silver",
-      "parent": "unknown",
+      "parent": "Воля",
       "confirmed_function": "unknown",
-      "status": "existence_confirmed_function_not_described",
-      "caveat": "Упомянут среди серебряных Атрибутов ветви Разума. Совпадение названия с другими употреблениями слова «контроль» не позволяет приписать ему функцию без прямого описания именно Атрибута.",
+      "status": "parent_confirmed_function_not_described",
+      "caveat": "Родительская связь подтверждена. Совпадение названия с другими употреблениями слова «контроль» не позволяет приписать ему функцию без прямого описания именно Атрибута.",
       "evidence": "docs/encyclopedia/ascent.html: list of six silver Attributes"
     },
     "Устойчивость": {
