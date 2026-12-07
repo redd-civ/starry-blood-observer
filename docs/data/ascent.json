@@ -4,7 +4,8 @@
     "version": "0.7",
     "status": "partial_verified",
     "source": "zvezdnaya_krov_mergered.pdf",
-    "page_numbering": "PDF page numbers"
+    "page_numbering": "PDF page numbers",
+    "attribute_tree_audit": "2026-12-08: silver inventory reconciled; six named Reason-branch Attributes plus three unnamed nodes reported in one profile; only Will -> Stability is a confirmed extra edge."
   },
   "primary_attributes": [
     {
@@ -169,7 +170,7 @@
     "source_pages": [
       2450
     ],
-    "caveat": "Каталог перечисляет шесть серебряных Атрибутов в ветви Разума. Энциклопедия прямо уточняет, что Устойчивость относится к ветке Воли; родительские связи остальных пяти из этой группы пока не распределены между Мышлением, Волей и Предвидением. Отдельный профиль сообщает о девяти серебряных узлах ветви Разума, поэтому остаются также три неназванных узла."
+    "caveat": "Пять из шести поимённо перечисленных серебряных Атрибутов ветви Разума не имеют установленного родительского узла. Шестой — Устойчивость — прямо отнесён к ветке Воли и поэтому хранится в silver_parent_edges. Отдельный профиль сообщает о девяти серебряных узлах ветви Разума: шесть поимённо известных и три узла с неизвестными названиями. Родители пяти известных узлов и трёх неназванных узлов не установлены."
   },
   "bronze_attribute_descriptions": {
     "Физионика": {
@@ -280,6 +281,38 @@
       ],
       "caveat": "Источник не задаёт числовую ёмкость памяти, точную формулу сохранения или родительскую связь Мнемоники в дереве.",
       "evidence": "docs/encyclopedia/ascent.html: Память прошлых циклов и риск накопления воспоминаний"
+    },
+    "Интеллект": {
+      "quality": "silver",
+      "parent": "unknown",
+      "confirmed_function": "unknown",
+      "status": "existence_confirmed_function_not_described",
+      "caveat": "Упомянут среди серебряных Атрибутов ветви Разума; индивидуальная функция и родительская связь не установлены.",
+      "evidence": "docs/encyclopedia/ascent.html: list of six silver Attributes"
+    },
+    "Интуиция": {
+      "quality": "silver",
+      "parent": "unknown",
+      "confirmed_function": "unknown",
+      "status": "existence_confirmed_function_not_described",
+      "caveat": "Упомянута среди серебряных Атрибутов ветви Разума; индивидуальная функция и родительская связь не установлены.",
+      "evidence": "docs/encyclopedia/ascent.html: list of six silver Attributes"
+    },
+    "Контроль": {
+      "quality": "silver",
+      "parent": "unknown",
+      "confirmed_function": "unknown",
+      "status": "existence_confirmed_function_not_described",
+      "caveat": "Упомянут среди серебряных Атрибутов ветви Разума. Совпадение названия с другими употреблениями слова «контроль» не позволяет приписать ему функцию без прямого описания именно Атрибута.",
+      "evidence": "docs/encyclopedia/ascent.html: list of six silver Attributes"
+    },
+    "Устойчивость": {
+      "quality": "silver",
+      "parent": "Воля",
+      "confirmed_function": "unknown",
+      "status": "parent_confirmed_function_not_described",
+      "caveat": "Прямо названа Атрибутом в ветке Воли. В одном случае первая звезда открыла отдельный Навык; это не является описанием собственной функции Атрибута.",
+      "evidence": "docs/encyclopedia/ascent.html: first star of Stability in Will branch"
     }
   },
   "attribute_interactions": [
@@ -340,5 +373,61 @@
       "caveat": "Общий ориентир для трёх направлений — Ментальности, Воли и Физионики — а не индивидуальные коэффициенты или гарантированная норма каждого Атрибута. В исходном описании дополнительно упомянуты Навыки Восприятия; они не включены в атрибутную модель. Не доказывает родительские связи сверх уже установленного дерева.",
       "evidence": "docs/encyclopedia/ascent.html: Восстановление Звёздной Крови через развитие Атрибутов"
     }
-  ]
+  ],
+  "silver_branch_inventory": {
+    "Разум": {
+      "reported_silver_node_count": 9,
+      "named_nodes": [
+        "Интеллект",
+        "Мнемоника",
+        "Интуиция",
+        "Контроль",
+        "Подчинение",
+        "Устойчивость"
+      ],
+      "confirmed_parent_edges": [
+        {
+          "parent": "Воля",
+          "child": "Устойчивость",
+          "status": "explicit"
+        }
+      ],
+      "named_nodes_with_unknown_parent": [
+        "Интеллект",
+        "Мнемоника",
+        "Интуиция",
+        "Контроль",
+        "Подчинение"
+      ],
+      "unnamed_node_count": 3,
+      "unnamed_nodes": [
+        {
+          "id": "reason_silver_unknown_01",
+          "name": null,
+          "quality": "silver",
+          "parent": "unknown"
+        },
+        {
+          "id": "reason_silver_unknown_02",
+          "name": null,
+          "quality": "silver",
+          "parent": "unknown"
+        },
+        {
+          "id": "reason_silver_unknown_03",
+          "name": null,
+          "quality": "silver",
+          "parent": "unknown"
+        }
+      ],
+      "parent_candidates": [
+        "Мышление",
+        "Воля",
+        "Предвидение"
+      ],
+      "status": "partial_inventory",
+      "evidence": "docs/encyclopedia/ascent.html: six named silver Attributes and a separate profile reporting nine silver nodes in the Reason branch",
+      "caveat": "The nine-node count is a reported profile, not a fully mapped set of nine named children. Do not assign the five named or three unnamed nodes to individual bronze parents without direct evidence."
+    }
+  }
 }
