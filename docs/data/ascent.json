@@ -5,7 +5,7 @@
     "status": "partial_verified",
     "source": "zvezdnaya_krov_mergered.pdf",
     "page_numbering": "PDF page numbers",
-    "attribute_tree_audit": "2026-12-08: user supplied the silver-to-gold continuation map for all 27 silver Attributes; 81 child slots inventoried, named children recorded as explicit edges, unknown slots preserved.",
+    "attribute_tree_audit": "2026-12-08: full tree through silver quality mapped; 27 silver Attributes assigned to nine bronze parents. At gold quality, 81 child slots inventoried, 53 named and 28 unnamed.",
     "gold_attribute_profiles_updated": "2026-12-08: user supplied functional descriptions for 28 gold attributes; two profiles are explicitly partial.",
     "gold_attribute_profile_audit": "2026-12-08: reconciled all existing descriptions with source-derived profiles. 33/53 named gold nodes have at least partial functional descriptions; remaining 20 are explicitly uncollected. No functions inferred from names."
   },
@@ -62,6 +62,11 @@
     ]
   },
   "silver_branches": {
+    "Физионика": [
+      "Мощь",
+      "Выносливость",
+      "Размерность"
+    ],
     "Моторика": [
       "Ловкость",
       "Движение",
@@ -71,6 +76,26 @@
       "Совершенность",
       "Адаптивность",
       "Изменяемость"
+    ],
+    "Восприятие": [
+      "Познание",
+      "Острота",
+      "Чувственность"
+    ],
+    "Мышление": [
+      "Интеллект",
+      "Мнемоника",
+      "Интуиция"
+    ],
+    "Воля": [
+      "Контроль",
+      "Подчинение",
+      "Устойчивость"
+    ],
+    "Предвидение": [
+      "Ритуальность",
+      "Теургия",
+      "Прозрение"
     ],
     "Стихийность": [
       "Элементность",
@@ -89,17 +114,8 @@
       2062,
       2450
     ],
-    "caveat": "Подтверждены шесть конкретных троек. На стр. 2450 дополнительно перечислены шесть серебряных Атрибутов ветви Разума, но без прямой привязки к отдельным бронзовым Атрибутам. В том же эпизоде двадцать бронзовых звёзд распределены: 9 в Мышление, 8 в Волю, 3 в Предвидение (до 4 звёзд); это подтверждает развитие всех трёх, но не распределяет между ними шесть серебряных Атрибутов.",
-    "Физионика": [
-      "Мощь",
-      "Выносливость",
-      "Размерность"
-    ],
-    "Восприятие": [
-      "Познание",
-      "Острота",
-      "Чувственность"
-    ]
+    "status": "fully_mapped",
+    "caveat": "Все 27 серебряных Атрибутов распределены по девяти бронзовым родителям; родительские связи ветви Разума и Предвидения уточнены пользователем 2026-12-08."
   },
   "confirmed_mechanics": [
     {
@@ -154,7 +170,6 @@
     }
   ],
   "unverified": [
-    "Серебряные направления Предвидения и ряда других бронзовых Атрибутов, не перечисленные напрямую",
     "Универсальная формула скорости регенерации Звёздной Крови для любого значения Духа",
     "Полная таблица типов Рун Развития, их рангов и затрат при применении",
     "Все условия открытия дремлющих Навыков и точная зависимость результата от Восходящего",
