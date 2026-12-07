@@ -6,7 +6,8 @@
     "source": "zvezdnaya_krov_mergered.pdf",
     "page_numbering": "PDF page numbers",
     "attribute_tree_audit": "2026-12-08: user supplied the silver-to-gold continuation map for all 27 silver Attributes; 81 child slots inventoried, named children recorded as explicit edges, unknown slots preserved.",
-    "gold_attribute_profiles_updated": "2026-12-08: user supplied functional descriptions for 28 gold attributes; two profiles are explicitly partial."
+    "gold_attribute_profiles_updated": "2026-12-08: user supplied functional descriptions for 28 gold attributes; two profiles are explicitly partial.",
+    "gold_attribute_profile_audit": "2026-12-08: reconciled all existing descriptions with source-derived profiles. 33/53 named gold nodes have at least partial functional descriptions; remaining 20 are explicitly uncollected. No functions inferred from names."
   },
   "primary_attributes": [
     {
@@ -205,8 +206,9 @@
       "quality": "gold",
       "description": "Необходима вместе с серебряной Мнемоникой для ясного сохранения воспоминаний о прошлых циклах.",
       "parent": "Мнемоника",
-      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08",
-      "status": "name_parent_and_existence_confirmed; retain existing functional evidence"
+      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08; functional description from processed encyclopedia",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "source_description"
     },
     {
       "name": "Взрывная сила",
@@ -410,10 +412,11 @@
     {
       "name": "Трансцендентность",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Связана с восприятием структуры Восхождения.",
       "parent": "Познание",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description from processed encyclopedia",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "source_description"
     },
     {
       "name": "Мидриатика",
@@ -527,26 +530,32 @@
     {
       "name": "Биомантия",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Управление живыми существами и растущими формами.",
       "parent": "Витамантия",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description from processed encyclopedia",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "source_description",
+      "node_type": "golden flow / specialization"
     },
     {
       "name": "Творение",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Создание и изменение жизни.",
       "parent": "Витамантия",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description from processed encyclopedia",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "source_description",
+      "node_type": "golden flow / specialization"
     },
     {
       "name": "Возрождение",
       "quality": "gold",
-      "description": "Описание функции пока не собрано.",
+      "description": "Исцеление и восстановление себя и союзников.",
       "parent": "Витамантия",
-      "evidence": "user_supplied_attribute_tree",
-      "status": "name_and_parent_confirmed; function_not_described"
+      "evidence": "user_supplied_attribute_tree; functional description from processed encyclopedia",
+      "status": "name_parent_and_function_confirmed",
+      "functional_profile_status": "source_description",
+      "node_type": "golden flow / specialization"
     },
     {
       "name": "Танатокинетика",
