@@ -1,11 +1,11 @@
 {
   "_meta": {
     "title": "Система Восхождения — структурированные подтверждённые сведения",
-    "version": "0.7",
+    "version": "0.8",
     "status": "partial_verified",
     "source": "zvezdnaya_krov_mergered.pdf",
     "page_numbering": "PDF page numbers",
-    "attribute_tree_audit": "2026-12-08: silver inventory reconciled; six named Reason-branch Attributes plus three unnamed nodes reported in one profile; only Will -> Stability is a confirmed extra edge."
+    "attribute_tree_audit": "2026-12-08: user supplied the silver-to-gold continuation map for all 27 silver Attributes; 81 child slots inventoried, named children recorded as explicit edges, unknown slots preserved."
   },
   "primary_attributes": [
     {
@@ -156,7 +156,7 @@
     "Универсальная формула скорости регенерации Звёздной Крови для любого значения Духа",
     "Полная таблица типов Рун Развития, их рангов и затрат при применении",
     "Все условия открытия дремлющих Навыков и точная зависимость результата от Восходящего",
-    "Полная структура золотых и более высоких ветвей за пределами трёх золотых потоков Витамантии; родители Искусности, Анализа, Памяти Прошлого и Трансцендентности"
+    "Функциональные описания и механические эффекты большинства золотых Атрибутов; неизвестные дочерние позиции золотого уровня; продолжения выше золотого качества."
   ],
   "bronze_attribute_descriptions": {
     "Физионика": {
@@ -185,25 +185,425 @@
       "name": "Искусность",
       "quality": "gold",
       "description": "Необходима для некоторых операций с материей и Звёздной Кровью на золотом уровне.",
-      "parent": "unknown",
-      "evidence": "encyclopedia",
-      "status": "attribute existence confirmed; parent relation unknown"
+      "parent": "Интеллект",
+      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08",
+      "status": "name_parent_and_existence_confirmed; retain existing functional evidence"
     },
     {
       "name": "Анализ",
       "quality": "gold",
       "description": "В одном случае открылся как новый золотой Атрибут с одной звездой после установки через особую Руну-Сагу.",
-      "parent": "unknown",
-      "evidence": "encyclopedia",
-      "status": "attribute existence confirmed; parent relation and ordinary unlock method unknown"
+      "parent": "Интеллект",
+      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08",
+      "status": "name_parent_and_existence_confirmed; retain existing functional evidence"
     },
     {
       "name": "Память Прошлого",
       "quality": "gold",
       "description": "Необходима вместе с серебряной Мнемоникой для ясного сохранения воспоминаний о прошлых циклах.",
-      "parent": "unknown",
-      "evidence": "encyclopedia",
-      "status": "attribute existence confirmed; parent relation unknown"
+      "parent": "Мнемоника",
+      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08",
+      "status": "name_parent_and_existence_confirmed; retain existing functional evidence"
+    },
+    {
+      "name": "Взрывная сила",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Мощь",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Стаерская сила",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Мощь",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Кардиостабильность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Выносливость",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Мышечная стойкость",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Выносливость",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Ресурсное восстановление",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Выносливость",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Монументальность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Размерность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Реактивность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Ловкость",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Пластичность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Ловкость",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Прецизионность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Ловкость",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Кинетика",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Движение",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Импульсивность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Движение",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Плавность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Движение",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Баланс",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Координация",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Траекторика",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Координация",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Синхронизация",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Координация",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Монолитность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Совершенность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Константность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Совершенность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Биопластичность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Изменяемость",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Экстремофилия",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Адаптивность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Иммунность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Адаптивность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Сверхметаболизм",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Адаптивность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Созерцание",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Познание",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Апперцепция",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Познание",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Трансцендентность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Познание",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Мидриатика",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Острота",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Сверхчувствительность/Утонченность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Чувственность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Воображение",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Интеллект",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Озарение",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Интуиция",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Предчувствие",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Интуиция",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Синхронистичность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Интуиция",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Владычество",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Подчинение",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Влияние",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Подчинение",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Иерархия",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Подчинение",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Непреклонность",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Устойчивость",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Повелевание",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Элементность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Поглощение",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Элементность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Синтез",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Элементность",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Биомантия",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Витамантия",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Творение",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Витамантия",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Возрождение",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Витамантия",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Танатокинетика",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Некротика",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Некротеургия/некромантия",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Некротика",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Остеокинетика",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Некротика",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Сакральная геометрия",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Мистика",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Заклинательство",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Мистика",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Астральное проецирование",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Мистика",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Психоманипуляция",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Псионика",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Аура",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Энергия",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Потенциал",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Энергия",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
+    },
+    {
+      "name": "Эманации",
+      "quality": "gold",
+      "description": "Описание функции пока не собрано.",
+      "parent": "Энергия",
+      "evidence": "user_supplied_attribute_tree",
+      "status": "name_and_parent_confirmed; function_not_described"
     }
   ],
   "silver_parent_edges": [
@@ -283,16 +683,7 @@
       }
     }
   ],
-  "special_attributes": [
-    {
-      "name": "Трансцендентность",
-      "quality": "unknown; one case developed it to gold",
-      "parent": "unknown",
-      "description": "Особый Атрибут, связанный с восприятием структуры Восхождения, его невидимых конструкций, уровней и ступеней.",
-      "status": "existence confirmed; parent and initial quality unknown",
-      "evidence": "docs/encyclopedia/ascent.html"
-    }
-  ],
+  "special_attributes": [],
   "silver_attribute_profiles": {
     "Подчинение": {
       "quality": "silver",
@@ -509,5 +900,689 @@
       "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08",
       "caveat": "Все девять серебряных узлов распределены по трём бронзовым родителям: Воля, Мышление и Предвидение."
     }
+  },
+  "gold_parent_edges": [
+    {
+      "parent": "Мощь",
+      "child": "Взрывная сила",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Мощь",
+      "child": "Стаерская сила",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Выносливость",
+      "child": "Кардиостабильность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Выносливость",
+      "child": "Мышечная стойкость",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Выносливость",
+      "child": "Ресурсное восстановление",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Размерность",
+      "child": "Монументальность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Ловкость",
+      "child": "Реактивность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Ловкость",
+      "child": "Пластичность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Ловкость",
+      "child": "Прецизионность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Движение",
+      "child": "Кинетика",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Движение",
+      "child": "Импульсивность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Движение",
+      "child": "Плавность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Координация",
+      "child": "Баланс",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Координация",
+      "child": "Траекторика",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Координация",
+      "child": "Синхронизация",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Совершенность",
+      "child": "Монолитность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Совершенность",
+      "child": "Константность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Изменяемость",
+      "child": "Биопластичность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Адаптивность",
+      "child": "Экстремофилия",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Адаптивность",
+      "child": "Иммунность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Адаптивность",
+      "child": "Сверхметаболизм",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Познание",
+      "child": "Созерцание",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Познание",
+      "child": "Апперцепция",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Познание",
+      "child": "Трансцендентность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Острота",
+      "child": "Мидриатика",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Чувственность",
+      "child": "Сверхчувствительность/Утонченность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Интеллект",
+      "child": "Воображение",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Интеллект",
+      "child": "Искусность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Интеллект",
+      "child": "Анализ",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Мнемоника",
+      "child": "Память Прошлого",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Интуиция",
+      "child": "Озарение",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Интуиция",
+      "child": "Предчувствие",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Интуиция",
+      "child": "Синхронистичность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Подчинение",
+      "child": "Владычество",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Подчинение",
+      "child": "Влияние",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Подчинение",
+      "child": "Иерархия",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Устойчивость",
+      "child": "Непреклонность",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Элементность",
+      "child": "Повелевание",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Элементность",
+      "child": "Поглощение",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Элементность",
+      "child": "Синтез",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Витамантия",
+      "child": "Биомантия",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Витамантия",
+      "child": "Творение",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Витамантия",
+      "child": "Возрождение",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Некротика",
+      "child": "Танатокинетика",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Некротика",
+      "child": "Некротеургия/некромантия",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Некротика",
+      "child": "Остеокинетика",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Мистика",
+      "child": "Сакральная геометрия",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Мистика",
+      "child": "Заклинательство",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Мистика",
+      "child": "Астральное проецирование",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Псионика",
+      "child": "Психоманипуляция",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Энергия",
+      "child": "Аура",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Энергия",
+      "child": "Потенциал",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    },
+    {
+      "parent": "Энергия",
+      "child": "Эманации",
+      "quality": "gold",
+      "status": "explicit",
+      "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    }
+  ],
+  "gold_branch_inventory": {
+    "parent_quality": "silver",
+    "child_quality": "gold",
+    "slots_per_parent": 3,
+    "total_parents": 27,
+    "total_slots": 81,
+    "named_slots": 53,
+    "unknown_slots": 28,
+    "parents": {
+      "Мощь": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Взрывная сила",
+          "Стаерская сила"
+        ],
+        "unknown_slots": 1,
+        "status": "partially_named"
+      },
+      "Выносливость": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Кардиостабильность",
+          "Мышечная стойкость",
+          "Ресурсное восстановление"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Размерность": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Монументальность"
+        ],
+        "unknown_slots": 2,
+        "status": "partially_named"
+      },
+      "Ловкость": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Реактивность",
+          "Пластичность",
+          "Прецизионность"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Движение": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Кинетика",
+          "Импульсивность",
+          "Плавность"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Координация": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Баланс",
+          "Траекторика",
+          "Синхронизация"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Совершенность": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Монолитность",
+          "Константность"
+        ],
+        "unknown_slots": 1,
+        "status": "partially_named"
+      },
+      "Изменяемость": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Биопластичность"
+        ],
+        "unknown_slots": 2,
+        "status": "partially_named"
+      },
+      "Адаптивность": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Экстремофилия",
+          "Иммунность",
+          "Сверхметаболизм"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Познание": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Созерцание",
+          "Апперцепция",
+          "Трансцендентность"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Острота": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Мидриатика"
+        ],
+        "unknown_slots": 2,
+        "status": "partially_named"
+      },
+      "Чувственность": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Сверхчувствительность/Утонченность"
+        ],
+        "unknown_slots": 2,
+        "status": "partially_named"
+      },
+      "Интеллект": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Воображение",
+          "Искусность",
+          "Анализ"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Мнемоника": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Память Прошлого"
+        ],
+        "unknown_slots": 2,
+        "status": "partially_named"
+      },
+      "Интуиция": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Озарение",
+          "Предчувствие",
+          "Синхронистичность"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Контроль": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [],
+        "unknown_slots": 3,
+        "status": "partially_named"
+      },
+      "Подчинение": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Владычество",
+          "Влияние",
+          "Иерархия"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Устойчивость": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Непреклонность"
+        ],
+        "unknown_slots": 2,
+        "status": "partially_named"
+      },
+      "Ритуальность": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [],
+        "unknown_slots": 3,
+        "status": "partially_named"
+      },
+      "Теургия": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [],
+        "unknown_slots": 3,
+        "status": "partially_named"
+      },
+      "Прозрение": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [],
+        "unknown_slots": 3,
+        "status": "partially_named"
+      },
+      "Элементность": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Повелевание",
+          "Поглощение",
+          "Синтез"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Витамантия": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Биомантия",
+          "Творение",
+          "Возрождение"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Некротика": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Танатокинетика",
+          "Некротеургия/некромантия",
+          "Остеокинетика"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Мистика": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Сакральная геометрия",
+          "Заклинательство",
+          "Астральное проецирование"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      },
+      "Псионика": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Психоманипуляция"
+        ],
+        "unknown_slots": 2,
+        "status": "partially_named"
+      },
+      "Энергия": {
+        "quality": "silver",
+        "child_quality": "gold",
+        "slots": 3,
+        "named_children": [
+          "Аура",
+          "Потенциал",
+          "Эманации"
+        ],
+        "unknown_slots": 0,
+        "status": "fully_named"
+      }
+    },
+    "status": "partially_named",
+    "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+  },
+  "gold_tree_notes": {
+    "rule": "Каждый серебряный Атрибут при 10/10 открывает доступ к трём закреплённым за ним золотым позициям; иных условий нет.",
+    "unknown_slots": "Позиции, оставленные пользователем как '?', не являются именованными Атрибутами и не создают рёбер графа.",
+    "naming_note": "Трансцендентность включена в золотое дерево как дочерний Атрибут Познания; Искусность и Анализ — дети Интеллекта; Память Прошлого — ребёнок Мнемоники.",
+    "flow_note": "Биомантия, Творение и Возрождение сохраняют пометку о золотых потоках/специализациях Витамантии, при этом их родительская связь явно включена в дерево."
   }
 }
