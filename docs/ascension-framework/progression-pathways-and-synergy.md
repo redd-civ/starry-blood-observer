@@ -386,6 +386,8 @@
 
 ## 17. Связанные модули
 
+- [Шаблон траектории развития элемента](templates/progression-track.md)
+- [Шаблон синергетической связи](templates/synergy-link.md)
 - [Модель прогрессии персонажа](progression-model.md)
 - [Центральное ядро](system-core.md)
 - [Атрибуты](attributes.md)
