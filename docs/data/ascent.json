@@ -1801,7 +1801,7 @@
       "Совместимость и суммирование одновременного воздействия предметов, алхимии, Рун Энергии, азур-излучения и Навыков.",
       "Точные правила восстановления внутренней энергии Крови после каждого типа расхода."
     ],
-    "status": "partially_confirmed",
+    "status": "table_confirmed_through_gold",
     "evidence": "docs/encyclopedia/ascent.html; docs/ascension-framework/energy-mechanics.md; docs/data/runes.json",
     "charge_model": {
       "reserve": "Стоимость активации Руны указывает требуемое количество Звёздной Крови в резерве Восходящего.",
@@ -1888,6 +1888,344 @@
       "alchemy": "Несоответствие грейда может резко усилить воздействие на младшего Восходящего и вызвать опасную перегрузку.",
       "fixed_resource_payload": "Фиксированное количество Звёздной Крови, уже содержащееся в средстве, восполняется независимо от грейда потребителя.",
       "important_distinction": "Нельзя применять одну общую шкалу межгрейдового ослабления/усиления к артефактам и алхимии."
+    },
+    "attribute_skill_table": {
+      "scope_max_rank": "Золото",
+      "columns": [
+        "Ранг Атрибута/Навыка",
+        "Связанный Атрибут",
+        "Звёзды",
+        "Прибавка от уровня",
+        "Регенерация ЗК в час",
+        "Регенерация ЗК в древодень"
+      ],
+      "rows": [
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 1,
+          "increment": null,
+          "per_hour": null,
+          "per_ancient_day": 1
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 2,
+          "increment": 0.22,
+          "per_hour": 0.05,
+          "per_ancient_day": 1.2
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 3,
+          "increment": 0.22,
+          "per_hour": 0.06,
+          "per_ancient_day": 1.4
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 4,
+          "increment": 0.22,
+          "per_hour": 0.07,
+          "per_ancient_day": 1.7
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 5,
+          "increment": 0.22,
+          "per_hour": 0.08,
+          "per_ancient_day": 1.9
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 6,
+          "increment": 0.22,
+          "per_hour": 0.08,
+          "per_ancient_day": 2.1
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 7,
+          "increment": 0.22,
+          "per_hour": 0.09,
+          "per_ancient_day": 2.3
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 8,
+          "increment": 0.22,
+          "per_hour": 0.1,
+          "per_ancient_day": 2.5
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 9,
+          "increment": 0.22,
+          "per_hour": 0.11,
+          "per_ancient_day": 2.8
+        },
+        {
+          "rank": "Дерево",
+          "attribute": "Дух",
+          "stars": 10,
+          "increment": 0.22,
+          "per_hour": 0.12,
+          "per_ancient_day": 3
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 1,
+          "increment": 3,
+          "per_hour": 0.2,
+          "per_ancient_day": 6
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 2,
+          "increment": 3,
+          "per_hour": 0.4,
+          "per_ancient_day": 9
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 3,
+          "increment": 3,
+          "per_hour": 0.5,
+          "per_ancient_day": 12
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 4,
+          "increment": 3,
+          "per_hour": 0.6,
+          "per_ancient_day": 15
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 5,
+          "increment": 3,
+          "per_hour": 0.7,
+          "per_ancient_day": 18
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 6,
+          "increment": 3,
+          "per_hour": 0.8,
+          "per_ancient_day": 21
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 7,
+          "increment": 3,
+          "per_hour": 1,
+          "per_ancient_day": 24
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 8,
+          "increment": 3,
+          "per_hour": 1.1,
+          "per_ancient_day": 27
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 9,
+          "increment": 3,
+          "per_hour": 1.2,
+          "per_ancient_day": 30
+        },
+        {
+          "rank": "Бронза",
+          "attribute": "Ментальность",
+          "stars": 10,
+          "increment": 3,
+          "per_hour": 1.3,
+          "per_ancient_day": 33
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 1,
+          "increment": 33,
+          "per_hour": 2.6,
+          "per_ancient_day": 66
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 2,
+          "increment": 33,
+          "per_hour": 4,
+          "per_ancient_day": 99
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 3,
+          "increment": 33,
+          "per_hour": 5.3,
+          "per_ancient_day": 132
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 4,
+          "increment": 33,
+          "per_hour": 6.6,
+          "per_ancient_day": 165
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 5,
+          "increment": 33,
+          "per_hour": 7.9,
+          "per_ancient_day": 198
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 6,
+          "increment": 33,
+          "per_hour": 9.2,
+          "per_ancient_day": 231
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 7,
+          "increment": 33,
+          "per_hour": 10.6,
+          "per_ancient_day": 264
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 8,
+          "increment": 33,
+          "per_hour": 11.9,
+          "per_ancient_day": 297
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 9,
+          "increment": 33,
+          "per_hour": 13.2,
+          "per_ancient_day": 330
+        },
+        {
+          "rank": "Серебро",
+          "attribute": "Энергия",
+          "stars": 10,
+          "increment": 33,
+          "per_hour": 14.5,
+          "per_ancient_day": 363
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 1,
+          "increment": 363,
+          "per_hour": 29,
+          "per_ancient_day": 726
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 2,
+          "increment": 363,
+          "per_hour": 44,
+          "per_ancient_day": 1089
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 3,
+          "increment": 363,
+          "per_hour": 58,
+          "per_ancient_day": 1452
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 4,
+          "increment": 363,
+          "per_hour": 73,
+          "per_ancient_day": 1815
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 5,
+          "increment": 363,
+          "per_hour": 87,
+          "per_ancient_day": 2178
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 6,
+          "increment": 363,
+          "per_hour": 102,
+          "per_ancient_day": 2541
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 7,
+          "increment": 363,
+          "per_hour": 116,
+          "per_ancient_day": 2904
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 8,
+          "increment": 363,
+          "per_hour": 131,
+          "per_ancient_day": 3267
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 9,
+          "increment": 363,
+          "per_hour": 145,
+          "per_ancient_day": 3630
+        },
+        {
+          "rank": "Золото",
+          "attribute": null,
+          "stars": 10,
+          "increment": 363,
+          "per_hour": 160,
+          "per_ancient_day": 3993
+        }
+      ],
+      "notes": [
+        "Таблица внесена только до золотого ранга включительно. Строки небесного ранга сознательно не включены в исследуемую модель.",
+        "Для деревянного Духа на 1 звезде в исходной таблице указана только суточная величина 1,0; часовая величина и прибавка не приведены.",
+        "Значения перенесены как указаны в таблице; часовые и суточные показатели не пересчитывались друг из друга."
+      ]
     }
   },
   "star_blood_operations": {
