@@ -7,7 +7,7 @@
     "page_numbering": "PDF page numbers",
     "attribute_tree_audit": "2026-12-08: full tree through silver quality mapped; 27 silver Attributes. At gold quality, 81 child slots inventoried, 56 named and 25 unnamed; three Control continuations added from PDF p.4.",
     "gold_attribute_profiles_updated": "2026-12-08: user supplied functional descriptions for 28 gold attributes; two profiles are explicitly partial.",
-    "gold_attribute_profile_audit": "2026-12-08: source audit updated. 37/56 named gold nodes have at least partial functional descriptions; two profiles are explicitly partial. Nineteen named nodes still lack functional descriptions. Source descriptions added for Владычество, Влияние, Иерархия and Множественность; source confirmation for Анализ and Искусность expanded (PDF pp.3, 3351, 3629). Subordination branch-level consequence recorded separately from individual Attribute effects. Intuition branch conflict with PDF 'Всеведение' recorded.",
+    "gold_attribute_profile_audit": "2026-12-08: source audit updated. 37/56 named gold nodes have at least partial functional descriptions; two profiles are explicitly partial. Nineteen named nodes still lack functional descriptions. Source descriptions added for Владычество, Влияние, Иерархия and Множественность; source confirmation for Анализ and Искусность expanded (PDF pp.3, 3351, 3629). Subordination branch-level consequence recorded separately from individual Attribute effects. Intuition branch conflict with PDF 'Всеведение' recorded. Further review of PDF p.4 expands the Множественность profile with its first-star manifestation (Раздвоение) and examples of thinking ghosts, special beings and speaking objects. PDF p.860 states the Subordination branch consequence categorically (permanent loss of equal relations), rather than as a merely possible effect.",
     "skill_mechanics_updated": "2026-12-08: structured skill progression, unlocking, dormant awakening and rank transition rules; unknowns retained.",
     "aspect_mechanics_updated": "2026-12-08: structured confirmed Aspect manifestations and awakening examples; development model remains unresolved.",
     "star_blood_regeneration_updated": "2026-12-08: recorded separate natural regeneration observations, Attribute/Skill/Item modifiers and unresolved formula; examples not merged into a universal rate.",
@@ -671,11 +671,12 @@
     {
       "name": "Множественность",
       "quality": "gold",
-      "description": "Разделение сознания на несколько независимых потоков.",
+      "description": "Разделение сознания на несколько независимых потоков. Первый золотой Навык, Раздвоение, позволяет отделить второй поток мышления и наделить им призрачного двойника; в примере кел используют это для создания мыслящих призраков, особых Существ и говорящих Предметов.",
       "parent": "Контроль",
-      "evidence": "PDF, стр. 4; описание золотого продолжения Контроля",
+      "evidence": "PDF, стр. 4; описание золотого продолжения Контроля и примеры применения открываемого им навыка",
       "status": "name_parent_and_function_confirmed",
-      "functional_profile_status": "source_description"
+      "functional_profile_status": "source_description",
+      "source_confirmation": "The Attribute divides consciousness into independent streams. Its first-star Skill, Раздвоение, separates a second stream of thought and assigns it to a ghostly double; the text gives kel examples of thinking ghosts, special Beings and speaking Objects. These are examples of the associated Skill's use, not a separate universal rule for every holder."
     },
     {
       "name": "Абсолютность",
@@ -2378,6 +2379,6 @@
     "evidence": "docs/encyclopedia/star-blood-cycle.html; docs/ascension-framework/resource-flow.md; docs/ascension-framework/rune-lifecycle.md; docs/ascension-framework/aspects.md"
   },
   "gold_branch_notes": [
-    "Подчинение (золотая ветвь): PDF стр. 860 предупреждает, что золотые Атрибуты этой ветви могут необратимо разрушать способность к равноправным отношениям; другие разумные начинают восприниматься как инструменты для реализации собственной воли. Это общее последствие восхождения по ветви, не отдельная функция Владычества, Влияния или Иерархии и не числовое правило."
+    "Подчинение (золотая ветвь): PDF стр. 860 прямо утверждает, что восходящий по этой ступени навсегда теряет способность к равноправным отношениям с другими разумными и зачастую начинает видеть в них инструменты для воплощения собственной воли. Это общее последствие золотой ветви, не отдельная функция Владычества, Влияния или Иерархии и не числовое правило."
   ]
 }
