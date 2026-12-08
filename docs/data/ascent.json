@@ -10,7 +10,8 @@
     "gold_attribute_profile_audit": "2026-12-08: reconciled all existing descriptions with source-derived profiles. 33/53 named gold nodes have at least partial functional descriptions; remaining 20 are explicitly uncollected. No functions inferred from names.",
     "skill_mechanics_updated": "2026-12-08: structured skill progression, unlocking, dormant awakening and rank transition rules; unknowns retained.",
     "aspect_mechanics_updated": "2026-12-08: structured confirmed Aspect manifestations and awakening examples; development model remains unresolved.",
-    "star_blood_regeneration_updated": "2026-12-08: recorded separate natural regeneration observations, Attribute/Skill/Item modifiers and unresolved formula; examples not merged into a universal rate."
+    "star_blood_regeneration_updated": "2026-12-08: recorded separate natural regeneration observations, Attribute/Skill/Item modifiers and unresolved formula; examples not merged into a universal rate.",
+    "star_blood_operations_updated": "2026-12-08: separated recoverable expenditure, irreversible costs, temporary sub-pool reservation and partial returns after dismantling; no universal return coefficient inferred."
   },
   "primary_attributes": [
     {
@@ -1796,5 +1797,95 @@
     ],
     "status": "partially_confirmed",
     "evidence": "docs/encyclopedia/ascent.html; docs/ascension-framework/energy-mechanics.md; docs/data/runes.json"
+  },
+  "star_blood_operations": {
+    "cost_types": [
+      {
+        "type": "temporary_or_recoverable_spend",
+        "rule": "Ресурс списывается при применении; потраченная часть может постепенно восстанавливаться естественно или ускоренно.",
+        "important_distinction": "Возврат запаса не означает автоматического завершения перезарядки способности или Руны."
+      },
+      {
+        "type": "nonrecoverable_cost",
+        "rule": "Часть операций безвозвратно удаляет Звёздную Кровь из личного запаса и не запускает обычный таймер регенерации.",
+        "examples": [
+          {
+            "operation": "Имплантация Руны-Навыка",
+            "amount": "6 капель",
+            "source_pages": [
+              1347,
+              1348
+            ],
+            "scope": "Конкретный пример; не универсальная цена."
+          },
+          {
+            "operation": "Имплантация трёх Навыков",
+            "amount": "36 капель суммарно",
+            "source_pages": [
+              1653
+            ],
+            "scope": "Суммарная стоимость конкретной операции; не выводить цену каждого Навыка отдельно."
+          },
+          {
+            "operation": "Активация специализированного Навыка Рунного Искусства",
+            "amount": "12 капель",
+            "source_pages": [
+              1397
+            ],
+            "scope": "Конкретный одноразовый элемент и требование к Атрибуту."
+          },
+          {
+            "operation": "Ремонт сложного объекта",
+            "amount": "1392 капли в одном описанном ремонте",
+            "source_pages": [],
+            "scope": "Частный ремонт; не общий тариф."
+          }
+        ]
+      },
+      {
+        "type": "temporary_reservation_or_subpool",
+        "rule": "Часть личного запаса может быть выделена в отдельный энергетический контур элемента. Выделенная часть временно недоступна в общем запасе, но не становится независимым источником.",
+        "example": "В одном описании Аспекта выделенный резерв расходуется на его функции; при отзыве Аспекта неиспользованный остаток возвращается владельцу, а уже потраченная часть не возвращается.",
+        "source_pages": [
+          2008
+        ],
+        "scope": "Подтверждённый механизм отдельного случая; не утверждать, что любой Аспект требует такого резерва."
+      }
+    ],
+    "return_after_destruction_or_dismantling": {
+      "confirmed_examples": [
+        {
+          "operation": "Распыление Руны-Предмета с исчерпанными зарядами",
+          "returned_amount": "3 капли Звёздной Крови",
+          "scope": "Частный случай; возврат не равен полной компенсации вложений."
+        },
+        {
+          "operation": "Разбор Рун с извлечением Звёздной Крови",
+          "returned_amount": "7–20 капель на Руну в одном описании серебряного Навыка Рунного Искусства",
+          "source_pages": [
+            2158
+          ],
+          "scope": "Зависит от качества Навыка и разбираемого объекта; не универсальный коэффициент."
+        },
+        {
+          "operation": "Разрушение оболочки специального контейнера",
+          "result": "В одном случае содержимое высвободилось без потерь.",
+          "scope": "Частное правило данного контейнера; не переносить на все накопители."
+        }
+      ],
+      "general_rules": [
+        "Разрушение или распыление объекта не гарантирует возврат всей вложенной Крови.",
+        "Возврат может быть частичным и требует отдельной процедуры извлечения/разбора.",
+        "Регенерация личного запаса, перезарядка объекта и извлечение Крови из разрушенного объекта — разные процессы."
+      ],
+      "unknowns": [
+        "Универсальная доля возврата для разных типов Рун и артефактов.",
+        "Зависимость извлечения от качества, навыка, материала и состояния объекта.",
+        "Какие объекты при уничтожении теряют весь ресурс, сохраняют его или высвобождают.",
+        "Точные потери при разборе и возможность безопасного извлечения без повреждения объекта."
+      ]
+    },
+    "status": "partially_confirmed",
+    "evidence": "docs/encyclopedia/star-blood-cycle.html; docs/ascension-framework/resource-flow.md; docs/ascension-framework/rune-lifecycle.md; docs/ascension-framework/aspects.md"
   }
 }
