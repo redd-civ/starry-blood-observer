@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>План завершения каркаса Восхождения — Звёздная Кровь</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--panel:#121e2b;--line:#29394a;--text:#e8eef5;--muted:#a9bacb;--gold:#d8b66c;--blue:#8bd3f2;--green:#69c4a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1a3042 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 22px 76px}a{color:var(--blue)}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:24px 0 10px}h2{font-size:1.35rem;margin:0 0 8px}p{margin:8px 0}.lead{color:var(--muted);font-size:1.08rem;max-width:760px}.topline{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.eyebrow{color:var(--gold);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
+.panel,.stage{background:linear-gradient(145deg,#152333,#101923);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}.panel{background:#121e2b}.notice{border-left:3px solid var(--gold)}.stage{scroll-margin-top:16px}.stage-head{display:flex;gap:14px;align-items:flex-start}.number{flex:0 0 34px;height:34px;border:1px solid #53677d;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:700}.stage-title{flex:1}.status{font-size:.78rem;color:var(--muted);border:1px solid #40536a;border-radius:20px;padding:2px 9px;white-space:nowrap}.stage p{color:var(--muted)}ul.tasks{list-style:none;padding:0;margin:14px 0 0}ul.tasks li{border-top:1px solid #26384b;padding:9px 0}label{display:flex;gap:11px;align-items:flex-start;cursor:pointer}input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;flex:0 0 18px;margin:4px 0 0}input:checked+span{text-decoration:line-through;color:#8294a6}.progress-wrap{position:sticky;top:0;z-index:5;background:#0b111aeF;border-bottom:1px solid var(--line);padding:12px max(22px,calc((100% - 936px)/2));backdrop-filter:blur(10px)}.progress-row{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--muted)}.track{height:7px;background:#26384b;border-radius:8px;overflow:hidden;margin-top:8px}.fill{height:100%;width:0;background:var(--green);transition:width .2s}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}button{background:#1b2b3c;color:var(--text);border:1px solid #40536a;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button:hover{border-color:var(--blue)}.small{font-size:.88rem;color:var(--muted)}.next{border-color:#806a3c}.next .number{border-color:var(--gold)}.done-note{color:var(--green);font-size:.9rem}
+@media(max-width:600px){.stage{padding:15px}.stage-head{gap:10px}.status{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-row"><strong>Прогресс плана</strong><span id="progressText">0 из 0 пунктов</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
+<main>
+<div class="topline"><span class="eyebrow">Рабочая дорожная карта · Система Восхождения</span><a href="../index.html">← Главная</a></div>
+<h1>План завершения каркаса</h1>
+<p class="lead">Последовательность незакрытых механических вопросов. Идём сверху вниз, сверяем каждый пункт с уже обработанными материалами и исходным текстом. Конкретные Руны рассматриваем только как источники правил, а не как предмет наполнения каталога.</p>
+<div class="panel notice"><b>Правило работы:</b> не переписывать уже готовые разделы. Если механика уже зафиксирована в каркасе, отмечаем её как выполненную и переходим к следующему пробелу. Неизвестные правила остаются явно помеченными, а не заполняются догадками.</div>
+
+<section class="stage next" id="stage-1"><div class="stage-head"><span class="number">1</span><div class="stage-title"><h2>Развитие Восходящего</h2><span class="status">Следующий этап</span></div></div><p>Завершить общую модель развития, не дублируя уже зафиксированные правила: одна Руна Развития — один шаг; качество Руны соответствует рангу развиваемого параметра; Навыки развиваются по той же процедуре, что и Атрибуты; полностью развитый Атрибут открывает связанные Атрибуты следующего ранга.</p><ul class="tasks">
+<li><label><input type="checkbox" data-task="1-1"><span>Сверить и закрыть схему переходов между рангами Атрибутов.</span></label></li>
+<li><label><input type="checkbox" data-task="1-2"><span>Проверить все связи родительских и дочерних Атрибутов, отметить неизвестные ветви.</span></label></li>
+<li><label><input type="checkbox" data-task="1-3"><span>Установить правила развития выше золотого качества либо зафиксировать границу известных данных.</span></label></li>
+<li><label><input type="checkbox" data-task="1-4"><span>Разобрать открытие, пробуждение и развитие Навыков.</span></label></li>
+<li><label><input type="checkbox" data-task="1-5"><span>Сверить общую механику развития Аспектов с Атрибутами и Навыками.</span></label></li>
+</ul></section>
+
+<section class="stage" id="stage-2"><div class="stage-head"><span class="number">2</span><div class="stage-title"><h2>Звёздная Кровь</h2><span class="status">Частично готово</span></div></div><p>Дополнить уже существующий цикл, не переносить его заново.</p><ul class="tasks">
+<li><label><input type="checkbox" data-task="2-1"><span>Уточнить формулу регенерации и зависимость от Духа.</span></label></li>
+<li><label><input type="checkbox" data-task="2-2"><span>Собрать влияние Навыков, Предметов и внешних источников на восстановление.</span></label></li>
+<li><label><input type="checkbox" data-task="2-3"><span>Разграничить обычный расход, невозвратные затраты и временное резервирование Крови.</span></label></li>
+<li><label><input type="checkbox" data-task="2-4"><span>Уточнить возврат Крови при разрушении Рун и артефактов.</span></label></li>
+</ul></section>
+
+<section class="stage" id="stage-3"><div class="stage-head"><span class="number">3</span><div class="stage-title"><h2>Скрижали</h2><span class="status">Частично готово</span></div></div><p>Сохранить уже установленные правила вместимости, Обломков и Руны Расширения. Разобрать оставшиеся операции со Скрижалью.</p><ul class="tasks">
+<li><label><input type="checkbox" data-task="3-1"><span>Сверить базовую вместимость Скрижалей по рангам.</span></label></li>
+<li><label><input type="checkbox" data-task="3-2"><span>Установить правила перемещения Рун между Скрижалями.</span></label></li>
+<li><label><input type="checkbox" data-task="3-3"><span>Разобрать передачу Скрижали и смену владельца.</span></label></li>
+<li><label><input type="checkbox" data-task="3-4"><span>Уточнить операции с присоединёнными Обломками и особыми конструкциями.</span></label></li>
+</ul></section>
+
+<section class="stage" id="stage-4"><div class="stage-head"><span class="number">4</span><div class="stage-title"><h2>Создание и обработка Рун</h2><span class="status">Частично готово</span></div></div><p>Свести существующие сведения о Рунном Искусстве, Рунном Мастерстве и Рунной Артефакции в единую систему операций.</p><ul class="tasks">
+<li><label><input type="checkbox" data-task="4-1"><span>Собрать универсальную последовательность создания Руны.</span></label></li>
+<li><label><input type="checkbox" data-task="4-2"><span>Уточнить совместимость рангов Нулевой Руны, Символа и результата.</span></label></li>
+<li><label><input type="checkbox" data-task="4-3"><span>Систематизировать требования к навыкам и материалам для операций.</span></label></li>
+<li><label><input type="checkbox" data-task="4-4"><span>Развести области ответственности Рунного Искусства, Мастерства и Артефакции.</span></label></li>
+<li><label><input type="checkbox" data-task="4-5"><span>Закрыть правила разрушения, ремонта и извлечения Рун.</span></label></li>
+</ul></section>
+
+<section class="stage" id="stage-5"><div class="stage-head"><span class="number">5</span><div class="stage-title"><h2>Взаимодействие Рун</h2><span class="status">Частично готово</span></div></div><p>Продолжить уже созданную матрицу взаимодействий; отсутствие записи не считать запретом или несовместимостью.</p><ul class="tasks">
+<li><label><input type="checkbox" data-task="5-1"><span>Заполнить совместимость свойств с типами Рун.</span></label></li>
+<li><label><input type="checkbox" data-task="5-2"><span>Разобрать конфликты и замещение свойств.</span></label></li>
+<li><label><input type="checkbox" data-task="5-3"><span>Установить правила цепочек из нескольких связанных Рун.</span></label></li>
+<li><label><input type="checkbox" data-task="5-4"><span>Разобрать одновременную активацию и досрочное прекращение эффектов.</span></label></li>
+<li><label><input type="checkbox" data-task="5-5"><span>Систематизировать взаимодействие стихий с другими свойствами.</span></label></li>
+</ul></section>
+
+<section class="stage" id="stage-6"><div class="stage-head"><span class="number">6</span><div class="stage-title"><h2>Знаки, Символы и Печати</h2><span class="status">Частично готово</span></div></div><p>Уточнить терминологию и общий механизм работы рунных конструкций.</p><ul class="tasks">
+<li><label><input type="checkbox" data-task="6-1"><span>Разграничить Знаки, Символы и Печати.</span></label></li>
+<li><label><input type="checkbox" data-task="6-2"><span>Систематизировать функции Символов, включая Ключ, Привязку и Очищение.</span></label></li>
+<li><label><input type="checkbox" data-task="6-3"><span>Собрать общие правила создания, установки и активации Печатей.</span></label></li>
+<li><label><input type="checkbox" data-task="6-4"><span>Проверить зависимость числа Символов от количества использований Руны.</span></label></li>
+</ul></section>
+
+<section class="stage" id="stage-7"><div class="stage-head"><span class="number">7</span><div class="stage-title"><h2>Пространственные системы</h2><span class="status">Частично готово</span></div></div><p>Не повторять уже обработанные Путевые камни, Знаки Пути и общую энергетику Башен Кел. Закрыть только оставшиеся правила пространственных механизмов.</p><ul class="tasks">
+<li><label><input type="checkbox" data-task="7-1"><span>Уточнить параметры, ограничения и пропускную способность Порталов.</span></label></li>
+<li><label><input type="checkbox" data-task="7-2"><span>Дополнить сетевую архитектуру Путевых камней и правила переназначения связей.</span></label></li>
+<li><label><input type="checkbox" data-task="7-3"><span>Систематизировать создание, классификацию и расширение Доменов.</span></label></li>
+<li><label><input type="checkbox" data-task="7-4"><span>Закрыть правила создания, доступа и эксплуатации Хранилищ.</span></label></li>
+<li><label><input type="checkbox" data-task="7-5"><span>Установить пределы автономности пространственных конструкций.</span></label></li>
+</ul></section>
+
+<section class="stage" id="stage-8"><div class="stage-head"><span class="number">8</span><div class="stage-title"><h2>Экономика и задания Наблюдателя</h2><span class="status">Отдельная подсистема</span></div></div><p>Завершить после основного механического ядра. Не смешивать генератор наград с полным описанием экономики Единства и Вечности.</p><ul class="tasks">
+<li><label><input type="checkbox" data-task="8-1"><span>Уточнить источники получения и общий курс Звёздных Монет.</span></label></li>
+<li><label><input type="checkbox" data-task="8-2"><span>Собрать цены Рун по качеству и редкости.</span></label></li>
+<li><label><input type="checkbox" data-task="8-3"><span>Разобрать комиссии, ограничения торговли, Сокровищницу и Биржу Вечности.</span></label></li>
+<li><label><input type="checkbox" data-task="8-4"><span>Составить полную шкалу рангов заданий.</span></label></li>
+<li><label><input type="checkbox" data-task="8-5"><span>Установить формулу начисления Славы.</span></label></li>
+<li><label><input type="checkbox" data-task="8-6"><span>Разобрать конкурирующее выполнение заданий, отказ и провал.</span></label></li>
+</ul></section>
+
+<div class="panel"><h2>Что уже не входит в план повторной обработки</h2><p class="small">Базовая механика активации и перезарядки Рун; уже перенесённые Атрибуты и основные правила их развития; правило развития Навыков по аналогии с Атрибутами; базовые правила улучшений и их снятия; вместимость Скрижалей, удвоение базовой вместимости Руной Расширения и неограниченное число Обломков; Путевые камни и Знаки Пути; энергетическая инфраструктура Башен Кел; источники, хранение и преобразование энергии; цикл Звёздной Крови; уже внесённые взаимодействия рунных систем.</p></div>
+<div class="actions"><button id="reset">Сбросить отметки</button><button id="expand">Развернуть все этапы</button><button id="collapse">Свернуть все этапы</button></div>
+<p class="small">Отметки сохраняются в этом браузере на этом устройстве. Они не меняют исходные файлы энциклопедии.</p>
+</main>
+<script>
+(()=>{const boxes=[...document.querySelectorAll('input[data-task]')],key='starry-blood-ascension-roadmap-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{};boxes.forEach(b=>{b.checked=!!saved[b.dataset.task];b.addEventListener('change',()=>{saved[b.dataset.task]=b.checked;localStorage.setItem(key,JSON.stringify(saved));update()})});function update(){const done=boxes.filter(b=>b.checked).length;document.getElementById('progressText').textContent=done+' из '+boxes.length+' пунктов';document.getElementById('progressFill').style.width=(done/boxes.length*100)+'%';document.querySelectorAll('.stage').forEach(s=>{const n=s.querySelectorAll('input:checked').length,total=s.querySelectorAll('input').length;let badge=s.querySelector('.stage-progress');if(!badge){badge=document.createElement('span');badge.className='status stage-progress';s.querySelector('.stage-title').appendChild(badge)}badge.textContent=n===total?'Завершён':n? n+'/'+total+' выполнено': '0/'+total+' выполнено'})}document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Сбросить все отметки плана?'))return;saved={};localStorage.removeItem(key);boxes.forEach(b=>b.checked=false);update()});document.getElementById('expand').addEventListener('click',()=>document.querySelectorAll('.stage').forEach(s=>s.hidden=false));document.getElementById('collapse').addEventListener('click',()=>document.querySelectorAll('.stage').forEach((s,i)=>{if(i>0)s.hidden=true}));update()})();
+</script>
+<script src="../assets/encyclopedia-nav.js" defer></script>
+</body></html>
