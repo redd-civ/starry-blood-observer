@@ -9,7 +9,8 @@
     "gold_attribute_profiles_updated": "2026-12-08: user supplied functional descriptions for 28 gold attributes; two profiles are explicitly partial.",
     "gold_attribute_profile_audit": "2026-12-08: reconciled all existing descriptions with source-derived profiles. 33/53 named gold nodes have at least partial functional descriptions; remaining 20 are explicitly uncollected. No functions inferred from names.",
     "skill_mechanics_updated": "2026-12-08: structured skill progression, unlocking, dormant awakening and rank transition rules; unknowns retained.",
-    "aspect_mechanics_updated": "2026-12-08: structured confirmed Aspect manifestations and awakening examples; development model remains unresolved."
+    "aspect_mechanics_updated": "2026-12-08: structured confirmed Aspect manifestations and awakening examples; development model remains unresolved.",
+    "star_blood_regeneration_updated": "2026-12-08: recorded separate natural regeneration observations, Attribute/Skill/Item modifiers and unresolved formula; examples not merged into a universal rate."
   },
   "primary_attributes": [
     {
@@ -1715,5 +1716,85 @@
       "Затраты Звёздной Крови, длительность, перезарядка и ограничения разных проявлений.",
       "Автономность, дальность, одновременное управление и возможность поддерживать несколько Аспектов."
     ]
+  },
+  "star_blood_regeneration": {
+    "model": "Естественная регенерация личного запаса — временной процесс. Её следует учитывать отдельно от внешнего пополнения, ускорения регенерации и безвозвратных затрат.",
+    "confirmed_observations": [
+      {
+        "case": "Ранний базовый пример",
+        "rate": "1 капля за местный малый цикл (в приведённом случае — сутки)",
+        "source_pages": [
+          1027
+        ],
+        "scope": "Частный ранний темп; не универсальная базовая норма."
+      },
+      {
+        "case": "Развитие Духа до бронзового качества",
+        "rate": "3 капли за древодень вместо 1",
+        "source_pages": [
+          1254,
+          1255
+        ],
+        "scope": "Объяснение наставника в конкретном контексте."
+      },
+      {
+        "case": "Дух 4 звезды",
+        "rate": "1 капля примерно за 17 часов",
+        "source_pages": [
+          1254,
+          1255
+        ],
+        "scope": "Отдельное наблюдение; прямо отмечено, что зависимость не вполне линейная."
+      },
+      {
+        "case": "Развитие духовной ветки",
+        "rate": "Около 2,5 капли в час или 66 капель в сутки",
+        "source_pages": [
+          1910,
+          1911
+        ],
+        "scope": "Совместный результат развития нескольких Атрибутов духовной ветки; индивидуальный вклад каждого не разделён."
+      }
+    ],
+    "attribute_dependencies": {
+      "spirit": "Связь Духа со скоростью естественного восстановления подтверждена.",
+      "combined_path": "В другом случае восстановление связано с совместным развитием Ментальности, Воли и Физионики, ежедневной практикой и Навыками Восприятия.",
+      "caveat": "Не переносить комбинированный результат на один Атрибут и не складывать отдельные примеры в единую формулу."
+    },
+    "skill_modifiers": [
+      {
+        "effect": "Навык Энергетической Регенерации временно ускоряет естественное восстановление вдвое.",
+        "source_pages": [
+          1255
+        ],
+        "scope": "Один индивидуальный случай; не гарантируется каждому Восходящему."
+      }
+    ],
+    "item_modifiers": [
+      {
+        "effect": "Малая Звезда Искателя увеличивает регенерацию в 10 раз на одни сутки.",
+        "charges": 3,
+        "source_pages": [
+          1402,
+          1403
+        ],
+        "scope": "Эффект конкретного предмета."
+      }
+    ],
+    "separate_processes": [
+      "Естественная регенерация возвращает ранее потраченный ресурс со временем.",
+      "Ускоренная регенерация меняет темп естественного восстановления.",
+      "Внешнее пополнение добавляет ресурс из отдельного источника или эффекта.",
+      "Безвозвратная трата не возвращается обычной регенерацией."
+    ],
+    "unknowns": [
+      "Универсальная формула регенерации по Духу и другим Атрибутам.",
+      "Вклад каждого Атрибута в совместную регенерацию и возможные коэффициенты.",
+      "Зависимость от ранга, среды, местного времени и состояния Восходящего.",
+      "Суммируются ли ускорители навыков и предметов, перемножаются ли они или конфликтуют.",
+      "Есть ли задержка после расхода, ограничение скорости или предел восстанавливаемой части."
+    ],
+    "status": "partially_confirmed",
+    "evidence": "docs/encyclopedia/ascent.html; docs/ascension-framework/energy-mechanics.md; docs/data/runes.json"
   }
 }
