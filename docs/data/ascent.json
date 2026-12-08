@@ -7,7 +7,7 @@
     "page_numbering": "PDF page numbers",
     "attribute_tree_audit": "2026-12-08: full tree through silver quality mapped; 27 silver Attributes. At gold quality, 81 child slots inventoried, 56 named and 25 unnamed; three Control continuations added from PDF p.4.",
     "gold_attribute_profiles_updated": "2026-12-08: user supplied functional descriptions for 28 gold attributes; two profiles are explicitly partial.",
-    "gold_attribute_profile_audit": "2026-12-08: source audit updated. 37/56 named gold nodes have at least partial functional descriptions; two profiles are explicitly partial. Nineteen named nodes still lack functional descriptions. Source descriptions added for Владычество, Влияние, Иерархия and Множественность; Абсолютность and Бастион named but function not described. Intuition branch conflict with PDF 'Всеведение' recorded.",
+    "gold_attribute_profile_audit": "2026-12-08: source audit updated. 37/56 named gold nodes have at least partial functional descriptions; two profiles are explicitly partial. Nineteen named nodes still lack functional descriptions. Source descriptions added for Владычество, Влияние, Иерархия and Множественность; source confirmation for Анализ and Искусность expanded (PDF pp.3, 3351, 3629). Subordination branch-level consequence recorded separately from individual Attribute effects. Intuition branch conflict with PDF 'Всеведение' recorded.",
     "skill_mechanics_updated": "2026-12-08: structured skill progression, unlocking, dormant awakening and rank transition rules; unknowns retained.",
     "aspect_mechanics_updated": "2026-12-08: structured confirmed Aspect manifestations and awakening examples; development model remains unresolved.",
     "star_blood_regeneration_updated": "2026-12-08: recorded separate natural regeneration observations, Attribute/Skill/Item modifiers and unresolved formula; examples not merged into a universal rate.",
@@ -208,18 +208,20 @@
       "quality": "gold",
       "description": "Мастерство в решении задач и техническая изобретательность.",
       "parent": "Интеллект",
-      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08; functional description supplied by user 2026-12-08",
+      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08; functional description supplied by user 2026-12-08; PDF, стр. 3: прямо перечислены как золотые продолжения Интеллекта; PDF, стр. 3629: функция Искусности и Взор Создателя; PDF, стр. 3351: пример открытия Анализа через Руну-Сагу",
       "status": "name_parent_and_function_confirmed",
-      "functional_profile_status": "user_defined"
+      "functional_profile_status": "user_defined",
+      "source_confirmation": "PDF p.3 explicitly states that Intelligence opens Analysis and Artistry. Analysis is associated with causal reasoning; Artistry is identified as a path for great masters. Additional concrete examples: Analysis opens via Saga (p.3351); Artistry is required for gold-level rune/material work and opens Creator's Sight (p.3629)."
     },
     {
       "name": "Анализ",
       "quality": "gold",
       "description": "Стройное аналитическое мышление и выстраивание причинно-следственных связей.",
       "parent": "Интеллект",
-      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08; functional description supplied by user 2026-12-08",
+      "evidence": "encyclopedia; parent relation: user-supplied tree 2026-12-08; functional description supplied by user 2026-12-08; PDF, стр. 3: прямо перечислены как золотые продолжения Интеллекта; PDF, стр. 3629: функция Искусности и Взор Создателя; PDF, стр. 3351: пример открытия Анализа через Руну-Сагу",
       "status": "name_parent_and_function_confirmed",
-      "functional_profile_status": "user_defined"
+      "functional_profile_status": "user_defined",
+      "source_confirmation": "PDF p.3 explicitly states that Intelligence opens Analysis and Artistry. Analysis is associated with causal reasoning; Artistry is identified as a path for great masters. Additional concrete examples: Analysis opens via Saga (p.3351); Artistry is required for gold-level rune/material work and opens Creator's Sight (p.3629)."
     },
     {
       "name": "Память Прошлого",
@@ -2374,5 +2376,8 @@
     },
     "status": "partially_confirmed",
     "evidence": "docs/encyclopedia/star-blood-cycle.html; docs/ascension-framework/resource-flow.md; docs/ascension-framework/rune-lifecycle.md; docs/ascension-framework/aspects.md"
-  }
+  },
+  "gold_branch_notes": [
+    "Подчинение (золотая ветвь): PDF стр. 860 предупреждает, что золотые Атрибуты этой ветви могут необратимо разрушать способность к равноправным отношениям; другие разумные начинают восприниматься как инструменты для реализации собственной воли. Это общее последствие восхождения по ветви, не отдельная функция Владычества, Влияния или Иерархии и не числовое правило."
+  ]
 }
