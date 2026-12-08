@@ -7,7 +7,9 @@
     "page_numbering": "PDF page numbers",
     "attribute_tree_audit": "2026-12-08: full tree through silver quality mapped; 27 silver Attributes assigned to nine bronze parents. At gold quality, 81 child slots inventoried, 53 named and 28 unnamed.",
     "gold_attribute_profiles_updated": "2026-12-08: user supplied functional descriptions for 28 gold attributes; two profiles are explicitly partial.",
-    "gold_attribute_profile_audit": "2026-12-08: reconciled all existing descriptions with source-derived profiles. 33/53 named gold nodes have at least partial functional descriptions; remaining 20 are explicitly uncollected. No functions inferred from names."
+    "gold_attribute_profile_audit": "2026-12-08: reconciled all existing descriptions with source-derived profiles. 33/53 named gold nodes have at least partial functional descriptions; remaining 20 are explicitly uncollected. No functions inferred from names.",
+    "skill_mechanics_updated": "2026-12-08: structured skill progression, unlocking, dormant awakening and rank transition rules; unknowns retained.",
+    "aspect_mechanics_updated": "2026-12-08: structured confirmed Aspect manifestations and awakening examples; development model remains unresolved."
   },
   "primary_attributes": [
     {
@@ -1637,5 +1639,81 @@
     "unknown_slots": "Позиции, оставленные пользователем как '?', не являются именованными Атрибутами и не создают рёбер графа.",
     "naming_note": "Трансцендентность включена в золотое дерево как дочерний Атрибут Познания; Искусность и Анализ — дети Интеллекта; Память Прошлого — ребёнок Мнемоники.",
     "flow_note": "Биомантия, Творение и Возрождение сохраняют пометку о золотых потоках/специализациях Витамантии, при этом их родительская связь явно включена в дерево."
+  },
+  "skill_mechanics": {
+    "progression": {
+      "rule": "Навыки развиваются по той же процедуре, что и Атрибуты: одна Руна Развития даёт один шаг; качество Руны должно соответствовать рангу развиваемого Навыка; Руна на ранг выше может сразу довести его до 10 звёзд соответствующего ранга.",
+      "provenance": "user_confirmed_rule",
+      "status": "confirmed"
+    },
+    "unlocking": {
+      "bronze_attribute": "Каждый бронзовый Атрибут открывает новый Навык.",
+      "individuality": "Набор открывающихся Навыков индивидуален для Восходящего; из-за сходства организмов некоторые Навыки могут совпадать.",
+      "dormant": "Развитие Атрибута может пробудить ранее освоенный, но неактивный Навык, связанный с ведущим Атрибутом.",
+      "multiple": "Одно развитие Атрибута в конкретном случае открыло два Навыка; число открытий не следует считать универсально фиксированным.",
+      "eligibility_vs_guarantee": "Развитие Атрибута может быть условием допуска к Навыку, но само по себе не гарантирует его автоматическое получение.",
+      "status": "partially_confirmed",
+      "evidence": "docs/encyclopedia/ascent.html: раздел «Атрибуты и Навыки»; source pages 1255, 1479"
+    },
+    "rank_transition": {
+      "rule": "Навык, достигший 10/10, может перейти на следующий ранг и получить специализированную следующую форму или новое название.",
+      "example": "Бой-Без-Оружия 10/10 перешёл на бронзовый ранг и стал называться «Стиль Железа».",
+      "caveat": "Полный набор изменений механики и эффектов после перехода не установлен.",
+      "status": "explicit_example_not_full_general_table"
+    },
+    "acquisition": {
+      "methods": [
+        "открытие при развитии Атрибута",
+        "пробуждение ранее освоенного дремлющего Навыка",
+        "отдельное получение и имплантация Руны-Навыка"
+      ],
+      "caveat": "Условия имплантации и требования к Атрибутам задаются конкретной Руной-Навыком; не следует смешивать допуск к имплантации с автоматическим открытием Навыка.",
+      "status": "partially_confirmed"
+    },
+    "unknowns": [
+      "Полные условия и закономерности открытия новых Навыков для каждого Атрибута.",
+      "Универсальная зависимость количества открываемых Навыков от числа звёзд Атрибута.",
+      "Полная таблица переходов Навыков между рангами и изменения эффектов при переходе."
+    ]
+  },
+  "aspect_mechanics": {
+    "development": {
+      "confirmed": "Малая Руна Развития применяется для развития Атрибутов, Аспектов и Навыков.",
+      "source_pages": [
+        1014
+      ],
+      "status": "explicit"
+    },
+    "manifestations": [
+      {
+        "type": "physical_transformation",
+        "description": "Аспект может изменять физическую форму Восходящего; такие изменения не сводятся автоматически к развитию Атрибутов.",
+        "evidence": "docs/encyclopedia/ascent.html: раздел «Аспекты и изменение физической формы»"
+      },
+      {
+        "type": "reconnaissance_projection",
+        "description": "Наблюдался отделённый от носителя призрачный Аспект-разведчик, способный действовать на расстоянии; восприятие Аспекта и тела носителя работало параллельно.",
+        "caveat": "Дальность, автономность, передача информации и пределы управления неизвестны.",
+        "evidence": "docs/encyclopedia/ascent.html: Аспект-разведчик и «Дракон Звёздного Света»"
+      },
+      {
+        "type": "defense_and_concealment",
+        "description": "Описаны защитные проявления, способные укрывать носителя и окружающих; один Аспект также скрывал владельца и воздействовал на противника страхом.",
+        "caveat": "Эффективность, длительность и пределы защиты не установлены.",
+        "evidence": "docs/encyclopedia/ascent.html: «Лунная Вуаль» и «Бастион»"
+      }
+    ],
+    "awakening": {
+      "confirmed": "Аспект может проявиться непроизвольно в критической ситуации, в том числе при смертельной опасности.",
+      "caveat": "Критическая опасность — подтверждённый триггер отдельных случаев, но не универсальное или гарантированное условие пробуждения.",
+      "status": "explicit_examples_not_universal_rule"
+    },
+    "unknowns": [
+      "Соотношение звёзд и рангов Аспекта с Атрибутами и Навыками.",
+      "Даёт ли каждая Руна Развития Аспекта один шаг по той же процедуре, что для Атрибутов и Навыков.",
+      "Способы получения и условия пробуждения Аспекта вне критических ситуаций.",
+      "Затраты Звёздной Крови, длительность, перезарядка и ограничения разных проявлений.",
+      "Автономность, дальность, одновременное управление и возможность поддерживать несколько Аспектов."
+    ]
   }
 }
