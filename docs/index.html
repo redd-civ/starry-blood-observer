@@ -3,62 +3,28 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101722">
-<title>Звёздная Кровь — Архив Наблюдателя</title>
+<title>Звёздная Кровь — инструменты мастера</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#121d2a;--line:#26384b;--text:#e8eef5;--muted:#9aabbd;--gold:#d8b66c;--blue:#79b8d8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a3042 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-header{border-bottom:1px solid var(--line);padding:42px max(22px,calc((100% - 1120px)/2)) 34px}.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:.6rem 0}header p{max-width:680px;color:var(--muted);margin:0}
-main{max-width:1120px;margin:0 auto;padding:30px 22px 70px}.notice{border:1px solid #675635;background:#211d15;border-radius:12px;padding:14px 18px;color:#e8d6ae;margin-bottom:28px}.section-title{font-size:1.15rem;margin:28px 0 14px;color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(145deg,#172535,#101923);border:1px solid var(--line);border-radius:14px;padding:19px;min-height:140px;transition:.18s}.card:hover{border-color:var(--blue);transform:translateY(-2px)}.card h2{font-size:1.08rem;margin:0 0 7px}.card p{color:var(--muted);font-size:.92rem;margin:0}.tag{display:inline-block;color:var(--blue);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
-footer{border-top:1px solid var(--line);padding:20px 22px;text-align:center;color:var(--muted);font-size:.82rem}
+header{border-bottom:1px solid var(--line);padding:48px max(22px,calc((100% - 1040px)/2) 38px}.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:.6rem 0}header p{max-width:720px;color:var(--muted);margin:0}
+main{max-width:1040px;margin:0 auto;padding:28px 22px 70px}.section-title{font-size:1.12rem;margin:28px 0 13px;color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(145deg,#172535,#101923);border:1px solid var(--line);border-radius:14px;padding:19px;min-height:132px;transition:.18s}.card:hover{border-color:var(--blue);transform:translateY(-2px)}.card h2{font-size:1.06rem;margin:0 0 7px}.card p{color:var(--muted);font-size:.91rem;margin:0}.tag{display:inline-block;color:var(--blue);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}.note{border-left:3px solid var(--gold);background:#211d15;border-radius:8px;padding:12px 15px;color:#e8d6ae;margin:18px 0}.secondary{min-height:110px}footer{border-top:1px solid var(--line);padding:20px 22px;text-align:center;color:var(--muted);font-size:.82rem}
 </style></head>
 <body>
-<header><div class="eyebrow">Архив Наблюдателя · рабочая редакция</div><h1>Звёздная Кровь</h1><p>Энциклопедия механик, справочник Рун и основа будущего инструмента мастера. Здесь отделяются подтверждённые правила от примеров и вопросов, требующих решения.</p></header>
+<header><div class="eyebrow">Звёздная Кровь · рабочие инструменты</div><h1>Инструменты мастера</h1><p>Практические генераторы и справочники данных для подготовки наград, добычи и работы с Рунами. Материалы, не относящиеся к этим задачам, убраны из основной навигации, но сохранены в репозитории.</p></header>
 <main>
-<div class="notice"><strong>Статус проекта:</strong> энциклопедия пополняется проверенными материалами. Прямые сведения, частные примеры, аналитические выводы и неустановленные правила разделяются. Примеры цен и наград не превращаются автоматически в универсальные правила.</div>
-<div class="section-title">Навигация</div>
-<a class="card" href="encyclopedia/map.html" style="min-height:0;margin-bottom:18px"><span class="tag">Каталог и поиск</span><h2>Карта энциклопедии →</h2><p>Тематические разделы, полный список статей и поиск по названиям и ключевым понятиям.</p></a>
-<a class="card" href="encyclopedia/ascension-roadmap.html" style="border-color:#806a3c;min-height:170px;margin-bottom:18px"><span class="tag">План разработки</span><h2>Дорожная карта каркаса Восхождения →</h2><p>Пошаговый список незакрытых механик с отметками выполнения и сохранением прогресса в браузере.</p></a>
-<div class="section-title">Инструменты мастера</div>
-<div class="grid" style="margin-bottom:30px">
-<a class="card" href="observer-generator.html" style="border-color:#806a3c;min-height:170px"><span class="tag">Награды за задания</span><h2>Генератор наград Наблюдателя →</h2><p>Формирует Славу и Звёздные Монеты, предлагает Руны по категории и направлению и сохраняет выбранную награду. Не генерирует предметный лут.</p></a>
-<a class="card" href="rune-drop-generator.html" style="border-color:#496b83;min-height:170px"><span class="tag">Предметная добыча и находки</span><h2>Генератор лута →</h2><p>Отдельный инструмент для добычи с существ, растений, погибших Восходящих и Обломков Скрижалей. Текущая версия охватывает прежде всего добычу Рун.</p></a>
-<a class="card" href="rune-catalog.html" style="border-color:#496b83;min-height:170px"><span class="tag">Справочник Рун</span><h2>Полный каталог Рун →</h2><p>Все Руны основного реестра: доступные для выдачи и пока не допущенные, с указанием причин и фильтрами по категории, качеству и направлению.</p></a>
-</div>
-<div class="section-title">Энциклопедия</div>
+<div class="section-title">Основные инструменты</div>
 <div class="grid">
-<a class="card" href="encyclopedia/origin.html"><span class="tag">Космология</span><h2>Исток и Вечность</h2><p>Происхождение Звёздной Крови, Единые, сферы, Хранители и Руна Хронос.</p></a>
-<a class="card" href="encyclopedia/tablet.html"><span class="tag">Система персонажа</span><h2>Скрижаль Восходящего</h2><p>Слоты, ранги, Обломки, извлечение Рун и расширение вместимости.</p></a>
-<a class="card" href="encyclopedia/stigmat.html"><span class="tag">Система персонажа</span><h2>Стигмат Восходящего</h2><p>Имплантация, доступ к Звёздной Крови и Скрижали, посмертная функция.</p></a>
-<a class="card" href="encyclopedia/sarcophagi.html"><span class="tag">Технологии Кел</span><h2>Саркофаги Бесконечного Сна</h2><p>Отражения, нити, перемещение анимы, темпоральное хранение и связь со стигматом.</p></a>
-<a class="card" href="encyclopedia/soul-basins.html"><span class="tag">Инфраструктура Вечности</span><h2>Бассейны Душ и Алтари Душ</h2><p>Точки возвращения, привязка отражений, перенос и удержание бестелесных сущностей.</p></a>
-<a class="card" href="encyclopedia/ascent.html"><span class="tag">Система персонажа</span><h2>Восхождение</h2><p>Ранги, звёзды, Слава, Титулы и связанные ограничения.</p></a>
-<a class="card" href="encyclopedia/runes.html"><span class="tag">Справочник</span><h2>Руны</h2><p>Категории, свойства, ранги, улучшения и особые состояния.</p></a>
-<a class="card" href="encyclopedia/rune-mastery.html"><span class="tag">Ремесло Кел</span><h2>Рунное Мастерство</h2><p>Создание, разборка, изменение и ремонт Рун; Символы и инструменты мастера.</p></a>
-<a class="card" href="encyclopedia/rune-artifactry.html"><span class="tag">Ремесло Кел</span><h2>Рунное Искусство и Артефакция</h2><p>Создание Символов и Рун, Конструктор, Руны-Предметы, ремонт артефактов.</p></a>
-<a class="card" href="encyclopedia/star-coins.html"><span class="tag">Экономика</span><h2>Звёздные Монеты</h2><p>Получение, траты, цены и расчёты.</p></a>
-<a class="card" href="encyclopedia/unity.html"><span class="tag">Торговля</span><h2>Сокровищница Наблюдателя</h2><p>Покупка Рун за Звёздные Монеты и ограничения доступа.</p></a>
-<a class="card" href="encyclopedia/political-structures.html"><span class="tag">Политическое устройство</span><h2>Политические структуры Единства</h2><p>Фригольды, риксы, советы, Колония Альфа и интеграция поселений.</p></a>
-<a class="card" href="encyclopedia/eternity.html"><span class="tag">Торговля</span><h2>Биржа Вечности</h2><p>Покупка, продажа и доступность Рун.</p></a>
-<a class="card" href="encyclopedia/eternity-realms.html"><span class="tag">Пространства Вечности</span><h2>Миры и локации Вечности</h2><p>Золотой Город, Медовый Волос, Архив и Бассейны Душ.</p></a>
-<a class="card" href="encyclopedia/observer.html"><span class="tag">Инструмент мастера</span><h2>Наблюдатель</h2><p>Выдача заданий, награды, выбор Рун и журнал действий.</p></a>
-<a class="card" href="encyclopedia/observer-reward-catalog.html"><span class="tag">Каталог</span><h2>Конкретные награды</h2><p>Именованные варианты Рун из наградных панелей.</p></a>
-<a class="card" href="encyclopedia/quests.html"><span class="tag">Игровой процесс</span><h2>Задания</h2><p>Типы поручений, условия, Слава и награды.</p></a>
-<a class="card" href="encyclopedia/trading.html"><span class="tag">Механики</span><h2>Торговля и Бродячий Торговец</h2><p>Посредники, заказы, покупка и продажа Рун.</p></a>
-<a class="card" href="encyclopedia/kel-travel.html"><span class="tag">Пространство Кел</span><h2>Путевые камни и Знаки Пути</h2><p>Адресация, Печати и круги Переноса.</p></a>
-<a class="card" href="encyclopedia/kel-technologies.html"><span class="tag">Технологии Кел</span><h2>Дополнительные технологии</h2><p>Рунные устройства, Рип-сканер, экзо-механизмы и автономные Функции.</p></a>
-<a class="card" href="encyclopedia/cosmo-colonization.html"><span class="tag">Проект «Космо»</span><h2>Оборудование колонизации</h2><p>Жилые купола, автономная энергия, репликаторы, медицина и идентификация колонистов.</p></a>
-<a class="card" href="encyclopedia/kel-towers.html"><span class="tag">Инфраструктура</span><h2>Башни Кел</h2><p>Глубинные жилы, Оси Башен и инфраструктура Единства.</p></a>
-<a class="card" href="encyclopedia/domains.html"><span class="tag">Пространственные системы</span><h2>Домены и Хранилища</h2><p>Пространственные структуры, Архитектор и вопросы управления Доменом.</p></a>
-<a class="card" href="encyclopedia/ecology.html"><span class="tag">Биология Единства</span><h2>Флора и фауна</h2><p>Растения, симбионты, животные и опасные формы жизни.</p></a>
-<a class="card" href="encyclopedia/energy-systems.html"><span class="tag">Энергетика</span><h2>Источники и преобразование энергии</h2><p>Исток, накопители, энергетические узлы и преобразователи.</p></a>
-<a class="card" href="encyclopedia/star-blood-cycle.html"><span class="tag">Ресурсы</span><h2>Цикл Звёздной Крови</h2><p>Получение, хранение, регенерация, расход и возврат.</p></a>
-<a class="card" href="encyclopedia/rune-interactions.html"><span class="tag">Рунная инженерия</span><h2>Взаимодействие рунных систем</h2><p>Модификация, Связь, Слияние и модульное сопряжение.</p></a>
+<a class="card" href="observer-generator.html" style="border-color:#806a3c"><span class="tag">Награды за задания</span><h2>Генератор наград Наблюдателя</h2><p>Слава, Звёздные Монеты и выбор Руны из предложенных вариантов. Учитывает параметры задания и доступность категорий.</p></a>
+<a class="card" href="rune-drop-generator.html"><span class="tag">Предметная добыча</span><h2>Генератор лута</h2><p>Генерация добычи и находок по источнику, качеству и категории. Отдельно от наград Наблюдателя.</p></a>
+<a class="card" href="rune-catalog.html"><span class="tag">База Рун</span><h2>Каталог Рун</h2><p>Полный реестр, статусы допуска к наградам, фильтры, комментарии и подготовка данных для будущей Рунной мастерской.</p></a>
 </div>
-<div class="section-title">Принцип проверки</div>
+<div class="section-title">Справочники для инструментов</div>
 <div class="grid">
-<div class="card"><span class="tag">Источник</span><h2>Подтверждено</h2><p>Правило прямо следует из текста; рядом указывается страница источника.</p></div>
-<div class="card"><span class="tag">Аналитика</span><h2>Вывод</h2><p>Осторожное обобщение, которое не следует выдавать за дословное правило.</p></div>
-<div class="card"><span class="tag">Пробел</span><h2>Не установлено</h2><p>Недостаточно данных. Значение можно будет задать настройкой мастера.</p></div>
+<a class="card secondary" href="encyclopedia/map.html"><span class="tag">Рабочая библиотека</span><h2>Справочники и правила</h2><p>Только материалы, которые могут понадобиться генераторам или будущему инструменту обработки Рун.</p></a>
+<a class="card secondary" href="data/observer-reward-database.json"><span class="tag">Данные</span><h2>База наград и Рун</h2><p>Основной структурированный набор записей, используемый генераторами.</p></a>
+<a class="card secondary" href="data/rune-craft.json"><span class="tag">Данные</span><h2>Данные рунного ремесла</h2><p>Материалы, заготовки, Символы, процессы создания и примеры операций.</p></a>
 </div>
-</main><footer>Звёздная Кровь · Энциклопедия и инструменты мастера · Рабочая версия</footer></body></html>
+<div class="note"><strong>Важно:</strong> генератор наград, генератор лута и будущая Рунная наковальня — отдельные инструменты. Общие данные могут использоваться совместно, но правила и результаты одного инструмента не подменяют другой.</div>
+</main><footer>Звёздная Кровь · Инструменты мастера · Рабочая версия</footer>
+</body></html>
