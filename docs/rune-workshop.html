@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Рунная мастерская — Звёздная Кровь</title>
+<style>
+:root{color-scheme:dark;--bg:#090f17;--panel:#111c29;--panel2:#172536;--line:#2b4055;--text:#e9f0f7;--muted:#9aadc0;--gold:#e0bd72;--blue:#79b9dc;--green:#8bc9a6;--red:#d98a83;--violet:#b4a0e3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#28435a 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--blue)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{border-bottom:1px solid var(--line);background:#0b131eaa}.topin{max-width:1440px;margin:auto;padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:38px;height:38px;border:1px solid #8e7547;border-radius:11px;display:grid;place-items:center;color:var(--gold);font-size:23px;background:linear-gradient(145deg,#2c2a23,#101925)}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.brand strong{font-size:17px}.toplinks{display:flex;gap:18px;font-size:13px}
+main{max-width:1440px;margin:auto;padding:28px 26px 70px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.intro h1{font-size:clamp(28px,4vw,43px);line-height:1.05;margin:7px 0}.intro p{max-width:720px;color:var(--muted);margin:0}.status{border:1px solid #526b7e;background:#142332;border-radius:99px;padding:7px 12px;color:#b8d7e9;font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#142131,#0f1925);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 35px #0003}.panelhead{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panelhead h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:13px 15px;border-bottom:1px solid var(--line);background:#0d1722}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;font-size:13px}.tab.active{background:#26384b;border-color:#536b80;color:#f4dfae}.formbody{padding:19px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;color:#b7c7d7;font-size:12px;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;background:#0b1420;border:1px solid #34495e;color:var(--text);border-radius:9px;padding:10px 11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.field textarea{min-height:75px;resize:vertical}.hint{font-size:11px;color:#8296aa;margin-top:5px}.checkline{display:flex;align-items:center;gap:9px;color:#c5d2df;font-size:13px}.checkline input{accent-color:#cba65d}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:1px solid #53677b;border-radius:9px;background:#1a2a3a;color:#eaf1f7;padding:10px 15px;font-weight:600}.btn.primary{background:linear-gradient(135deg,#9c7940,#70552f);border-color:#c6a260;color:#fff4d8}.btn.subtle{background:transparent;color:var(--muted)}.btn.danger{border-color:#754a49;color:#e7aaa4;background:#2a1c20}
+.visual{padding:18px}.forge{position:relative;min-height:420px;border-radius:14px;border:1px solid #35485b;background:radial-gradient(ellipse at 50% 45%,#263b4e 0,#152536 43%,#0d1722 78%);overflow:hidden;display:grid;place-items:center}.forge:before,.forge:after{content:"";position:absolute;border:1px solid #8a754c33;border-radius:50%;width:310px;height:310px}.forge:after{width:390px;height:390px;border-style:dashed;border-color:#89a6bc22}.forge svg{width:min(100%,390px);height:auto;position:relative;z-index:1;filter:drop-shadow(0 0 16px #75b8dc2b)}.orbitlabel{position:absolute;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b4c5d5}.orbitlabel.topl{top:18px}.orbitlabel.bottoml{bottom:17px}.visual-caption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font-size:12px}.legend{display:flex;gap:13px;flex-wrap:wrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.result{padding:17px 19px;border-top:1px solid var(--line);background:#0d1722}.resulttop{display:flex;align-items:center;justify-content:space-between;gap:12px}.result h3{margin:0;font-size:15px}.pill{border:1px solid #496276;border-radius:99px;padding:4px 8px;font-size:11px;color:#b8d4e4}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metric{background:#142333;border:1px solid #2a4054;border-radius:9px;padding:9px}.metric span{display:block;color:var(--muted);font-size:10px}.metric b{font-size:15px;color:#e9d39f}.notice{border-left:3px solid var(--gold);background:#292419;color:#e7d8b7;padding:10px 12px;border-radius:5px;font-size:12px;margin-top:12px}.notice.blue{border-color:var(--blue);background:#142433;color:#c5dce9}.notice.red{border-color:var(--red);background:#291c20;color:#e7c0bd}
+.bottomgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.list{padding:13px 18px}.listrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #26384a;font-size:13px}.listrow:last-child{border:0}.listrow span:last-child{color:var(--muted);text-align:right}.log{max-height:180px;overflow:auto}.logitem{padding:8px 0;border-bottom:1px solid #26384a;font-size:12px;color:#bdcbd8}.logitem time{color:#8197aa;margin-right:8px}
+.runechip{display:inline-flex;align-items:center;gap:7px;background:#1a2b3b;border:1px solid #41576b;border-radius:9px;padding:7px 10px;font-size:12px;color:#d9e5ee}.runechip:before{content:"✧";color:var(--gold);font-size:17px}
+.hidden{display:none!important}.footnote{color:#8194a7;font-size:11px;margin-top:17px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.visual{order:0}.bottomgrid{grid-template-columns:1fr}.forge{min-height:350px}}
+@media(max-width:600px){main{padding:20px 13px 50px}.topin{padding:13px}.toplinks{display:none}.intro{display:block}.status{display:inline-block;margin-top:13px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.resultgrid{grid-template-columns:repeat(3,1fr)}.forge{min-height:300px}.panelhead{padding:14px}.formbody{padding:14px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="topin"><div class="brand"><div class="brandmark">ᚱ</div><div><div class="eyebrow">Звёздная Кровь · инструменты</div><strong>Рунная мастерская</strong></div></div><nav class="toplinks"><a href="index.html">Инструменты</a><a href="rune-catalog.html">Каталог Рун</a><a href="encyclopedia/rune-mastery.html">Правила мастерства</a></nav></div></div>
+<main>
+<section class="intro"><div><div class="eyebrow">Рабочий прототип · версия 0.1</div><h1>Рунная мастерская</h1><p>Рабочее пространство для анализа материалов, подбора Символов, сборки и изменения Рун. Схема показывает состав операции; неподтверждённые формулы не подменяются условными числами.</p></div><div class="status" id="dataStatus">Загрузка базы Рун…</div></section>
+<div class="layout">
+<section class="panel">
+ <div class="panelhead"><h2 id="modeTitle">Создание Руны</h2><span class="small muted">Конструктор операций</span></div>
+ <div class="tabs" role="tablist">
+  <button class="tab active" data-mode="create">Создание</button><button class="tab" data-mode="analyze">Анализ материала</button><button class="tab" data-mode="modify">Изменение</button><button class="tab" data-mode="disassemble">Разборка</button>
+ </div>
+ <div class="formbody">
+  <div id="createMode" class="mode">
+   <div class="fields">
+    <div class="field"><label for="quality">Качество Руны</label><select id="quality"><option>дерево</option><option>бронза</option><option>серебро</option><option>золото</option><option>особое</option></select></div>
+    <div class="field"><label for="runeType">Тип Руны</label><select id="runeType"><option>Руна-Умение</option><option>Руна-Заклинание</option><option>Руна-Существо</option><option>Руна-Предмет</option><option>Руна-Навык</option><option>Руна-Свойство</option></select></div>
+    <div class="field"><label for="blank">Заготовка</label><select id="blank"><option>Нулевая Руна</option><option>Нулевая Руна особого качества</option><option>Имеющаяся Руна</option></select></div>
+    <div class="field"><label for="symbol">Символ</label><select id="symbol"><option>Символ Развития</option><option>Символ Изменения</option><option>Символ Усиления</option><option>Символ Связи</option><option>Символ Предмета</option><option>Символ Стихии</option><option>Символ Превращения</option><option>Другой / не определён</option></select></div>
+    <div class="field"><label for="blood">Звёздная Кровь, капли</label><input id="blood" type="number" min="0" value="3"></div>
+    <div class="field"><label for="container">Контейнер</label><select id="container"><option>Малая Звезда · 3 капли</option><option>Звезда · 6 капель</option><option>Большая Звезда · 24 капли</option><option>Другой источник / не указан</option></select></div>
+    <div class="field"><label for="material">Материал Символа</label><select id="material"><option>Сущностное Ядро</option><option>Минерал</option><option>Фрагмент</option><option>Реликт</option><option>Камень Пути</option><option>Эфир</option><option>Изменённая материя</option></select></div>
+    <div class="field"><label for="skill">Ремесленный Навык</label><select id="skill"><option>Рунное Искусство</option><option>Рунная Инженерия</option><option>Рунное Мастерство</option><option>Не определён</option></select></div>
+    <div class="field full"><label for="runeName">Название результата / эффект</label><input id="runeName" placeholder="Например: Руна Развития"></div>
+   </div>
+   <div class="notice">Базовая схема: Нулевая Руна + Символ + Звёздная Кровь. Требуется Рунное Искусство соответствующего качества. Объём Крови в контейнере — не универсальная цена создания.</div>
+  </div>
+  <div id="analyzeMode" class="mode hidden">
+   <div class="fields">
+    <div class="field full"><label for="sampleMaterial">Образец материала</label><select id="sampleMaterial"><option value="core">Бронзовое сущностное Ядро</option><option value="bone">Минерал из изменённых костяков</option><option value="smallcore">Малое деревянное сущностное Ядро</option><option value="custom">Свой материал / без таблицы</option></select></div>
+    <div class="field"><label for="materialQuality">Качество материала</label><select id="materialQuality"><option>дерево</option><option selected>бронза</option><option>серебро</option><option>золото</option><option>не определено</option></select></div>
+    <div class="field"><label for="analyzerSkill">Навык мастера</label><select id="analyzerSkill"><option>Рунное Мастерство</option><option>Рунное Искусство</option><option>Рунная Инженерия</option><option>Ручная обработка</option></select></div>
+   </div>
+   <div class="notice blue">Конструктор Символов анализирует материал и предлагает возможные Символы. Вероятности ниже — только результаты конкретных книжных образцов, а не общая таблица для всех материалов.</div>
+   <div id="analysisOptions" class="list" style="padding:10px 0 0"></div>
+  </div>
+  <div id="modifyMode" class="mode hidden">
+   <div class="fields">
+    <div class="field full"><label for="targetRune">Исходная Руна</label><select id="targetRune"></select></div>
+    <div class="field"><label for="modification">Операция</label><select id="modification"><option>Усиление</option><option>Изменение</option><option>Уменьшение</option><option>Стихия</option><option>Превращение</option><option>Повышение качества</option><option>Связь с другой Руной</option><option>Ясность — сброс улучшений</option></select></div>
+    <div class="field"><label for="modSymbol">Символ / Руна-Свойство</label><select id="modSymbol"><option>Символ Усиления</option><option>Символ Изменения</option><option>Символ Стихии</option><option>Символ Уменьшения</option><option>Символ Повышения</option><option>Руна Связи</option><option>Руна Ясности</option></select></div>
+    <div class="field"><label for="modQuality">Качество результата</label><select id="modQuality"><option>без изменения</option><option>дерево</option><option>бронза</option><option>серебро</option><option>золото</option></select></div>
+    <div class="field"><label for="modBlood">Дополнительная Кровь, капли</label><input id="modBlood" type="number" min="0" placeholder="Не установлено"></div>
+    <div class="field full"><label for="modNote">Что должно измениться</label><textarea id="modNote" placeholder="Опишите желаемый эффект, стихию или параметр…"></textarea></div>
+   </div>
+   <div class="notice">Повышение может преобразовать механику Руны, а не просто увеличить числовую силу. Стоимость и совместимость зависят от конкретного случая; универсальная формула не установлена.</div>
+  </div>
+  <div id="disassembleMode" class="mode hidden">
+   <div class="fields">
+    <div class="field full"><label for="breakRune">Руна для разборки</label><select id="breakRune"></select></div>
+    <div class="field"><label for="breakMethod">Метод</label><select id="breakMethod"><option>Рунное Мастерство</option><option>Рунный Разбор</option><option>Не определён</option></select></div>
+    <div class="field"><label for="breakQuality">Качество мастера</label><select id="breakQuality"><option>бронза</option><option>серебро</option><option>золото</option><option>не определено</option></select></div>
+    <div class="field full"><label class="checkline"><input id="extractBlood" type="checkbox" checked> Цель — извлечь Звёздную Кровь</label></div>
+   </div>
+   <div class="notice red">Разборка может уничтожить Руну. Подтверждён отдельный пример разрушения деревянных и бронзовых Рун для извлечения Крови; универсальный выход материалов и количество Крови не установлены.</div>
+  </div>
+  <div class="actions"><button class="btn primary" id="runAction">Смоделировать операцию</button><button class="btn subtle" id="resetAction">Сбросить поля</button></div>
+ </div>
+</section>
+<section class="panel">
+ <div class="panelhead"><h2>Визуализация рунного конструкта</h2><span class="pill" id="visualState">Ожидание сборки</span></div>
+ <div class="visual">
+  <div class="forge"><div class="orbitlabel topl">Рунный триадр · рабочая схема</div>
+   <svg viewBox="0 0 420 390" role="img" aria-label="Схема рунного триадра">
+    <defs><radialGradient id="core" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f0d99c" stop-opacity=".28"/><stop offset="1" stop-color="#79b9dc" stop-opacity="0"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <circle cx="210" cy="188" r="151" fill="none" stroke="#7894aa" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="4 8"/>
+    <path d="M210 58 L91 270 L329 270 Z" fill="none" stroke="#d7b76f" stroke-opacity=".7" stroke-width="1.5"/>
+    <path d="M210 58 L210 188 L91 270 M210 188 L329 270" fill="none" stroke="#79b9dc" stroke-opacity=".42"/>
+    <circle cx="210" cy="188" r="94" fill="url(#core)" stroke="#79b9dc" stroke-opacity=".55"/>
+    <circle cx="210" cy="188" r="69" fill="none" stroke="#d9bd7a" stroke-opacity=".4" stroke-dasharray="2 6"/>
+    <g fill="#e8d39b" filter="url(#glow)" font-family="serif" text-anchor="middle"><text x="210" y="179" font-size="54" id="sigil">ᚱ</text><text x="210" y="207" font-size="10" letter-spacing="3">РУНА</text></g>
+    <g id="nodeBlank"><circle cx="210" cy="58" r="31" fill="#172a3a" stroke="#d7b76f" stroke-width="2"/><text x="210" y="66" text-anchor="middle" fill="#f1d99c" font-size="24">◇</text><text x="210" y="18" text-anchor="middle" fill="#b9c9d8" font-size="10">ЗАГОТОВКА</text></g>
+    <g id="nodeSymbol"><circle cx="91" cy="270" r="31" fill="#172a3a" stroke="#79b9dc" stroke-width="2"/><text x="91" y="278" text-anchor="middle" fill="#a9d8ee" font-size="24">✧</text><text x="91" y="319" text-anchor="middle" fill="#b9c9d8" font-size="10">СИМВОЛ</text></g>
+    <g id="nodeBlood"><circle cx="329" cy="270" r="31" fill="#172a3a" stroke="#b48b9b" stroke-width="2"/><text x="329" y="278" text-anchor="middle" fill="#e1aabd" font-size="24">◉</text><text x="329" y="319" text-anchor="middle" fill="#b9c9d8" font-size="10">КРОВЬ</text></g>
+    <g id="energy" opacity="0"><path d="M210 88 Q155 170 110 240 M235 85 Q280 170 310 240 M120 270 Q210 310 300 270" fill="none" stroke="#f1d99c" stroke-width="2" filter="url(#glow)"/></g>
+   </svg>
+   <div class="orbitlabel bottoml" id="forgeCaption">Три компонента → новая Руна</div>
+  </div>
+  <div class="visual-caption"><div class="legend"><span><i class="dot" style="background:#d7b76f"></i>Заготовка</span><span><i class="dot" style="background:#79b9dc"></i>Символ</span><span><i class="dot" style="background:#b48b9b"></i>Кровь</span></div><span>Схема, не масштаб</span></div>
+ </div>
+ <div class="result" aria-live="polite">
+  <div class="resulttop"><h3 id="resultTitle">Результат операции</h3><span class="pill" id="resultBadge">Черновик</span></div>
+  <p id="resultText" class="muted small">Выберите параметры и запустите моделирование. Здесь появится состав операции, проверка известных условий и список неопределённостей.</p>
+  <div class="resultgrid"><div class="metric"><span>Качество</span><b id="metricQuality">—</b></div><div class="metric"><span>Звёздная Кровь</span><b id="metricBlood">—</b></div><div class="metric"><span>Статус</span><b id="metricStatus">Ожидание</b></div></div>
+  <div id="resultNotice" class="notice blue">Прототип не расходует ресурсы и не меняет исходную базу. Все операции пока являются предварительной симуляцией.</div>
+ </div>
+</section>
+</div>
+<div class="bottomgrid">
+ <section class="panel"><div class="panelhead"><h2>Справка по текущему конструкту</h2><span class="small muted">Из базы проекта</span></div><div class="list" id="contextList"><div class="listrow"><span>Загрузка структурированных правил…</span></div></div></section>
+ <section class="panel"><div class="panelhead"><h2>Журнал операций</h2><button class="btn subtle" id="clearLog" style="padding:5px 9px;font-size:11px">Очистить</button></div><div class="list log" id="log"><div class="logitem">Операции появятся здесь после моделирования.</div></div></section>
+</div>
+<p class="footnote">Данные: docs/data/runes.json и docs/data/rune-craft.json. Подтверждённые примеры отделены от гипотез и неустановленных правил. Макет не заменяет решение мастера и не выполняет необратимых действий.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let runeData=null,craftData=null,currentMode="create",operationCount=0;
+const modeNames={create:"Создание Руны",analyze:"Анализ материала",modify:"Изменение Руны",disassemble:"Разборка Руны"};
+const qualityRank={"дерево":0,"бронза":1,"серебро":2,"золото":3,"особое":4};
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function allRunes(){if(!runeData)return[];const a=[];for(const [key,val] of Object.entries(runeData)){if(!Array.isArray(val))continue;if(!["rune_properties","rune_types"].includes(key))continue;for(const x of val)if(x&&typeof x==="object"&&x.name)a.push(x);}return a;}
+function setMode(mode){currentMode=mode;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));document.querySelectorAll(".mode").forEach(x=>x.classList.add("hidden"));$(mode+"Mode").classList.remove("hidden");$("modeTitle").textContent=modeNames[mode];$("visualState").textContent=mode==="create"?"Триадр":mode==="analyze"?"Спектр материала":mode==="modify"?"Матрица изменений":"Разбор конструкта";$("forgeCaption").textContent=mode==="create"?"Три компонента → новая Руна":mode==="analyze"?"Материал → варианты Символов":mode==="modify"?"Исходная Руна → модификация":"Руна → извлечение компонентов";}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+function fillRuneLists(){const names=allRunes().map(x=>x.name);for(const id of ["targetRune","breakRune"]){const el=$(id);el.innerHTML="";[...new Set(names)].slice(0,180).forEach(n=>{const o=document.createElement("option");o.textContent=n;o.value=n;el.appendChild(o);});if(!el.options.length){["Руна Развития","Руна Усиления","Руна Связи"].forEach(n=>{const o=document.createElement("option");o.textContent=n;o.value=n;el.appendChild(o);});}}}
+function loadAnalysis(){const key=$("sampleMaterial").value;let examples=[];if(craftData){if(key==="core")examples=[...craftData.symbol_manufacture.example_probabilities[0].options.map(x=>({name:x[0],chance:String(x[1])+"%",source:"бронзовое сущностное Ядро · стр. 2654–2655"}))];else if(key==="bone")examples=[{name:"Символ Предмета",chance:">70%",source:"минерал из изменённых костяков · стр. 1979"},{name:"Символ Стихии",chance:"50%",source:"минерал из изменённых костяков · стр. 1979"},{name:"Символ Превращения",chance:"<1%",source:"минерал из изменённых костяков · стр. 1979"},{name:"Символ Умения",chance:"<1%",source:"минерал из изменённых костяков · стр. 1979"}];else if(key==="smallcore")examples=craftData.symbol_material_rules.examples[0].options.map(x=>({name:"Символ "+x.symbol,chance:x.chance_percent+"%",source:"малое деревянное сущностное Ядро · стр. 1655"}));}
+$("analysisOptions").innerHTML=examples.length?examples.map(x=>'<div class="listrow"><span><b>'+escapeHtml(x.name)+'</b><br><span class="small muted">'+escapeHtml(x.source)+'</span></span><span class="runechip">'+escapeHtml(x.chance)+'</span></div>').join(""):'<div class="notice">Для этого материала в базе нет подтверждённой таблицы вариантов. Конструктор должен показать результат анализа после подключения фактической модели.</div>';}
+$("sampleMaterial").addEventListener("change",loadAnalysis);
+function addLog(title,desc){operationCount++;const t=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});const log=$("log");if(operationCount===1)log.innerHTML="";const div=document.createElement("div");div.className="logitem";div.innerHTML="<time>"+t+"</time><b>"+escapeHtml(title)+"</b><br>"+escapeHtml(desc);log.prepend(div);}
+function updateVisual(name,active=true){$("sigil").textContent=(name||"Руна").toLowerCase().includes("связ")?"ᛝ":(name||"").toLowerCase().includes("разв")?"ᛉ":(name||"").toLowerCase().includes("огн")?"ᚲ":"ᚱ";$("energy").setAttribute("opacity",active?"1":"0");["nodeBlank","nodeSymbol","nodeBlood"].forEach(id=>$(id).style.opacity=active?"1":".45");}
+function showResult(title,text,quality,blood,status,notice,kind="blue"){ $("resultTitle").textContent=title;$("resultText").textContent=text;$("metricQuality").textContent=quality||"—";$("metricBlood").textContent=blood||"не задана";$("metricStatus").textContent=status;$("resultNotice").className="notice "+kind;$("resultNotice").textContent=notice;$("resultBadge").textContent=status;updateVisual(title,true);}
+function simulate(){
+ if(currentMode==="create"){
+  const q=$("quality").value,type=$("runeType").value,blank=$("blank").value,symbol=$("symbol").value,blood=Number($("blood").value||0),name=$("runeName").value.trim()||type+" · "+symbol;
+  const container=$("container").value;const warnings=[];if(!blood)warnings.push("Количество Крови не задано.");if(q==="золото"&&$("skill").value!=="Рунная Инженерия")warnings.push("Для золотой стадии в базе указана Рунная Инженерия; выбранный Навык может быть недостаточен.");if(q==="особое"&&blank!=="Нулевая Руна особого качества")warnings.push("Для особой Руны в источнике описана отдельная Нулевая Руна-шаблон.");if(blank==="Имеющаяся Руна")warnings.push("Для изменения существующей Руны нужна отдельная процедура; текущая схема создания здесь условна.");
+  const textOut=blank+" + "+symbol+" + "+blood+" капель Звёздной Крови. Материал Символа: "+$("material").value+". Контейнер: "+container+".";
+  showResult(name,textOut,q,blood+" капель",warnings.length?"Есть замечания":"Состав задан",warnings.length?warnings.join(" "):"Состав соответствует базовой схеме. Успех, точная стоимость и совместимость не рассчитываются: универсальная формула не установлена.",warnings.length?"red":"blue");
+  addLog("Создание: "+name,textOut);return;
+ }
+ if(currentMode==="analyze"){const material=$("sampleMaterial").selectedOptions[0].textContent;loadAnalysis();showResult("Анализ материала",material+". Варианты Символов показаны в справке слева; вероятности относятся к конкретному образцу.","—","не расходуется","Анализ", "Результат не является гарантией: происхождение, качество материала и Навык влияют на доступные Символы.","blue");addLog("Анализ материала",material);return;}
+ if(currentMode==="modify"){const target=$("targetRune").value,op=$("modification").value,sym=$("modSymbol").value,q=$("modQuality").value,blood=$("modBlood").value;const note=$("modNote").value;const caveat=op==="Повышение качества"?"Повышение может изменить сам эффект; преобразованная Руна несколько слабее изначально созданной Руны того же качества.":"Совместимость и точная цена зависят от конкретной Руны и не определяются общей формулой.";showResult(target+" · "+op,"Целевая Руна: "+target+". Операция: "+op+". Компонент: "+sym+". Желаемый результат: "+(note||"не описан")+".",q,blood?blood+" капель":"не установлена","Черновик",caveat+" В макете исходная запись не изменяется.","red");addLog("Изменение: "+target,op+" · "+sym);return;}
+ if(currentMode==="disassemble"){const target=$("breakRune").value,method=$("breakMethod").value,q=$("breakQuality").value,extract=$("extractBlood").checked;showResult("Разборка: "+target,"Метод: "+method+". Качество мастера: "+q+". Цель извлечения Крови: "+(extract?"да":"нет")+".","—","не установлено","Проверка условий","В базе подтверждена возможность разборки деревянных и бронзовых Рун на бронзовой стадии Мастерства. Количество Крови и полный перечень возвращаемых компонентов неизвестны; разрушение может быть необратимым.","red");addLog("Разборка: "+target,method+" · "+q);return;}
+}
+$("runAction").addEventListener("click",simulate);
+$("resetAction").addEventListener("click",()=>{document.querySelectorAll(".mode input").forEach(x=>{if(x.type==="checkbox")x.checked=true;else x.value="";});$("quality").value="дерево";$("blood").value=3;$("runeName").value="";$("resultText").textContent="Поля сброшены. Выберите параметры и запустите моделирование.";$("metricQuality").textContent="—";$("metricBlood").textContent="—";$("metricStatus").textContent="Ожидание";$("resultBadge").textContent="Черновик";updateVisual("",false);});
+$("clearLog").addEventListener("click",()=>{operationCount=0;$("log").innerHTML='<div class="logitem">Журнал очищен.</div>';});
+function renderContext(){const c=craftData;if(!c)return;const rows=[["Основа сборки",c.rune_creation.components.join(" + ")],["Требование",c.rune_creation.requirements.join("; ")],["Материалы Символов",c.rune_creation.symbol_materials.join(", ")],["Инструмент",c.rune_constructor.triad_mode.join(" → ")],["Сбой",c.rune_constructor.failures.join("; ")],["Ограничение","Универсальная формула успеха не установлена"]];$("contextList").innerHTML=rows.map(x=>'<div class="listrow"><span>'+escapeHtml(x[0])+'</span><span>'+escapeHtml(x[1])+'</span></div>').join("");}
+Promise.all([fetch("data/runes.json").then(r=>{if(!r.ok)throw Error("runes");return r.json()}),fetch("data/rune-craft.json").then(r=>{if(!r.ok)throw Error("craft");return r.json()})]).then(([r,c])=>{runeData=r;craftData=c;fillRuneLists();loadAnalysis();renderContext();$("dataStatus").textContent="Базы подключены · "+allRunes().length+" записей";}).catch(()=>{$("dataStatus").textContent="Работа в автономном режиме";$("dataStatus").style.color="#e3b2a5";$("contextList").innerHTML='<div class="notice red">Не удалось загрузить JSON. Проверьте расположение файлов data/runes.json и data/rune-craft.json.</div>';});
+</script>
+</body></html>
