@@ -696,6 +696,87 @@
       "evidence": "PDF, стр. 4; названа одним из трёх золотых продолжений Контроля",
       "status": "name_and_parent_confirmed; function_not_described",
       "functional_profile_status": "not_collected"
+    },
+    {
+      "name": "Каноничность",
+      "quality": "gold",
+      "description": "Удержание и соблюдение устойчивого канона обряда или ритуальной структуры.",
+      "parent": "Ритуальность",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
+    },
+    {
+      "name": "Символизм",
+      "quality": "gold",
+      "description": "Использование символов и знаков как носителей ритуального значения и воздействия.",
+      "parent": "Ритуальность",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
+    },
+    {
+      "name": "Цикличность",
+      "quality": "gold",
+      "description": "Работа с повторяющимися циклами и периодическими фазами ритуального процесса.",
+      "parent": "Ритуальность",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
+    },
+    {
+      "name": "Призыв",
+      "quality": "gold",
+      "description": "Обращение к внешним духовным или высшим сущностям и установление их присутствия.",
+      "parent": "Теургия",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
+    },
+    {
+      "name": "Освящение",
+      "quality": "gold",
+      "description": "Наделение объекта, места или существа сакральным статусом и соответствующими свойствами.",
+      "parent": "Теургия",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
+    },
+    {
+      "name": "Чудотворение",
+      "quality": "gold",
+      "description": "Совершение сверхъестественного преобразования через обращение к высшей силе.",
+      "parent": "Теургия",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
+    },
+    {
+      "name": "Ясновидение",
+      "quality": "gold",
+      "description": "Получение непосредственной информации о скрытом или удалённом объекте без обычных органов чувств.",
+      "parent": "Прозрение",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
+    },
+    {
+      "name": "Откровение",
+      "quality": "gold",
+      "description": "Непосредственное раскрытие скрытой истины, принципа или устройства явления.",
+      "parent": "Прозрение",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
+    },
+    {
+      "name": "Прорицание",
+      "quality": "gold",
+      "description": "Получение связного знания о вероятном будущем через особый акт прозрения.",
+      "parent": "Прозрение",
+      "evidence": "Проектная гипотеза, принятая для включения в рабочую модель по согласованию с пользователем 2026-12-10; требуется сверка с первоисточником.",
+      "status": "provisional_name_and_parent; function_is_design_hypothesis",
+      "functional_profile_status": "hypothesis"
     }
   ],
   "silver_parent_edges": [
@@ -1385,6 +1466,69 @@
       "quality": "gold",
       "status": "explicit",
       "evidence": "PDF, стр. 4"
+    },
+    {
+      "parent": "Ритуальность",
+      "child": "Каноничность",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
+    },
+    {
+      "parent": "Ритуальность",
+      "child": "Символизм",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
+    },
+    {
+      "parent": "Ритуальность",
+      "child": "Цикличность",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
+    },
+    {
+      "parent": "Теургия",
+      "child": "Призыв",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
+    },
+    {
+      "parent": "Теургия",
+      "child": "Освящение",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
+    },
+    {
+      "parent": "Теургия",
+      "child": "Чудотворение",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
+    },
+    {
+      "parent": "Прозрение",
+      "child": "Ясновидение",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
+    },
+    {
+      "parent": "Прозрение",
+      "child": "Откровение",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
+    },
+    {
+      "parent": "Прозрение",
+      "child": "Прорицание",
+      "quality": "gold",
+      "status": "project_hypothesis",
+      "evidence": "Рабочая гипотеза согласована пользователем 2026-12-10; не подтверждено первоисточником."
     }
   ],
   "gold_branch_inventory": {
@@ -1393,8 +1537,8 @@
     "slots_per_parent": 3,
     "total_parents": 27,
     "total_slots": 81,
-    "named_slots": 56,
-    "unknown_slots": 25,
+    "named_slots": 65,
+    "unknown_slots": 16,
     "parents": {
       "Мощь": {
         "quality": "silver",
@@ -1602,25 +1746,37 @@
         "quality": "silver",
         "child_quality": "gold",
         "slots": 3,
-        "named_children": [],
-        "unknown_slots": 3,
-        "status": "partially_named"
+        "named_children": [
+          "Каноничность",
+          "Символизм",
+          "Цикличность"
+        ],
+        "unknown_slots": 0,
+        "status": "provisionally_named"
       },
       "Теургия": {
         "quality": "silver",
         "child_quality": "gold",
         "slots": 3,
-        "named_children": [],
-        "unknown_slots": 3,
-        "status": "partially_named"
+        "named_children": [
+          "Призыв",
+          "Освящение",
+          "Чудотворение"
+        ],
+        "unknown_slots": 0,
+        "status": "provisionally_named"
       },
       "Прозрение": {
         "quality": "silver",
         "child_quality": "gold",
         "slots": 3,
-        "named_children": [],
-        "unknown_slots": 3,
-        "status": "partially_named"
+        "named_children": [
+          "Ясновидение",
+          "Откровение",
+          "Прорицание"
+        ],
+        "unknown_slots": 0,
+        "status": "provisionally_named"
       },
       "Элементность": {
         "quality": "silver",
@@ -1693,13 +1849,13 @@
         "status": "fully_named"
       }
     },
-    "status": "partially_named",
-    "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08"
+    "status": "partially_named_with_provisional_branches",
+    "evidence": "Пользовательское уточнение дерева Атрибутов от 2026-12-08; девять проектных гипотез добавлены с согласия пользователя 2026-12-10."
   },
   "gold_tree_notes": {
     "rule": "Каждый серебряный Атрибут при 10/10 открывает доступ к трём закреплённым за ним золотым позициям; иных условий нет. В PDF p.4 есть частный эпизод с 8 звёздами Контроля и открытием Множественности; он зарегистрирован как противоречие, не меняющее подтверждённое общее правило.",
-    "unknown_slots": "Позиции, оставленные пользователем как '?', не являются именованными Атрибутами и не создают рёбер графа.",
-    "naming_note": "Трансцендентность включена в золотое дерево как дочерний Атрибут Познания; Искусность и Анализ — дети Интеллекта; Память Прошлого — ребёнок Мнемоники.",
+    "unknown_slots": "Позиции, оставленные пользователем как '?', не являются именованными Атрибутами и не создают рёбер графа. Девять позиций ветвей Ритуальность, Теургия и Прозрение внесены как рабочие гипотезы; они включены в проектную карту, но не считаются подтверждёнными первоисточником.",
+    "naming_note": "Трансцендентность включена в золотое дерево как дочерний Атрибут Познания; Искусность и Анализ — дети Интеллекта; Память Прошлого — ребёнок Мнемоники. Рабочие гипотезы для Ритуальности, Теургии и Прозрения внесены 2026-12-10 и помечены отдельно от подтверждённых названий.",
     "flow_note": "Биомантия, Творение и Возрождение сохраняют пометку о золотых потоках/специализациях Витамантии, при этом их родительская связь явно включена в дерево.",
     "source_addendum": "PDF p.4 explicitly names three gold continuations of Control: Multiplicity, Absoluteness and Bastion. The source also says 8 stars in Control opened Multiplicity, which conflicts with the user-confirmed universal 10/10 parent unlock rule; keep 10/10 as the system rule and record this passage as an unresolved discrepancy/possible exception, not as a silent replacement. The same PDF passage names Omniscience among three gold Intuition Attributes, while the user-supplied three-child mapping is Illumination, Premonition and Synchronicity. Do not add a fourth slot or replace a user-confirmed child until the conflict is resolved. PDF p.664 also directly describes the gold Attribute Трансцендентность as perception of the essence and invisible structure of Ascension and its higher steps; its associated gold Skill «Взор-за-Грань» perceives phenomena belonging to a higher Ascension rank (pp.664–665; use demonstrated p.682). The source's Всеведение passage on p.4 further describes its first-star Skill «Око Незримого» as instantly distinguishing truth from lies and revealing hidden motives and weaknesses; this remains a naming/slot conflict with the user-supplied Intuition branch.",
     "intuition_conflict": "PDF p.4 names Всеведение as one of three gold Intuition Attributes and states that its holder cannot be deceived or have truth hidden from them. Its first-star Skill «Око Незримого» instantly distinguishes truth from lies and reveals hidden motives and weaknesses; the source says its full development becomes a heavenly all-seeing eye. The user-supplied tree instead assigns Озарение, Предчувствие and Синхронистичность to Intuition. Do not add a fourth slot or replace a user-confirmed child; keep the mismatch unresolved."
