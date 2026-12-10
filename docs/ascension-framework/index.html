@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101722"><title>Система Восхождения — библиотека материалов</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--panel:#121d2a;--line:#26384b;--text:#e8eef5;--muted:#9aabbd;--gold:#d8b66c;--blue:#79b8d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--blue)}header{padding:22px;border-bottom:1px solid var(--line);background:#101a26}header,main{max-width:1440px;margin:auto}h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:.35rem 0}header p{color:var(--muted);max-width:900px;margin:0}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;max-width:1440px;margin:auto;padding:20px 22px 60px}.sidebar{border:1px solid var(--line);border-radius:12px;background:#101923;padding:14px;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0b111a;color:var(--text);font:inherit;margin:10px 0 14px}.group{margin:12px 0}.group h2{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 4px 6px}.doc{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:7px;padding:7px 8px;font:inherit;font-size:.86rem;cursor:pointer}.doc:hover,.doc.active{background:#1b2b3c;color:#fff}.doc[hidden]{display:none}.content{min-width:0;border:1px solid var(--line);border-radius:12px;background:#101923;padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}.content h1,.content h2,.content h3,.content h4{line-height:1.25;color:#f0d99f}.content h1{font-size:1.9rem}.content h2{font-size:1.35rem;margin-top:2rem;border-bottom:1px solid var(--line);padding-bottom:8px}.content h3{font-size:1.1rem;margin-top:1.5rem}.content p,.content li{color:#d8e1eb}.content table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin:16px 0}.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.content th{color:#f0d99f;background:#172535}.content code{background:#1b2b3c;padding:2px 5px;border-radius:4px}.content pre{background:#080d14;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}.content pre code{background:transparent;padding:0}.content blockquote{margin:14px 0;padding:8px 14px;border-left:3px solid var(--gold);color:var(--muted);background:#171f29}.meta{color:var(--muted);font-size:.82rem;margin-bottom:16px}.empty{color:var(--muted);padding:12px}.loading{color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:360px}.content{padding:16px}}
+</style></head>
+<body>
+<header><a href="../reference-library.html">← Единая справочная библиотека</a><h1>Система Восхождения — исследовательская библиотека</h1><p>Полный навигатор по системным материалам, собранным в ходе анализа книг и построения абстрактного каркаса. Выбери документ слева; поиск фильтрует названия и краткие описания. Внутренние ссылки между документами открываются в этом же просмотрщике.</p></header>
+<div class="layout"><aside class="sidebar"><strong>Документы</strong><input id="filter" class="search" type="search" placeholder="Найти раздел…"><div id="nav"></div><p class="meta">Материалы могут содержать рабочие гипотезы и открытые вопросы. Статус каждого правила проверяй по его формулировке в документе.</p></aside><main id="content" class="content"><p class="loading">Загрузка документа…</p></main></div>
+<script>
+const groups=[
+["Общая архитектура",[
+["README.md","Общий каркас Системы Восхождения","Обзор архитектуры и структуры материалов."],
+["system-core.md","Ядро системы","Базовые элементы и общие правила."],
+["system-map.md","Карта системы","Связи между основными подсистемами."],
+["module-architecture.md","Архитектура модулей","Модули и их взаимосвязи."],
+["architecture-consistency-audit.md","Аудит согласованности архитектуры","Проверка внутренних противоречий."],
+["component-catalog.md","Каталог компонентов","Составные элементы системы."],
+["component-lifecycle-map.md","Жизненный цикл компонентов","Состояния и переходы компонентов."],
+["state-machine.md","Машина состояний","Формальная модель состояний."],
+["state-constraint-consequence-registry.md","Реестр состояний и ограничений","Состояния, ограничения и последствия."]
+]],
+["Атрибуты, навыки и прогрессия",[
+["attributes.md","Атрибуты","Каталог Атрибутов и системных характеристик."],
+["attribute-development.md","Развитие Атрибутов","Рост, ранги и изменение параметров."],
+["skills.md","Навыки","Ранги, уровни, применение и развитие навыков."],
+["progression-model.md","Модель прогрессии","Общие правила роста."],
+["progression-architecture-map.md","Архитектура прогрессии","Карта путей развития."],
+["progression-pathways-and-synergy.md","Пути прогрессии и синергия","Сочетание и взаимное усиление путей."],
+["advancement-stages.md","Ступени Восхождения","Ступени и переходы."],
+["advancement-protocol.md","Протоколы Восхождения","Процедуры переходов."],
+["advancement-sources-and-transitions.md","Источники и переходы","Условия и способы продвижения."],
+["trials-and-ascension-challenges.md","Испытания и вызовы","Проверки и условия развития."],
+["saga-experience-mechanics.md","Опыт Саги","Механика опыта."]
+]],
+["Элементы и способности",[
+["element-types.md","Типы элементов","Классификация элементов."],
+["element-relations.md","Связи элементов","Отношения и совместимость."],
+["element-advancement.md","Развитие элементов","Улучшение и переходы."],
+["aspects.md","Аспекты","Аспекты и их механические функции."],
+["capability-composition-and-use.md","Составление и применение способностей","Композиция и использование."],
+["effect-interactions.md","Взаимодействия эффектов","Совместное действие эффектов."],
+["effect-scaling.md","Масштабирование эффектов","Изменение мощности и масштаба."],
+["scaling.md","Масштабирование","Общие зависимости и коэффициенты."],
+["modifier-rules.md","Правила модификаторов","Применение и ограничения модификаторов."],
+["operation-capability-integration.md","Операции и способности","Связь процедур с возможностями."],
+["operation-resolution-architecture.md","Разрешение операций","Структура проверок и результатов."],
+["targeting-and-delivery.md","Наведение и доставка","Цели, дальность и способ воздействия."],
+["resistance-and-penetration.md","Сопротивление и пробитие","Защита, преодоление и взаимодействие."],
+["perception-and-detection.md","Восприятие и обнаружение","Обнаружение целей и информации."]
+]],
+["Ресурсы, энергия и экономика",[
+["resource-flow.md","Потоки ресурсов","Получение, хранение, расход и преобразование."],
+["energy-mechanics.md","Энергетика","Запасы, потоки и восстановление энергии."],
+["economy-and-exchange.md","Экономика и обмен","Экономические механизмы."],
+["action-economy.md","Экономика действий","Временные и процедурные затраты."],
+["production-and-infrastructure.md","Производство и инфраструктура","Производственные процессы и системы."]
+]],
+["Руны, Скрижали и ремесло",[
+["rune-craft-and-mastery.md","Рунное ремесло и мастерство","Сборный документ по ремесленным операциям."],
+["rune-lifecycle.md","Жизненный цикл Рун","Состояния Рун и их изменение."],
+["rune-structure-and-upgrades.md","Структура и улучшение Рун","Структура и повышение качества."],
+["rune-entity-transformation.md","Преобразование Рун и сущностей","Процедуры преобразования."],
+["tablet-configuration.md","Конфигурация Скрижали","Слоты, вместимость и структура."],
+["artifact-construction.md","Создание артефактов","Изготовление и составные элементы."],
+["quality-transition.md","Переходы качества","Изменение качества и ранга."]
+]],
+["Тело, сущности и жизненный цикл",[
+["biological-modification.md","Биологические модификации","Изменение тела и биологических систем."],
+["body-integration-and-compatibility.md","Интеграция тела и совместимость","Совместимость компонентов и носителя."],
+["vitality-and-restoration.md","Жизнеспособность и восстановление","Состояния тела и восстановление."],
+["loss-and-damage.md","Потери и повреждения","Повреждение и утрата компонентов."],
+["lifecycle.md","Жизненный цикл","Общие стадии существования элементов."],
+["entity-model.md","Модель сущности","Структура и параметры сущностей."],
+["entities-and-summoning.md","Сущности и призыв","Вызов, удержание и функции сущностей."],
+["control-and-autonomy.md","Управление и автономность","Контроль и самостоятельное поведение."],
+["matter-elements-and-forces.md","Материя, элементы и силы","Материальные и силовые основы."],
+["mental-influence-and-consciousness.md","Сознание и ментальное воздействие","Ментальные процессы и воздействие."]
+]],
+["Пространство, время и передача",[
+["domain-mechanics.md","Механика Доменов","Структура и операции с Доменами."],
+["spatial-mechanics.md","Пространственная механика","Пространственные эффекты и ограничения."],
+["temporal-mechanics.md","Временная механика","Время и временные эффекты."],
+["temporal-integration-map.md","Карта временной интеграции","Связь временных механизмов."],
+["transfer-and-ownership.md","Передача и владение","Переход контроля и прав."],
+["information-and-intelligence.md","Информация и разведка","Получение, передача и обработка сведений."],
+["configuration.md","Конфигурация","Состояния конфигурации."],
+["configuration-transitions.md","Переходы конфигураций","Изменение конфигурации."],
+["installation.md","Установка","Монтаж и включение компонентов."]
+]],
+["Источники, аудит и открытые вопросы",[
+["source-audit.md","Карта соответствия исходных механик","Свидетельства из книги и их системная интерпретация."],
+["source-requirement-access-registry.md","Реестр требований и доступа","Условия доступа и требования."],
+["open-mechanics-issues.md","Открытые механические вопросы","Неполные правила, спорные случаи и вопросы для проверки."]
+]],
+["Шаблоны системных записей",[
+["templates/ability.md","Шаблон способности","Единая запись способности или Руны."],
+["templates/advancement-stage.md","Шаблон ступени развития","Структура ступени и перехода."],
+["templates/capacity.md","Шаблон вместимости","Базовая и дополнительная вместимость."],
+["templates/character.md","Шаблон носителя","Параметры носителя и его состояния."],
+["templates/contained-entity.md","Шаблон содержащейся сущности","Сущность внутри объекта."],
+["templates/contained-object.md","Шаблон содержащего объекта","Объект-контейнер."],
+["templates/defense-profile.md","Шаблон профиля защиты","Защитные характеристики."],
+["templates/domain.md","Шаблон Домена","Структура пространственной области."],
+["templates/experience-record.md","Шаблон записи опыта","Фиксация опыта."],
+["templates/modifier.md","Шаблон модификатора","Параметры изменения."],
+["templates/portal.md","Шаблон Портала","Пространственный переход."],
+["templates/procedure.md","Шаблон процедуры","Последовательность операции."],
+["templates/progression-track.md","Шаблон пути развития","Траектория развития."],
+["templates/resource.md","Шаблон ресурса","Ресурс и его цикл."],
+["templates/reward.md","Шаблон награды","Структура награды."],
+["templates/source.md","Шаблон источника","Происхождение данных."],
+["templates/state-effect.md","Шаблон эффекта состояния","Эффект, связанный с состоянием."],
+["templates/synergy-link.md","Шаблон синергии","Связь между элементами."],
+["templates/transformation.md","Шаблон преобразования","Переход объекта в другое состояние."]
+]]
+];
+const nav=document.getElementById('nav'),content=document.getElementById('content'),filter=document.getElementById('filter');
+function buildNav(){for(const [name,docs] of groups){const sec=document.createElement('section');sec.className='group';const h=document.createElement('h2');h.textContent=name;sec.append(h);for(const [id,title,desc] of docs){const b=document.createElement('button');b.className='doc';b.dataset.search=(title+' '+desc+' '+id).toLocaleLowerCase('ru');b.textContent=title;b.title=desc;b.addEventListener('click',()=>loadDoc(id));sec.append(b);}nav.append(sec);}}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function inline(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/**([^*]+)**/g,'<strong>$1</strong>').replace(/*([^*]+)*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,u)=>{const safe=u.startsWith('javascript:')?'#':u;const href=safe.endsWith('.md')?'?doc='+encodeURIComponent(safe):safe;return '<a href="'+href+'">'+t+'</a>';});}
+function render(md){const lines=md.replace(/\r/g,'').split('\n');let out='',i=0;while(i<lines.length){let l=lines[i];if(!l.trim()){i++;continue;}if(l.startsWith('```')){const lang=l.slice(3).trim();i++;let code=[];while(i<lines.length&&!lines[i].startsWith('```'))code.push(lines[i++]);i++;out+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';continue;}if(/^#{1,6}\s/.test(l)){const n=l.match(/^#+/)[0].length;out+='<h'+n+'>'+inline(l.slice(n).trim())+'</h'+n+'>';i++;continue;}if(/^\s*([-*_])\1\1+\s*$/.test(l)){out+='<hr>';i++;continue;}if(l.trim().startsWith('|')&&i+1<lines.length&&/^\s*\|?\s*:?-{2,}/.test(lines[i+1])){const parse=x=>x.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(v=>v.trim());const head=parse(l);i+=2;let rows=[];while(i<lines.length&&lines[i].trim().startsWith('|'))rows.push(parse(lines[i++]));out+='<table><thead><tr>'+head.map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+head.map((_,j)=>'<td>'+inline(r[j]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';continue;}if(/^\s*>/.test(l)){let b=[];while(i<lines.length&&/^\s*>/.test(lines[i]))b.push(lines[i++].replace(/^\s*>\s?/,''));out+='<blockquote>'+b.map(x=>'<p>'+inline(x)+'</p>').join('')+'</blockquote>';continue;}if(/^\s*[-*+]\s+/.test(l)||/^\s*\d+\.\s+/.test(l)){const ordered=/^\s*\d+\./.test(l),tag=ordered?'ol':'ul';let items=[];while(i<lines.length&&(/^\s*[-*+]\s+/.test(lines[i])||/^\s*\d+\.\s+/.test(lines[i]))){items.push(lines[i++].replace(/^\s*(?:[-*+]\s+|\d+\.\s+)/,''));}out+='<'+tag+'>'+items.map(x=>'<li>'+inline(x)+'</li>').join('')+'</'+tag+'>';continue;}let para=[l];i++;while(i<lines.length&&lines[i].trim()&&!/^#{1,6}\s/.test(lines[i])&&!lines[i].startsWith('```')&&!lines[i].trim().startsWith('|')&&!/^\s*>/.test(lines[i])&&!/^\s*([-*+]\s+|\d+\.\s+)/.test(lines[i]))para.push(lines[i++]);out+='<p>'+para.map(x=>inline(x)).join('<br>')+'</p>';}return out;}
+async function loadDoc(id){document.querySelectorAll('.doc').forEach(b=>b.classList.toggle('active',b.textContent===document.querySelector('.doc[data-id="'+CSS.escape(id)+'"]')?.textContent));const buttons=[...document.querySelectorAll('.doc')];buttons.forEach(b=>b.classList.toggle('active',b.dataset.id===id));content.innerHTML='<p class="loading">Загрузка '+esc(id)+'…</p>';history.replaceState(null,'','?doc='+encodeURIComponent(id));try{const res=await fetch(id);if(!res.ok)throw new Error('HTTP '+res.status);const md=await res.text();content.innerHTML='<div class="meta">Система Восхождения · '+esc(id)+'</div>'+render(md);content.querySelectorAll('a[href^="?doc="]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();loadDoc(decodeURIComponent(a.getAttribute('href').slice(5)));}));content.scrollTop=0;}catch(e){content.innerHTML='<h2>Не удалось загрузить документ</h2><p>'+esc(String(e))+'</p><p>Проверь доступность файла в репозитории.</p>';}}
+buildNav();document.querySelectorAll('.doc').forEach((b)=>{const docs=groups.flatMap(g=>g[1]);const found=docs.find(d=>d[1]===b.textContent);if(found)b.dataset.id=found[0];});filter.addEventListener('input',()=>{const v=filter.value.toLocaleLowerCase('ru');document.querySelectorAll('.group').forEach(sec=>{let count=0;sec.querySelectorAll('.doc').forEach(b=>{const show=b.dataset.search.includes(v);b.hidden=!show;if(show)count++;});sec.hidden=!count;});});const start=new URLSearchParams(location.search).get('doc')||'README.md';loadDoc(start);
+</script></body></html>
