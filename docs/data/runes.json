@@ -3814,8 +3814,64 @@
           "Универсальная одноразовость и длительность ровно один древодень для всех Рун-Порталов.",
           "Возможность соединять любые точки Единства без ограничений дальности.",
           "Точное увеличение длительности до трёх местных суток Руной Изменения.",
-          "Прямое увеличение размера портала Руной Усиления.",
           "Типовые правила размещения и запреты на использование."
+        ]
+      },
+      "aperture_scale": {
+        "unit": "m",
+        "entries": [
+          {
+            "quality": "дерево",
+            "exists": false,
+            "confidence": "user_confirmed",
+            "note": "Деревянных Порталов не существует."
+          },
+          {
+            "quality": "бронза",
+            "width": 2,
+            "height": 2,
+            "confidence": "user_supplied_project_parameter"
+          },
+          {
+            "quality": "серебро",
+            "width": 6,
+            "height": 6,
+            "confidence": "source_example",
+            "source_pages": [
+              3463
+            ]
+          },
+          {
+            "quality": "золото",
+            "width": 18,
+            "height": 18,
+            "confidence": "user_supplied_project_parameter"
+          },
+          {
+            "quality": "небо",
+            "status": "deferred",
+            "confidence": "user_confirmed",
+            "note": "Небесное качество пока не моделируется."
+          }
+        ],
+        "scope_note": "Это рабочая шкала размера проёма, а не универсальная формула габаритов любого пространственного перехода."
+      },
+      "terminology": {
+        "Врата": "Художественная вариация названия «Портал», не отдельный тип.",
+        "confidence": "user_confirmed"
+      },
+      "quality_upgrade": {
+        "operation": "Руна Повышения",
+        "result": "В конкретном случае серебряная Руна-Портал была повышена до золотой.",
+        "confidence": "source_and_user_confirmed"
+      },
+      "aperture_enhancement": {
+        "operation": "Руна Усиления",
+        "result": "Увеличивает размер проёма; это не то же самое, что повышение качества Руны.",
+        "confidence": "source_confirmed",
+        "source_pages": [
+          2883,
+          2884
         ]
       }
     },
